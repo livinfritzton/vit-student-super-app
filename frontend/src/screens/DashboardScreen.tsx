@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { FeatureCard } from "../components/FeatureCard";
+import { AcademicSummaryCards } from "../components/AcademicSummaryCards";
 import { announcements, modules, student } from "../data/studentData";
 import { colors } from "../theme";
 
@@ -11,17 +12,19 @@ export function DashboardScreen({
   onOpenServices,
   onOpenAcademics,
   onOpenAttendance,
+  onOpenCGPA,
   onOpenTimetable,
 }: {
   onOpenProfile: () => void;
   onOpenServices: () => void;
   onOpenAcademics: () => void;
   onOpenAttendance: () => void;
+  onOpenCGPA: () => void;
   onOpenTimetable: () => void;
 }) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Hello Student" subtitle="VIT Chennai â€¢ Student Super App" />
+      <ScreenHeader title="Hello Student" subtitle="VIT Chennai | Student Super App" />
       <Pressable onPress={onOpenProfile} style={styles.profileStrip}>
         <View style={styles.avatar}><Feather name="user" size={22} color={colors.primary} /></View>
         <View style={styles.studentInfo}>
@@ -31,13 +34,10 @@ export function DashboardScreen({
         <Feather name="chevron-right" size={20} color={colors.muted} />
       </Pressable>
 
-      <View style={styles.welcomeCard}>
-        <View style={styles.welcomeText}>
-          <Text style={styles.welcomeTitle}>Your campus, in one place.</Text>
-          <Text style={styles.welcomeSubtitle}>Quick access to student information and campus resources.</Text>
-        </View>
-        <Feather name="layers" size={30} color="#FFFFFF" />
-      </View>
+      <AcademicSummaryCards
+        onOpenCGPA={onOpenCGPA}
+        onOpenAttendance={onOpenAttendance}
+      />
 
       <View style={styles.sectionHeading}>
         <Text style={styles.sectionTitle}>Student Features</Text>
@@ -54,6 +54,8 @@ export function DashboardScreen({
                 onOpenAttendance();
               } else if (module.title === "Timetable") {
                 onOpenTimetable();
+              } else if (module.title === "CGPA Calculator") {
+                onOpenCGPA();
               }
             }} />
         ))}

@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -12,9 +12,11 @@ import { colors } from "../theme";
 
 export function AcademicsScreen({
   onOpenAttendance,
+  onOpenCGPA,
   onOpenTimetable,
 }: {
   onOpenAttendance: () => void;
+  onOpenCGPA: () => void;
   onOpenTimetable: () => void;
 }) {
   return (
@@ -25,6 +27,18 @@ export function AcademicsScreen({
       />
 
       <View style={styles.content}>
+        <Pressable style={styles.card} onPress={onOpenCGPA}>
+          <View style={styles.iconBox}>
+            <Feather name="bar-chart-2" size={24} color={colors.primary} />
+          </View>
+          <View style={styles.info}>
+            <Text style={styles.title}>CGPA Calculator</Text>
+            <Text style={styles.subtitle}>
+              Calculate SGPA and predict your CGPA
+            </Text>
+          </View>
+          <Feather name="chevron-right" size={20} color={colors.muted} />
+        </Pressable>
         <Pressable
           style={styles.card}
           onPress={onOpenAttendance}
