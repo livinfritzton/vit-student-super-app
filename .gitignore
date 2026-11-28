@@ -5,3 +5,42 @@ frontend/node_modules/
 frontend/.expo/
 *.env
 
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node and Expo
+node_modules/
+.expo/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup.tsx
+install-v1.ps1
+
+# Logs
+*.log
+
+# Raw campus data - pending privacy review
+/backend/fastapi/data/raw/
+
+
+# Campus datasets pending privacy review
+/backend/fastapi/data/master/campus_master.json
+/backend/fastapi/data/processed/campus_data_processed.json
+

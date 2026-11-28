@@ -1,0 +1,670 @@
+{
+  "dataset_name": "VIT Chennai Bus Routes",
+  "source": "AmazeCC Bus.pdf (Pages 1-9)",
+  "verification_status": "route_numbers_source_checked",
+  "total_routes": 110,
+  "routes": [
+    {
+      "route_no": 1,
+      "route_name": "THIRUVOTTIYUR",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 2,
+      "route_name": "PURASAIWALKAM",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 3,
+      "route_name": "PARRYS",
+      "bus_type": "AC",
+      "stops_count": 7
+    },
+    {
+      "route_no": 4,
+      "route_name": "KALPAKKAM",
+      "bus_type": "AC",
+      "stops_count": 5
+    },
+    {
+      "route_no": 5,
+      "route_name": "STERLING ROAD",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 6,
+      "route_name": "SANTHOME",
+      "bus_type": "AC",
+      "stops_count": 5
+    },
+    {
+      "route_no": 7,
+      "route_name": "TRIPLICANE",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 8,
+      "route_name": "BESANT NAGAR",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 9,
+      "route_name": "MANDAVELL",
+      "bus_type": "AC",
+      "stops_count": null,
+      "notes": "Partially cut off at bottom of Page 2"
+    },
+    {
+      "route_no": 10,
+      "route_name": "MADHYAKAILASH",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 11,
+      "route_name": "POWER HOUSE",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 12,
+      "route_name": "ASHOK PILLAR",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 13,
+      "route_name": "KUTCHERY ROAD",
+      "bus_type": "AC",
+      "stops_count": 5
+    },
+    {
+      "route_no": 14,
+      "route_name": "ADYAR AAVIN",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 15,
+      "route_name": "ΑΜΜΑ ΝΑΝΑ",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 16,
+      "route_name": "THIRUVANMIYUR",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 17,
+      "route_name": "DEVAR STATUE (NANDANAM JUN...",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 18,
+      "route_name": "GANDHIMANDAPAM",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 19,
+      "route_name": "AYODHYA MANDAPAM",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 20,
+      "route_name": "PERUNGUDI",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 21,
+      "route_name": "ADAMBAKKAM POLICE BOOTH",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 22,
+      "route_name": "PHOENIX MALL",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 23,
+      "route_name": "VGP",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 24,
+      "route_name": "MADIPAKKAM POONNIΑΜΜΑΝ Κ...",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 25,
+      "route_name": "MADIPAKKAM",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 26,
+      "route_name": "KOTTIVAKKAM",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 27,
+      "route_name": "SHOLINGANALLUR",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 28,
+      "route_name": "ECHANGADU SIGNAL",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 29,
+      "route_name": "VELACHERY VIJAYANAGAR",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 30,
+      "route_name": "PERAMBUR",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 31,
+      "route_name": "MANALI NEW TOWN",
+      "bus_type": "AC",
+      "stops_count": 6
+    },
+    {
+      "route_no": 32,
+      "route_name": "REDHILLS",
+      "bus_type": "AC",
+      "stops_count": 5
+    },
+    {
+      "route_no": 33,
+      "route_name": "PADI EAST AVENUE",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 34,
+      "route_name": "THIRUVALLUR",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 35,
+      "route_name": "AYANAVARAM",
+      "bus_type": "AC",
+      "stops_count": 7
+    },
+    {
+      "route_no": 36,
+      "route_name": "DAGAC (AMBEDKAR COLLEGE)",
+      "bus_type": "AC",
+      "stops_count": 6
+    },
+    {
+      "route_no": 37,
+      "route_name": "SRIPERUMBUDUR",
+      "bus_type": "AC",
+      "stops_count": 5
+    },
+    {
+      "route_no": 38,
+      "route_name": "VEPPAMPATTU RLY.",
+      "bus_type": "AC",
+      "stops_count": 6
+    },
+    {
+      "route_no": 39,
+      "route_name": "KANCHIPURAM",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 40,
+      "route_name": "NATRAJA THEATERE",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 41,
+      "route_name": "NATHAMUNI",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 42,
+      "route_name": "CHENGALPATTU",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 43,
+      "route_name": "RAMAPURAM JUNCTION",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 44,
+      "route_name": "THIRUMULLAIVOYAL BUS STAND",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 45,
+      "route_name": "KOLATHUR",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 46,
+      "route_name": "KALIAMMAN KOIL MAIN ROAD (K...",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 47,
+      "route_name": "IYYAPANTHANGAL BUS STAND",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 48,
+      "route_name": "THIRUVERKADU ARCH",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 49,
+      "route_name": "AMBEDKAR NAGAR",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 50,
+      "route_name": "GOVARDANAGIRI",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 51,
+      "route_name": "CHINTHAMANI",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 52,
+      "route_name": "KK NAGAR DEPOT",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 53,
+      "route_name": "COLLECTOR NAGAR",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 54,
+      "route_name": "VANAGARAM",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 55,
+      "route_name": "NOLAMBUR",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 56,
+      "route_name": "ICF",
+      "bus_type": "AC",
+      "stops_count": 4,
+      "notes": "Text 'ICF' appears shifted upward near Route 43 in PDF layout"
+    },
+    {
+      "route_no": 57,
+      "route_name": "AYAPAKKAM JUNCTION",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 58,
+      "route_name": "AMBATTUR ORAGADAM",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 59,
+      "route_name": "SENTHIL NAGAR",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 60,
+      "route_name": "MUGALIVAKKAM",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 61,
+      "route_name": "MANGADU",
+      "bus_type": "AC",
+      "stops_count": 6
+    },
+    {
+      "route_no": 62,
+      "route_name": "AMINJIKARAI",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 63,
+      "route_name": "CMBT",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 64,
+      "route_name": "AVICHI SCHOOL",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 65,
+      "route_name": "PORUR SARAVANA STORE",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 66,
+      "route_name": "THIRUMANGALAM",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 67,
+      "route_name": "MADHANANDAPURAM",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 68,
+      "route_name": "METHA NAGAR",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 69,
+      "route_name": "MAHINDRA CITY",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 70,
+      "route_name": "KAUVERY HOSPITAL",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 71,
+      "route_name": "NANGANALLUR J.K MAHAL",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 72,
+      "route_name": "NANGANALLUR PARK",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 73,
+      "route_name": "PALLAVARAM",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 74,
+      "route_name": "TAMBARAM RAILWAY STATION",
+      "bus_type": "Non-AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 75,
+      "route_name": "POTHERI",
+      "bus_type": "Non-AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 76,
+      "route_name": "RAJENDRA PRASAD ROAD (A)",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 77,
+      "route_name": "VARATHARAJAN THEATRE",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 78,
+      "route_name": "PADAPAI",
+      "bus_type": "Non-AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 79,
+      "route_name": "MADRAS CHRISTIAN COLLEG...",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 80,
+      "route_name": "IRUMBULIYUR",
+      "bus_type": "Non-AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 81,
+      "route_name": "MAHALAKSHMI NAGAR",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 82,
+      "route_name": "LAKSHMIPURAM",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 83,
+      "route_name": "BHARATH UNIVERSITY",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 84,
+      "route_name": "BALAJI DENTAL COLLEGE",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 85,
+      "route_name": "VELACHERY RAILWAY STATIO...",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 86,
+      "route_name": "SEMBAKKAM",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 87,
+      "route_name": "GOWRIVAKKAM",
+      "bus_type": "Non-AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 88,
+      "route_name": "RAJAKILPAKKAM",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 89,
+      "route_name": "KAIVELI",
+      "bus_type": "Non-AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 90,
+      "route_name": "BOLLINENI HILLS",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 91,
+      "route_name": "KAMARAJAPURAM",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 92,
+      "route_name": "PADUR",
+      "bus_type": "Non-AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 93,
+      "route_name": "PALLIKARANAI JEYACHANDR...",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 94,
+      "route_name": "PUP SCHOOL - MEDAVAKKAM",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 95,
+      "route_name": "MEDAVAKKAM PUTHU KOIL",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 96,
+      "route_name": "KALMANDAPAM",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 97,
+      "route_name": "SEMMANCHERI",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 98,
+      "route_name": "TTK ROAD",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 99,
+      "route_name": "THILLAI GANGA NAGAR SUBWAY",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 100,
+      "route_name": "MADIPAKKAM KEELKATALAI",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 101,
+      "route_name": "DLF APTS",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 102,
+      "route_name": "MOOLAKADAI",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 103,
+      "route_name": "GOLDEN FLATS",
+      "bus_type": "AC",
+      "stops_count": 2
+    },
+    {
+      "route_no": 104,
+      "route_name": "DAILY THANTHI",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 105,
+      "route_name": "THATHANKUPPAM",
+      "bus_type": "AC",
+      "stops_count": 3
+    },
+    {
+      "route_no": 106,
+      "route_name": "PORUR BAIKADAI",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 107,
+      "route_name": "VALASARAVAKKAM",
+      "bus_type": "AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 108,
+      "route_name": "ALANDUR METRO",
+      "bus_type": "AC",
+      "stops_count": 4
+    },
+    {
+      "route_no": 109,
+      "route_name": "URAPAKKAM",
+      "bus_type": "Non-AC",
+      "stops_count": 1
+    },
+    {
+      "route_no": 110,
+      "route_name": "RAJENDRA PRASAD ROAD (B)",
+      "bus_type": "Non-AC",
+      "stops_count": 2
+    }
+  ]
+}

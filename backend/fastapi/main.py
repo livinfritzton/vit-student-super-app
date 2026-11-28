@@ -1,0 +1,48 @@
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.database import create_db_and_tables
+from app.routers.places import router as places_router
+from app.routers.transport import router as transport_router
+from app.routers.campus import router as campus_router
+
+
+app = FastAPI(
+    title="VIT Student Super App API",
+    description="Backend API for VIT Chennai Student Super App",
+    version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(places_router)
+app.include_router(transport_router)
+app.include_router(campus_router)
+
+
+@app.on_event("startup")
+def on_startup():
+    create_db_and_tables()
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to VIT Student Super App API",
+        "status": "running"
+    }
+
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "database": "connected"
+    }
