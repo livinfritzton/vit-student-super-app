@@ -6,7 +6,19 @@ import { FeatureCard } from "../components/FeatureCard";
 import { announcements, modules, student } from "../data/studentData";
 import { colors } from "../theme";
 
-export function DashboardScreen({ onOpenProfile, onOpenServices }: { onOpenProfile: () => void; onOpenServices: () => void }) {
+export function DashboardScreen({
+  onOpenProfile,
+  onOpenServices,
+  onOpenAcademics,
+  onOpenAttendance,
+  onOpenTimetable,
+}: {
+  onOpenProfile: () => void;
+  onOpenServices: () => void;
+  onOpenAcademics: () => void;
+  onOpenAttendance: () => void;
+  onOpenTimetable: () => void;
+}) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <ScreenHeader title="Hello Student" subtitle="VIT Chennai â€¢ Student Super App" />
@@ -36,6 +48,12 @@ export function DashboardScreen({ onOpenProfile, onOpenServices }: { onOpenProfi
           <FeatureCard key={module.title} title={module.title} icon={module.icon} onPress={() => {
               if (module.title === "Campus Services") {
                 onOpenServices();
+              } else if (module.title === "Academics") {
+                onOpenAcademics();
+              } else if (module.title === "Attendance") {
+                onOpenAttendance();
+              } else if (module.title === "Timetable") {
+                onOpenTimetable();
               }
             }} />
         ))}

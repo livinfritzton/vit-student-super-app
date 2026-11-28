@@ -7,6 +7,8 @@ import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { PlaceholderScreen } from "./src/screens/PlaceholderScreen";
 import { CampusScreen } from "./src/screens/CampusScreen";
+import { AcademicsScreen } from "./src/screens/AcademicsScreen";
+import { AttendanceScreen } from "./src/screens/AttendanceScreen";
 
 import { BottomNavigation, TabName } from "./src/components/BottomNavigation";
 import { colors } from "./src/theme";
@@ -14,6 +16,31 @@ import { colors } from "./src/theme";
 export default function App() {
   const [user, setUser] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabName>("Home");
+
+  const [academicPage, setAcademicPage] =
+    useState<"home" | "attendance" | "timetable">("home");
+
+  const [academicOrigin, setAcademicOrigin] =
+    useState<"Home" | "Academics">("Academics");
+
+  const openAcademic = (
+    page: "home" | "attendance" | "timetable",
+    origin: "Home" | "Academics" = "Academics"
+  ) => {
+    setAcademicPage(page);
+    setAcademicOrigin(origin);
+    setActiveTab("Academics");
+  };
+
+  const backFromAcademic = () => {
+    setAcademicPage("home");
+    setActiveTab(academicOrigin);
+  };
+
+  const changeTab = (tab: TabName) => {
+    setAcademicPage("home");
+    setActiveTab(tab);
+  };
 
   const handleLogout = () => {
     setUser(null);
@@ -36,6 +63,9 @@ export default function App() {
               <DashboardScreen
                 onOpenProfile={() => setActiveTab("Profile")}
                 onOpenServices={() => setActiveTab("Services")}
+                onOpenAcademics={() => openAcademic("home")}
+                onOpenAttendance={() => openAcademic("attendance", "Home")}
+                onOpenTimetable={() => openAcademic("timetable", "Home")}
               />
             )}
 
@@ -46,12 +76,25 @@ export default function App() {
             )}
 
             {activeTab === "Academics" && (
-              <PlaceholderScreen title="Academics" />
+              <>
+                {academicPage === "home" && (
+                  <AcademicsScreen
+                    onOpenAttendance={() => openAcademic("attendance")}
+                    onOpenTimetable={() => openAcademic("timetable")}
+                  />
+                )}
+                {academicPage === "attendance" && (
+                  <AttendanceScreen onBack={backFromAcademic} />
+                )}
+                {academicPage === "timetable" && (
+                  <PlaceholderScreen title="Timetable" />
+                )}
+              </>
             )}
 
             <BottomNavigation
               activeTab={activeTab}
-              onChange={setActiveTab}
+              onChange={changeTab}
             />
           </>
         )}

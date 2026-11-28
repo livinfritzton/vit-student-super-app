@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 
-const API_BASE_URL =
+export const API_BASE_URL =
   Platform.OS === "web"
     ? "http://127.0.0.1:8000"
     : "http://172.23.115.132:8000";

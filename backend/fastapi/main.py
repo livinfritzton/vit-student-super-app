@@ -6,6 +6,7 @@ from app.database import create_db_and_tables
 from app.routers.places import router as places_router
 from app.routers.transport import router as transport_router
 from app.routers.campus import router as campus_router
+from app.routers.attendance import router as attendance_router
 
 
 app = FastAPI(
@@ -25,6 +26,7 @@ app.add_middleware(
 app.include_router(places_router)
 app.include_router(transport_router)
 app.include_router(campus_router)
+app.include_router(attendance_router)
 
 
 @app.on_event("startup")
