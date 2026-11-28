@@ -6,10 +6,10 @@ import { FeatureCard } from "../components/FeatureCard";
 import { announcements, modules, student } from "../data/studentData";
 import { colors } from "../theme";
 
-export function DashboardScreen({ onOpenProfile }: { onOpenProfile: () => void }) {
+export function DashboardScreen({ onOpenProfile, onOpenServices }: { onOpenProfile: () => void; onOpenServices: () => void }) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Hello Student" subtitle="VIT Chennai • Student Super App" />
+      <ScreenHeader title="Hello Student" subtitle="VIT Chennai â€¢ Student Super App" />
       <Pressable onPress={onOpenProfile} style={styles.profileStrip}>
         <View style={styles.avatar}><Feather name="user" size={22} color={colors.primary} /></View>
         <View style={styles.studentInfo}>
@@ -33,7 +33,11 @@ export function DashboardScreen({ onOpenProfile }: { onOpenProfile: () => void }
       </View>
       <View style={styles.grid}>
         {modules.map((module) => (
-          <FeatureCard key={module.title} title={module.title} icon={module.icon} onPress={() => {}} />
+          <FeatureCard key={module.title} title={module.title} icon={module.icon} onPress={() => {
+              if (module.title === "Campus Services") {
+                onOpenServices();
+              }
+            }} />
         ))}
       </View>
 
