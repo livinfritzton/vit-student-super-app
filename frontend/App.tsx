@@ -1,6 +1,7 @@
-
+﻿
 import React, { useState } from "react";
-import { SafeAreaView, StatusBar, StyleSheet, View } from "react-native";
+import { StatusBar, StyleSheet, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import { LoginScreen } from "./src/screens/LoginScreen";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
@@ -49,10 +50,10 @@ export default function App() {
   };
 
   return (
+    <SafeAreaProvider>
     <SafeAreaView style={styles.safe}>
       <StatusBar
         barStyle="dark-content"
-        backgroundColor={colors.background}
       />
 
       <View style={styles.container}>
@@ -106,6 +107,7 @@ export default function App() {
         )}
       </View>
     </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
@@ -118,3 +120,5 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+
+
