@@ -1,26 +1,26 @@
-
+﻿from pathlib import Path
 from sqlmodel import SQLModel, create_engine, Session
 
-# Import models so SQLModel registers all database tables
 from app.models import Place, CampusRecord, CampusTimingUpdate
+from app.models.cgpa import CGPAProfile
+from app.models.attendance import AttendanceCourse, AttendanceEntry
 
-# SQLite database file
-DATABASE_URL = "sqlite:///./vit_student_super_app.db"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / "vit_student_super_app.db"
 
-# SQLite connection configuration
+DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
+
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False},
-    echo=True
+    echo=False
 )
 
 
-# Create database tables
 def create_db_and_tables():
     SQLModel.metadata.create_all(engine)
 
 
-# Database session
 def get_session():
     with Session(engine) as session:
         yield session

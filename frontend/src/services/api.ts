@@ -1,9 +1,14 @@
 import { Platform } from "react-native";
+import Constants from "expo-constants";
+
+const hostUri = Constants.expoConfig?.hostUri;
+const devHost = hostUri?.split(":")[0];
 
 export const API_BASE_URL =
-  Platform.OS === "web"
+  process.env.EXPO_PUBLIC_API_URL ||
+  (Platform.OS === "web"
     ? "http://127.0.0.1:8000"
-    : "http://172.21.166.132:8000";
+    : `http://${devHost || "127.0.0.1"}:8000`);
 
 export interface CampusRecord {
   id: number;

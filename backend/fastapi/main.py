@@ -1,3 +1,4 @@
+from app.seed import seed_campus_data
 from app.routers.cgpa import router as cgpa_router
 
 from fastapi import FastAPI
@@ -33,6 +34,7 @@ app.include_router(attendance_router)
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
+    seed_campus_data()
 
 
 @app.get("/")

@@ -1,0 +1,3002 @@
+{
+  "dataset_name": "VIT Chennai Campus Public Dataset",
+  "records": [
+    {
+      "record_id": "CAMPUS-001",
+      "name": "Freshers Hostel Block - F Block",
+      "category": "Hostel / Residential Block",
+      "description": "Freshers Hostel Block (F Block) containing 2-bed, 3-bed, and 4-bed AC and Non-AC rooms, along with in-house mess, sports, laundry, and student support facilities.",
+      "location": "F Block (Freshers Hostel), VIT Chennai",
+      "opening_hours": {
+        "attendance_timing": "09.15 PM TO 10.15PM (Students must be present in room during attendance hours)",
+        "outside_food_delivery_cutoff": "Allowed only up to 08:00PM"
+      },
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "Freshers Hostel Block - F Block",
+        "category": "Hostel / Residential Block",
+        "description": "Freshers Hostel Block (F Block) containing 2-bed, 3-bed, and 4-bed AC and Non-AC rooms, along with in-house mess, sports, laundry, and student support facilities.",
+        "location": "F Block (Freshers Hostel), VIT Chennai",
+        "opening_hours": {
+          "attendance_timing": "09.15 PM TO 10.15PM (Students must be present in room during attendance hours)",
+          "outside_food_delivery_cutoff": "Allowed only up to 08:00PM"
+        },
+        "facilities_or_services": [
+          "Ironing Area (Ground Floor)",
+          "Counselling Room (Ground Floor)",
+          "Hostel Shop (Ground Floor)",
+          "Badminton Court 1 (Ground Floor)",
+          "Badminton Court 2 (2 Floor)",
+          "PR Caterers - Veg/Non-Veg/Spl (Ground Floor)",
+          "SRRC Caters - Veg/Non-Veg/Spl (First Floor)",
+          "Table Tennis (1 Floor, 3 Floor)",
+          "Carrom, Chess, Table Tennis (3 Floor)",
+          "Study Room (3 Floor)",
+          "Gym (2 Floor, 3 Floor)",
+          "Open Air Gym (Outside Hostel)",
+          "Laundry / Chota Dhobi Laundry (2 Floor)",
+          "Weekend Movie (Outside Hostel)",
+          "First Aid Box & Wheel Chair (Available with Ground Floor Security Guard)",
+          "Hostel WiFi",
+          "Library / Garage Events & Goers Register (Ground Floor)",
+          "Leave Approval via Students VTOP Link (by Proctor/Prog Chair)"
+        ],
+        "price_information": null,
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-002",
+      "name": "F Block Mess (PR Caterers & SRRC Caters)",
+      "category": "Hostel Mess / Dining",
+      "description": "Veg, Non-Veg, and Special mess facilities serving F Block residents.",
+      "location": "PR Caterers: Ground Floor, F Block; SRRC Caters: First Floor, F Block",
+      "opening_hours": {
+        "working_days": {
+          "breakfast": "07:00 HRS TO 09:00 HRS",
+          "lunch": "12:00 HRS TO 14:00 HRS",
+          "snacks": "17:00 HRS TO 18:30 HRS",
+          "dinner": "19:00 HRS TO 21:00 HRS"
+        },
+        "holidays": {
+          "breakfast": "07:30 HRS TO 09:30 HRS",
+          "lunch": "12:30 HRS TO 14:30 HRS",
+          "snacks": "17:00 HRS TO 18:30 HRS",
+          "dinner": "19:00 HRS TO 21:00 HRS"
+        }
+      },
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "F Block Mess (PR Caterers & SRRC Caters)",
+        "category": "Hostel Mess / Dining",
+        "description": "Veg, Non-Veg, and Special mess facilities serving F Block residents.",
+        "location": "PR Caterers: Ground Floor, F Block; SRRC Caters: First Floor, F Block",
+        "opening_hours": {
+          "working_days": {
+            "breakfast": "07:00 HRS TO 09:00 HRS",
+            "lunch": "12:00 HRS TO 14:00 HRS",
+            "snacks": "17:00 HRS TO 18:30 HRS",
+            "dinner": "19:00 HRS TO 21:00 HRS"
+          },
+          "holidays": {
+            "breakfast": "07:30 HRS TO 09:30 HRS",
+            "lunch": "12:30 HRS TO 14:30 HRS",
+            "snacks": "17:00 HRS TO 18:30 HRS",
+            "dinner": "19:00 HRS TO 21:00 HRS"
+          }
+        },
+        "facilities_or_services": [
+          "Veg, Non-Veg, and Special meals"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-003",
+      "name": "F Block Hostel Shop",
+      "category": "Retail / Convenience Store",
+      "description": "In-hostel convenience shop for F Block.",
+      "location": "Ground Floor, F Block",
+      "opening_hours": {
+        "weekdays": "GS-WEEKDAY (9AM-8PM)",
+        "weekend": "WEEKEND (10AM-3PM)"
+      },
+      "verification_status": "needs_verification",
+      "raw_record": {
+        "name": "F Block Hostel Shop",
+        "category": "Retail / Convenience Store",
+        "description": "In-hostel convenience shop for F Block.",
+        "location": "Ground Floor, F Block",
+        "opening_hours": {
+          "weekdays": "GS-WEEKDAY (9AM-8PM)",
+          "weekend": "WEEKEND (10AM-3PM)"
+        },
+        "facilities_or_services": [
+          "General hostel retail items"
+        ],
+        "price_information": null,
+        "verification_status": "needs_verification"
+      }
+    },
+    {
+      "record_id": "CAMPUS-004",
+      "name": "F Block Counselling Room",
+      "category": "Student Support / Wellness",
+      "description": "In-hostel counselling room for student support.",
+      "location": "Ground Floor, F Block",
+      "opening_hours": "8:30PM-10:30PM",
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "F Block Counselling Room",
+        "category": "Student Support / Wellness",
+        "description": "In-hostel counselling room for student support.",
+        "location": "Ground Floor, F Block",
+        "opening_hours": "8:30PM-10:30PM",
+        "facilities_or_services": [
+          "Student counselling"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-005",
+      "name": "Chota Dhobi Laundry (F Block)",
+      "category": "Laundry Service",
+      "description": "Scheduled laundry pickup and drop-off service for F Block rooms.",
+      "location": "2 Floor, F Block",
+      "opening_hours": {
+        "bag_giving_time": "9AM-2PM",
+        "bag_receiving_time": "3PM-6PM",
+        "weekly_off": "SUNDAY HOLIDAY"
+      },
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Chota Dhobi Laundry (F Block)",
+        "category": "Laundry Service",
+        "description": "Scheduled laundry pickup and drop-off service for F Block rooms.",
+        "location": "2 Floor, F Block",
+        "opening_hours": {
+          "bag_giving_time": "9AM-2PM",
+          "bag_receiving_time": "3PM-6PM",
+          "weekly_off": "SUNDAY HOLIDAY"
+        },
+        "facilities_or_services": [
+          "Student laundry service"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-006",
+      "name": "Boys Hostel Gym (F Block)",
+      "category": "Fitness / Sports Facility",
+      "description": "Indoor gymnasium in Boys Hostel (F Block).",
+      "location": "2 Floor, 3 Floor, F Block (Boys Hostel)",
+      "opening_hours": {
+        "morning": "6:00 AM to 11:00 AM",
+        "evening": "4:00 PM to 08:00 PM"
+      },
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Boys Hostel Gym (F Block)",
+        "category": "Fitness / Sports Facility",
+        "description": "Indoor gymnasium in Boys Hostel (F Block).",
+        "location": "2 Floor, 3 Floor, F Block (Boys Hostel)",
+        "opening_hours": {
+          "morning": "6:00 AM to 11:00 AM",
+          "evening": "4:00 PM to 08:00 PM"
+        },
+        "facilities_or_services": [
+          "Indoor gym workouts"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-007",
+      "name": "Girls Hostel - C Block",
+      "category": "Hostel / Residential Block",
+      "description": "Girls Hostel Block (C Block) offering 2-bed and 4-bed AC and Non-AC rooms, equipped with 6 operational lifts, study rooms, gyms, vending machines, night mess, and sports facilities.",
+      "location": "C Block (Girls Hostel), VIT Chennai",
+      "opening_hours": {
+        "in_time": "8 PM"
+      },
+      "verification_status": "needs_verification",
+      "raw_record": {
+        "name": "Girls Hostel - C Block",
+        "category": "Hostel / Residential Block",
+        "description": "Girls Hostel Block (C Block) offering 2-bed and 4-bed AC and Non-AC rooms, equipped with 6 operational lifts, study rooms, gyms, vending machines, night mess, and sports facilities.",
+        "location": "C Block (Girls Hostel), VIT Chennai",
+        "opening_hours": {
+          "in_time": "8 PM"
+        },
+        "facilities_or_services": [
+          "Ironing Area (Every Floor)",
+          "Counselling Room (Ground Floor)",
+          "Hostel Shop (Ground Floor)",
+          "Badminton Court 1 (Ground Floor)",
+          "Vending Machines - 2 (Ground Floor)",
+          "Messes: Veg / Non-Veg / Special / Food Park",
+          "Night Mess (Ground Floor)",
+          "Study Room (Every Floor from 4 and above)",
+          "Gym (Ground Floor near Veg Mess)",
+          "Open Air Gym (Backside of the Hostel)",
+          "Laundry / Chota Dhobi Laundry",
+          "6 Operational Lifts"
+        ],
+        "price_information": null,
+        "verification_status": "needs_verification"
+      }
+    },
+    {
+      "record_id": "CAMPUS-008",
+      "name": "C Block Messes (Zenith / Food Exo / Shakthi)",
+      "category": "Hostel Mess / Dining",
+      "description": "Veg, Non-Veg, Special, and Food Park dining options in C Block Girls Hostel.",
+      "location": "C Block (Girls Hostel)",
+      "opening_hours": {
+        "veg_non_veg_mess_working_days": {
+          "breakfast": "07.00 to 09.00 am",
+          "lunch": "12.00 to 02.00 pm",
+          "snacks": "05.00 to 06.30 pm",
+          "dinner": "07.00 to 09.00 pm"
+        },
+        "veg_non_veg_mess_holidays": {
+          "breakfast": "07.30 to 09.30 am",
+          "lunch": "12.30 to 02.30 pm",
+          "snacks": "05.00 to 06.30 pm",
+          "dinner": "07.00 to 09.00 pm"
+        },
+        "food_park_holidays_partial": {
+          "snacks_time": "5.00 PM TO 6.10 PM"
+        }
+      },
+      "verification_status": "needs_verification",
+      "raw_record": {
+        "name": "C Block Messes (Zenith / Food Exo / Shakthi)",
+        "category": "Hostel Mess / Dining",
+        "description": "Veg, Non-Veg, Special, and Food Park dining options in C Block Girls Hostel.",
+        "location": "C Block (Girls Hostel)",
+        "opening_hours": {
+          "veg_non_veg_mess_working_days": {
+            "breakfast": "07.00 to 09.00 am",
+            "lunch": "12.00 to 02.00 pm",
+            "snacks": "05.00 to 06.30 pm",
+            "dinner": "07.00 to 09.00 pm"
+          },
+          "veg_non_veg_mess_holidays": {
+            "breakfast": "07.30 to 09.30 am",
+            "lunch": "12.30 to 02.30 pm",
+            "snacks": "05.00 to 06.30 pm",
+            "dinner": "07.00 to 09.00 pm"
+          },
+          "food_park_holidays_partial": {
+            "snacks_time": "5.00 PM TO 6.10 PM"
+          }
+        },
+        "facilities_or_services": [
+          "Veg Mess (Zenith Food Solutions Pvt Ltd, GST NO: 33AAACZ4905G1ZI)",
+          "Non-Veg Mess",
+          "Special Mess",
+          "Food Park"
+        ],
+        "price_information": null,
+        "verification_status": "needs_verification"
+      }
+    },
+    {
+      "record_id": "CAMPUS-009",
+      "name": "C Block Night Mess",
+      "category": "Hostel Mess / Late-Night Dining",
+      "description": "Late-night mess facility inside C Block Girls Hostel.",
+      "location": "Ground Floor, C Block",
+      "opening_hours": "10 PM TO 12 AM",
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "C Block Night Mess",
+        "category": "Hostel Mess / Late-Night Dining",
+        "description": "Late-night mess facility inside C Block Girls Hostel.",
+        "location": "Ground Floor, C Block",
+        "opening_hours": "10 PM TO 12 AM",
+        "facilities_or_services": [
+          "Night mess dining"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-010",
+      "name": "C Block Hostel Shop",
+      "category": "Retail / Convenience Store",
+      "description": "In-hostel convenience shop for C Block Girls Hostel.",
+      "location": "Ground Floor, C Block",
+      "opening_hours": {
+        "weekdays": "9AM-8PM",
+        "weekend": "10AM-3PM"
+      },
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "C Block Hostel Shop",
+        "category": "Retail / Convenience Store",
+        "description": "In-hostel convenience shop for C Block Girls Hostel.",
+        "location": "Ground Floor, C Block",
+        "opening_hours": {
+          "weekdays": "9AM-8PM",
+          "weekend": "10AM-3PM"
+        },
+        "facilities_or_services": [
+          "General retail items"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-011",
+      "name": "Kaniyamuthu Fresh Fruit & Juice General Store",
+      "category": "Juice & Snack Shop / General Store",
+      "description": "Fresh fruit juice, milkshake, lemon special, cold milk, and fruit lassi stall/store located inside the Girls Hostel (C Block) shop area.",
+      "location": "C Block (Girls Hostel) Shop Area",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Kaniyamuthu Fresh Fruit & Juice General Store",
+        "category": "Juice & Snack Shop / General Store",
+        "description": "Fresh fruit juice, milkshake, lemon special, cold milk, and fruit lassi stall/store located inside the Girls Hostel (C Block) shop area.",
+        "location": "C Block (Girls Hostel) Shop Area",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Fresh Fruit Juices (300ml)",
+          "Fruit Milkshakes (300ml)",
+          "Lemon Specials",
+          "Cold Milk",
+          "Fruit Lassi"
+        ],
+        "price_information": {
+          "fresh_fruit_juices_300ml": {
+            "1. APPLE": 50,
+            "2. AMLA": 45,
+            "3. CARROT": 50,
+            "4. DRAGON FRUIT": 60,
+            "5. GRAPE": 50,
+            "6. GUAVA": 45,
+            "7. KIWI": 60,
+            "8. SUGAR CANE": 20,
+            "9. MUSK MELON": 40,
+            "10. MANGO": 50,
+            "11. MOSAMBI": 45,
+            "12. ORANGE": 50,
+            "13. POMEGRANATE": 50,
+            "14. PINEAPPLE": 45,
+            "15. PAPAYA": 35,
+            "16. WATERMELON": 35,
+            "17. FRUIT SALAD": 50,
+            "18. BEETROOT": 50,
+            "19. ABC": 60,
+            "20. TENDER COCONUT": "40/50/60",
+            "21. FRESH FRUIT": "M RATE + 10%"
+          },
+          "lemon_specials": {
+            "22. LIME (SWEET & SALT)": 20,
+            "23. PINEAPPLE LIME": 30,
+            "24. GRAPE LIME": 30,
+            "25. ORANGE LIME": 30,
+            "26. STRAWBERRY LIME": 35,
+            "27. MINT LIME": 25
+          },
+          "cold_milk": {
+            "28. ROSE MILK": 40,
+            "29. BADAM MILK": 40,
+            "30. COLD COFFEE": 40,
+            "31. COLD BOOST": 60,
+            "32. COLD HORLICKS": 60,
+            "33. COLD CHOCOLATE COFFEE": 70
+          },
+          "fruit_milkshakes_300ml": {
+            "34. AVOCADO": 60,
+            "35. APPLE": 55,
+            "36. BANANA": 55,
+            "37. PAPAYA": 45,
+            "38. DRAGON": 60,
+            "39. POMEGRANATE": 55,
+            "40. KIWI": 60,
+            "41. CARROT": 50,
+            "42. CHIKU": 55,
+            "43. DRY FRUIT": 70,
+            "44. FIG": 55,
+            "45. MANGO": 55,
+            "46. MUSK MELON": 40,
+            "47. STRAWBERRY": 60,
+            "48. DATES": 60,
+            "49. BEETROOT": 50,
+            "50. MUSK MELON WITH BOOST": 60,
+            "51. MUSKMELON WITH HORLICKS": 60,
+            "52. CHIKU WITH BOOST/HORLICKS": 60,
+            "53. DATES WITH BOOST/HORLICKS": 70,
+            "54. PEANUT BUTTER MILKSHAKE": 70
+          },
+          "fruit_lassi": {
+            "55. SWEET LASSI": 35,
+            "56. SALT LASSI": 30,
+            "57. MANGO LASSI": 45,
+            "58. STRAWBERRY LASSI": 45,
+            "59. APPLE LASSI": 45,
+            "60. CARROT LASSI": 45,
+            "61. BANANA LASSI": 45,
+            "62. VANILLA LASSI": 45,
+            "63. CHOCO LASSI": 45,
+            "64. BLACK CURRANT": 45,
+            "65. ROSE LASSI": 40,
+            "66. BADAM LASSI": 40
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-012",
+      "name": "C Block Counselling Room",
+      "category": "Student Support / Wellness",
+      "description": "In-hostel counselling room for C Block Girls Hostel residents.",
+      "location": "Ground Floor, C Block",
+      "opening_hours": "8:30PM-10:30PM",
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "C Block Counselling Room",
+        "category": "Student Support / Wellness",
+        "description": "In-hostel counselling room for C Block Girls Hostel residents.",
+        "location": "Ground Floor, C Block",
+        "opening_hours": "8:30PM-10:30PM",
+        "facilities_or_services": [
+          "Student counselling"
+        ],
+        "price_information": null,
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-013",
+      "name": "Chota Dhobi Laundry (C Block)",
+      "category": "Laundry Service",
+      "description": "In-hostel laundry service for C Block Girls Hostel.",
+      "location": "C Block (Girls Hostel)",
+      "opening_hours": {
+        "bag_giving_time": "9AM-2PM",
+        "bag_receiving_time": "3PM-6PM",
+        "weekly_off": "SUNDAY HOLIDAY"
+      },
+      "verification_status": "needs_verification",
+      "raw_record": {
+        "name": "Chota Dhobi Laundry (C Block)",
+        "category": "Laundry Service",
+        "description": "In-hostel laundry service for C Block Girls Hostel.",
+        "location": "C Block (Girls Hostel)",
+        "opening_hours": {
+          "bag_giving_time": "9AM-2PM",
+          "bag_receiving_time": "3PM-6PM",
+          "weekly_off": "SUNDAY HOLIDAY"
+        },
+        "facilities_or_services": [
+          "Student laundry service"
+        ],
+        "price_information": null,
+        "verification_status": "needs_verification"
+      }
+    },
+    {
+      "record_id": "CAMPUS-014",
+      "name": "Gazebo Menu Counter",
+      "category": "Food Court / Fast Food & Beverages",
+      "description": "Gazebo food counter serving sandwiches, wraps, snacks, momos, subs, desserts, milk shakes, fresh juices, burgers, pizza, pasta, noodles, omelettes, mocktails, and hot beverages.",
+      "location": "Gazebo (Foodspot), VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "Gazebo Menu Counter",
+        "category": "Food Court / Fast Food & Beverages",
+        "description": "Gazebo food counter serving sandwiches, wraps, snacks, momos, subs, desserts, milk shakes, fresh juices, burgers, pizza, pasta, noodles, omelettes, mocktails, and hot beverages.",
+        "location": "Gazebo (Foodspot), VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Fast food and beverages",
+          "Takeaway / Extra Packing available",
+          "Add-on toppings (Extra Mayo or Cheese)"
+        ],
+        "price_information": {
+          "sandwiches": {
+            "Veg Cheese": "Rs. 50",
+            "Chilli Cheese": "Rs. 50",
+            "Panner Cheese": "Rs. 60",
+            "Aloo Tikki": "Rs. 60",
+            "Veg Patty": "Rs. 70",
+            "Egg Mayo Cheese": "Rs. 50",
+            "Chicken Cheese": "Rs. 70",
+            "Chicken Patty": "Rs. 80",
+            "Chicken Sausage": "Rs. 80"
+          },
+          "wraps": {
+            "Panner": "Rs. 80",
+            "Panner 65": "Rs. 100",
+            "Veg Patty": "Rs. 80",
+            "Shredded Chicken": "Rs. 90",
+            "Chicken 65": "Rs. 100",
+            "Egg Wrap": "Rs. 70",
+            "Sausage Wrap": "Rs. 90"
+          },
+          "snacks": {
+            "Veg Puff": "Rs. 20",
+            "Samosa": "Rs. 20",
+            "Egg Puff": "Rs. 25",
+            "Chicken Puff": "Rs. 40",
+            "Veg Roll": "Rs. 40",
+            "French Fries": "Rs. 60",
+            "Cheese Corn Nuggets": "Rs. 60",
+            "Chicken Nuggets": "Rs. 70"
+          },
+          "momos": {
+            "Veg": "Rs. 60",
+            "Panner": "Rs. 70",
+            "Panner Tikka": "Rs. 80",
+            "Chicken": "Rs. 80"
+          },
+          "subs": {
+            "Aloo Tikka": "Rs. 80",
+            "Panner": "Rs. 90",
+            "Chicken": "Rs. 90"
+          },
+          "desserts": {
+            "Chocolate Truffle": "Rs. 50",
+            "Chocolate Swiss Roll": "Rs. 60",
+            "Chocolate Lava": "Rs. 60",
+            "Chocolate Mousse": "Rs. 50",
+            "Chocolate Brownie": "Rs. 60 (faded/needs_verification)",
+            "D.B.C": "Rs. 40 (faded/needs_verification)",
+            "Banana Bread": "Rs. 50 (faded/needs_verification)",
+            "Chocolate Tart": "Rs. 50",
+            "Chocolate Donut": "Rs. 50",
+            "Brownie With Ice Cream": "Rs. 90",
+            "Lava With Ice Cream": "Rs. 90",
+            "Truffle With Ice Cream": "Rs. 80",
+            "Swiss Roll With Ice Cram": "Rs. 90",
+            "Ice Cream Scoop": "Rs. 40"
+          },
+          "milk_shakes": {
+            "Vanilla": "Rs. 50",
+            "Banana": "Rs. 40",
+            "Butterscotch": "Rs. 60",
+            "Chocolate": "Rs. 60",
+            "Oreo": "Rs. 60",
+            "Strawberry": "Rs. 60",
+            "Cold Coffee": "Rs. 60",
+            "Cold Coffee + Ice Cream": "Rs. 90",
+            "Rose Milk": "Rs. 40",
+            "Cold Boost": "Rs. 50"
+          },
+          "fresh_juice": {
+            "Lime": "Rs. 30",
+            "Lime Soda": "Rs. 40",
+            "Watermelon": "Rs. 40",
+            "Pinapple": "Rs. 50",
+            "Orange": "Rs. 50",
+            "Sweet Lime": "Rs. 50",
+            "Pomegranate": "Rs. 60",
+            "Grape": "Rs. 50",
+            "Musk Melon": "Rs. 50"
+          },
+          "burger": {
+            "Veg": "Rs. 80",
+            "Chicken": "Rs. 100"
+          },
+          "pizza": {
+            "Veg": "Rs. 80",
+            "Chicken": "Rs. 100"
+          },
+          "pasta": {
+            "Veg": "Rs. 90 (faded/needs_verification)",
+            "Chicken": "Rs. 100"
+          },
+          "noodles": {
+            "Veg": "Rs. 80",
+            "Egg": "Rs. 90",
+            "Chicken": "Rs. 100"
+          },
+          "omelette": {
+            "Omelette": "Rs. 30",
+            "Bread Omelette": "Rs. 50"
+          },
+          "mocktails": {
+            "Lime Mint Cooler": "Rs. 40",
+            "Green Apple": "Rs. 50",
+            "Blueberry": "Rs. 50",
+            "Black Current": "Rs. 50",
+            "Lime & Grape": "Rs. 40"
+          },
+          "hot_beverages": {
+            "Tea": "Rs. 15",
+            "Lemon Tea": "Rs. 15",
+            "Black Tea": "Rs. 15",
+            "Coffee": "Rs. 15",
+            "Black Coffee": "Rs. 15",
+            "Hot Chocolate": "Rs. 30",
+            "Hot Boost": "Rs. 30"
+          },
+          "extras": {
+            "Extra Packing": "Rs. 5",
+            "Extra Mayo or Cheese": "Rs. 10"
+          }
+        },
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-015",
+      "name": "Wajhiyyah Foods LLP",
+      "category": "Food Court / South Indian, North Indian & Indo-Chinese",
+      "description": "Food stall inside Gazebo serving South Indian breakfast/tiffin varieties, North Indian dishes, biriyani, fried rice, noodles, and kothu parotta.",
+      "location": "Gazebo (Foodspot), VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Wajhiyyah Foods LLP",
+        "category": "Food Court / South Indian, North Indian & Indo-Chinese",
+        "description": "Food stall inside Gazebo serving South Indian breakfast/tiffin varieties, North Indian dishes, biriyani, fried rice, noodles, and kothu parotta.",
+        "location": "Gazebo (Foodspot), VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Breakfast, Lunch, and Dinner items"
+        ],
+        "price_information": {
+          "new_items": {
+            "Ghee Thattu Idly": 60,
+            "Ghee Thattu Idly with Podi": 70,
+            "Butter Podi Dosai": 100,
+            "Podi Masala Dosai": 100,
+            "Butter Masala Dosai": 110,
+            "Benne Dosai": 120,
+            "Mysore Dosai": 120,
+            "Onion Rava Dosa": 125,
+            "Onion Rava Masala Dosa": 135,
+            "Mysore Masala Dosai": 140,
+            "Egg Laaba": 120,
+            "2 Paratha Chicken Curry": 150,
+            "Chicken Laaba": 150,
+            "Schezwan Chicken Rice": 155,
+            "Schezwan Paneer Rice": 160
+          },
+          "breakfast": {
+            "Vada small": 20,
+            "IDLI (2nos)": 40,
+            "Pongal": 65,
+            "Kitchadi": 65,
+            "Plain Dosai": 65,
+            "Poori Bhaji": 70,
+            "Plain Uthappam": 70,
+            "Onion Dosai": 85,
+            "Masala Dosai": 90,
+            "Butter Dosai": 95,
+            "Chole Bhature": 90,
+            "Podi Dosai": 95,
+            "Egg Dosai": 100,
+            "Ghee Roast Dosai": 110,
+            "Ghee Roast Masala Dosai": 115,
+            "Paneer Dosai": 140
+          },
+          "lunch": {
+            "Chapati": 35,
+            "Gobi 65": 100,
+            "Veg Fried Rice": 115,
+            "Schezwan Veg Rice": 120,
+            "Veg NOODLES": 130,
+            "Veg Biriyani": 135,
+            "Paneer Fried Rice": 140,
+            "Chicken Fried Rice": 150,
+            "Chicken Biriyani": 170,
+            "Chicken 65 Biryani": 180
+          },
+          "dinner": {
+            "Veg Fried Rice": 115,
+            "Schezwan Veg Rice": 120,
+            "Veg NOODLES": 130,
+            "Paneer Fried Rice": 140,
+            "Chicken Fried Rice": 150,
+            "Chicken 65": 150,
+            "Veg Kothu Parotta": 150,
+            "Egg Kothu Parotta": 150,
+            "Chicken Kothu Parotta": 175
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-016",
+      "name": "Gazebo Shakes, Ice Cream & Mocktails Stall",
+      "category": "Food Court / Shakes, Ice Cream & Mocktails",
+      "description": "Specialty dessert and beverage stall at Gazebo offering shakes, freak shakes, ice creams, waffles, lassi, fruit mocktails, mojitos, falooda, boba drinks, and protein bowls/shakes.",
+      "location": "Gazebo (Foodspot), VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Gazebo Shakes, Ice Cream & Mocktails Stall",
+        "category": "Food Court / Shakes, Ice Cream & Mocktails",
+        "description": "Specialty dessert and beverage stall at Gazebo offering shakes, freak shakes, ice creams, waffles, lassi, fruit mocktails, mojitos, falooda, boba drinks, and protein bowls/shakes.",
+        "location": "Gazebo (Foodspot), VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Shakes, Freak Shakes, Ice Creams, Waffles, Boba Drinks, Mojitos, Falooda, Protein Shakes"
+        ],
+        "price_information": {
+          "shake_shack": {
+            "group_price_70": [
+              "KIT KAT IT",
+              "RASMALAI",
+              "BUBBLE GUM",
+              "WHITE HOUSE",
+              "DEEP PURPLE",
+              "CHUCK BERRY",
+              "PINACOLADA",
+              "CARAMALTE",
+              "TROPICAL MIX",
+              "CRAZY CARAMEL",
+              "AMERICANA VANILLA",
+              "WATER MELON SHAKE"
+            ],
+            "group_price_90": [
+              "SHARJAH SHAKE",
+              "BOURBON SHAKE"
+            ]
+          },
+          "shake_make": {
+            "group_price_50": [
+              "BOOST",
+              "BELGIAN CHOCOLATE",
+              "BANNANA BONKERS",
+              "FERRORO ROCKER",
+              "GUAVA",
+              "BODY COOLER",
+              "SNOWBERRY",
+              "VANILLA/APPLE SHAKE",
+              "MUSK MELON"
+            ],
+            "KIWI SHAKE": 60,
+            "KULFI SHAKE": 60,
+            "COCONUT SHAKE": 60,
+            "BADAM SHAKE": 60,
+            "PISTA SHAKE": 70,
+            "ANJEER SHAKE": 80
+          },
+          "oh_oreo": {
+            "OREO": 60,
+            "group_price_70": [
+              "OREO BOOST",
+              "OREO N CREAM",
+              "CHOCO OREO",
+              "OREO COFFEE",
+              "OREO BANNANA",
+              "OREO N STRAWBERRY"
+            ]
+          },
+          "brownie_shake": {
+            "group_price_90": [
+              "OREO BROWNIE",
+              "NUTELLA BROWNIE",
+              "CARAMEL BROWNIE",
+              "CHOCOLATE BROWNIE"
+            ]
+          },
+          "nutella_nerdshake": {
+            "group_price_90": [
+              "NUTELLA",
+              "COFFEE NUTELLA",
+              "NUTELLA BANNANA",
+              "CHOCO CHIPS NUTELLA"
+            ]
+          },
+          "shakes_with_cakes": {
+            "group_price_80": [
+              "BELGIUM CHIPS",
+              "HAZZY HAZELNUT",
+              "HOP SCOTCH BUTTER SCOTCH"
+            ]
+          },
+          "velvet_series": {
+            "group_price_80": [
+              "RED VELVET",
+              "PURPLE VELVET",
+              "CHOCO VELVET"
+            ]
+          },
+          "shake_with_ice_cream": {
+            "MOHABBAT KA SHARBAT": 80,
+            "KOFFEE WITH ICE CREAM": 90,
+            "LYCHEE WITH ICE CREAM": 90,
+            "MONTE CARLO VANILLA": 90,
+            "ROCK LIKE AN INDIAN": 90,
+            "OREO MUD": 100,
+            "MISSISSIPPI MUD": 100,
+            "MUD KOFFEE": 100,
+            "MANGO BERRY": 100,
+            "MANGO SNOW": 100
+          },
+          "freak_shake": {
+            "group_price_150": [
+              "BROWNIE BREEZE",
+              "WIZARD OF OREOS",
+              "BEAUTY & THE BOOST",
+              "TINTIN OF CHOCOLATE",
+              "CHOCOLATE COWBOY",
+              "PEANUTS OF CARIBBEAN",
+              "STRAWBERRY BANNANA",
+              "BLAZING BUBBLE GUM",
+              "RED VELVET VANILLA",
+              "THE DARK CHOCOLATE KNIGHT"
+            ]
+          },
+          "sweet_tooth_icecream": {
+            "KULFI": 40,
+            "SINFUL BROWNIE": 90,
+            "CREAM & COOKIE": 90,
+            "DEATH BY CHOCOLATE": 120,
+            "BUTTERSCOTCH FUDGE": 120,
+            "DRY FRUIT SUNDAE": 120,
+            "HOT CHOCOLATE FUDGE": 130,
+            "FRUIT PLATTER WITH CHOCOLATE & CREAM": 140
+          },
+          "nutellas_icecream": {
+            "group_price_120": [
+              "NUTELLA BROWNIE",
+              "NUTELLA SCOTCH FUDGE",
+              "NUTELLA BISCOFF BROWNIE"
+            ]
+          },
+          "waffles": {
+            "group_price_100": [
+              "BISCOFF",
+              "NUTELLA",
+              "MIX CHOCOLATE",
+              "BLUEBERRY+ CHOCOLATE",
+              "STRAWBERRY+CHOCOLATE"
+            ],
+            "WAFFLE BOWL": 150
+          },
+          "cream_cone_corner": {
+            "group_price_60": [
+              "BISCOFF",
+              "NUTELLA",
+              "DARK CHOCO",
+              "WHITE CHOCO",
+              "PISTACHIO",
+              "OREO N CREAM"
+            ]
+          },
+          "boba_ice_cream": {
+            "group_price_60": [
+              "ASSORTED JELLY / BOBA",
+              "VANILLA / BUTTERSCOTCH",
+              "STRAWBERRY / CHOCOLATE",
+              "LYCHEE/MANGO / COFFEE/PEACH",
+              "PASSION FRUIT / BLUEBERRY",
+              "LEMON / GREEN APPLE / COCONUT"
+            ]
+          },
+          "protein_bowl": {
+            "group_price_120": [
+              "COFFEE FLAKES",
+              "BANNANA FLAKES",
+              "FRUITS FLAKES"
+            ]
+          },
+          "proteins": {
+            "NATURAL WHEY PROTEIN": 80,
+            "WHEY PROTEIN": 90,
+            "FLAVOURED WHEY PROTEIN": 100
+          },
+          "lassi": {
+            "SWEET LASSI": 40,
+            "MANGO/BANNANA": 50,
+            "BLUEBERRY": 60,
+            "ROSE": 60,
+            "CHOCOLATE": 60,
+            "KIWI/STRAWBERRY": 60,
+            "FRUIT LASSI": 70,
+            "KESAR / BADAM": 70,
+            "SHAHI LASSI": 80,
+            "DRY FRUIT LASSI": 80
+          },
+          "mango_man": {
+            "MANGO BANGO": 70,
+            "MANGO MANIA 1 (v)": 70,
+            "MANGO MANIA 2 (S)": 70,
+            "MANGO BERRY 3 (B)": 70,
+            "MANGO MASTANI": 90
+          },
+          "lychee_special": {
+            "group_price_90": [
+              "LYCHEE & LYCHEE",
+              "LYCHEE & MANGO",
+              "LYCHEE & COCONUT",
+              "LYCHEE & BLUEBERRY"
+            ]
+          },
+          "fruity_fresh": {
+            "FRESH FRUIT BOWL": 60,
+            "FRUIT & CREAM": 70,
+            "FRUIT SALAD WITH ICE CREAM": 90
+          },
+          "iced_coffee_latte": {
+            "group_price_90": [
+              "AMERICANO LATTE",
+              "ITALIAN BERRY",
+              "ORANGE COUNTY"
+            ]
+          },
+          "wicked_snow_flakes": {
+            "ASSORTED": 80
+          },
+          "fruit_mocktails": {
+            "group_price_80": [
+              "BMW / JAMAICAN",
+              "HEALTHY BERRY",
+              "CABANA BANNANA",
+              "CRAZY CRANBERRY",
+              "ALPHONSO HAVANA"
+            ]
+          },
+          "de_tox_with_basil": {
+            "group_price_70": [
+              "LYCHEE / LEMON",
+              "PINEAPPLE / WATER MELON",
+              "PASSION FRUIT",
+              "POMEGRANATE"
+            ]
+          },
+          "indian_coolers": {
+            "group_price_50": [
+              "REFRESHING ROOH COOLER",
+              "LYCHEE / PULPY GRAPES COOLER"
+            ]
+          },
+          "digestives": {
+            "FRESH LIME": 30,
+            "JAL JEERA": 40,
+            "FRESH LIME SODA": 40,
+            "FORREST MINT LIME": 50,
+            "CARROT GINGER LIME": 50,
+            "BLUE / RED / PURPLE LIME": 60
+          },
+          "freyo_fruits": {
+            "group_price_90": [
+              "ASSORTED",
+              "VANILLA / COFFEE COMBO",
+              "BELGIUM / MANGO COMBO",
+              "LEMON / BLUEBERRY",
+              "GRAPES / LITCHI",
+              "PINEAPPLE COMBO"
+            ]
+          },
+          "chilled_mojitos": {
+            "group_price_70": [
+              "WATER MELON MOJO",
+              "MANGO / PINEAPPLE MOJO",
+              "TANGY LEMON / POMEGRANATE",
+              "KIWI BLUE BERRY / LYCHEE MOJO",
+              "PINEAPPLE / MANGO COCONUT",
+              "CRANBERRY / COCONUT MOJO",
+              "KALA KHATA / PASSION FRUIT",
+              "PULPY GRAPES / MANGO BERRY"
+            ]
+          },
+          "falooda": {
+            "CREAM FALOODA": 70,
+            "KEASR FALOODA": 80,
+            "KULFI FALOODA": 90,
+            "BOMBAY STYLE FALOODA": 100,
+            "BLK CURRANT FALOODA": 100,
+            "FRUIT FALOODA": 100,
+            "ROYAL FALOODA": 120
+          },
+          "avacado_special": {
+            "group_price_80": [
+              "AVACADO",
+              "AVACADO MANGO",
+              "AVACADO BLUE BERRY",
+              "AVACADO BANNANA",
+              "AVACADO STRAWBERRY"
+            ]
+          },
+          "magical_softy_swirls": {
+            "VA VANILLA": 40,
+            "COCO CHOCO": 40,
+            "BUTTER SCOTCH": 50,
+            "MANGO": 50
+          },
+          "hot_chocolate": {
+            "HOT COCOA / HOT BADAM": 50
+          },
+          "parfait_in_a_can": {
+            "group_price_100": [
+              "BROWNIE NUTELLA PARFAIT",
+              "CHOCO STRAWBERRY PARFAIT",
+              "PISTACHIO SPREAD PARFAIT"
+            ]
+          },
+          "slushy": {
+            "group_price_50": [
+              "KALA KHATA",
+              "BLK CURRANT",
+              "BLUE LAGOON",
+              "COLA SLUSHY",
+              "ORANGE / GREEN APPLE",
+              "MANGO / LEMON / LYCHEE"
+            ]
+          },
+          "koffee_affairs": {
+            "group_price_70": [
+              "SCOTCH KOFFEE",
+              "BELGIUM KOFFEE",
+              "HARD ROCK KOFFEE",
+              "KOFFEE ON THE ROCKS",
+              "STRAWBERRY KOFFEE",
+              "FERRERO KOFFEE",
+              "MOCHA / CARAMEL MOCHA",
+              "IRISH KOFFEE / OREO MOCHA"
+            ]
+          },
+          "floats": {
+            "group_price_60": [
+              "COKE FLOAT",
+              "MANGO FLOAT",
+              "ROSE MILK FLOAT",
+              "BADAM FLOAT"
+            ]
+          },
+          "soda_pops_in_a_can": {
+            "group_price_80": [
+              "ASSORTED FLAVOURED",
+              "BLUEBERRY / KIWI SODA",
+              "LYCHEE / MANGO SODA",
+              "PEACH / STRAWBERRY SODA",
+              "PINEAPPLE SODA / PASSION HONEY",
+              "LEMON HONEY / NIGHT SEA"
+            ]
+          },
+          "bubbly_boba_in_a_can": {
+            "group_price_100": [
+              "FRUIT PUNCH",
+              "PEACH BUBBLE",
+              "LYCHEE BUBBLE",
+              "BLUE MOON BUBBLE",
+              "PINEAPPLE BUBBLE",
+              "PURPLE HAZE BUBBLE",
+              "WATER MELON BUBBLE",
+              "WINTER MELON BUBBLE",
+              "BRAZILIAN LEMONADE",
+              "GREEN APPLE BUBBLE",
+              "PASSION HONEY BUBBLE"
+            ]
+          },
+          "cloudy_in_a_can": {
+            "group_price_120": [
+              "EARTH CLOUD",
+              "BARBIE CLOUD",
+              "MOUNTAIN CLOUD",
+              "RAINBOW CLOUD",
+              "VERY BERRY CLOUD",
+              "GREEN LANTERN CLOUD",
+              "OREO BRULEE CLOUD",
+              "DARK NUTELLA CLOUD",
+              "COLD CREAM CLOUD",
+              "WINTER MELON CLOUD",
+              "FRUIT MANGA CLOUD",
+              "COFFEE BURST CLOUD"
+            ],
+            "SUPERMAN,S WHEY": 150
+          },
+          "coco_nutt": {
+            "group_price_70": [
+              "MUSK ELON NUTT COOLER",
+              "MANGO NUTT COOLER",
+              "WATER MELON NUTT COOLER",
+              "PINEAPPLE NUTT COOLER"
+            ]
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-017",
+      "name": "Gazebo Millets, Shawarma, Chaat & Snacks Stall",
+      "category": "Food Court / Healthy & Street Food",
+      "description": "Gazebo stall offering millet-based sandwiches/wraps/dosas, shawarma, chaat, snacks, traditional drinks, fresh juices, milkshakes, lunch items, soup, noodles, rolls, cut fruits, and Arun Ice Cream varieties.",
+      "location": "Gazebo (Foodspot), VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "Gazebo Millets, Shawarma, Chaat & Snacks Stall",
+        "category": "Food Court / Healthy & Street Food",
+        "description": "Gazebo stall offering millet-based sandwiches/wraps/dosas, shawarma, chaat, snacks, traditional drinks, fresh juices, milkshakes, lunch items, soup, noodles, rolls, cut fruits, and Arun Ice Cream varieties.",
+        "location": "Gazebo (Foodspot), VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "No Dalda, Ajinomoto, or food colours used",
+          "Home-made masala & cold-pressed oil used",
+          "Parcel charges extra",
+          "Function orders taken",
+          "Arun Ice Cream varieties available"
+        ],
+        "price_information": {
+          "drinks": {
+            "1. Tea": "Rs. 15.00",
+            "2. Coffee": "Rs. 15.00",
+            "3. Filter Coffee": "Rs. 25.00",
+            "4. Badam/ Ragi Malt": "Rs. 30.00",
+            "5. Nannari Sarbath": "Rs. 40.00",
+            "6. Buttermilk": "Rs. 40.00",
+            "7. Rosemilk": "Rs. 60.00"
+          },
+          "juice": {
+            "1. Sugarcane Juice": "Rs. 40.00",
+            "2. Vazhaithandu Juice": "Rs. 50.00",
+            "3. Carrot Juice": "Rs. 50.00",
+            "4. Beetroot Juice": "Rs. 50.00"
+          },
+          "milkshakes": {
+            "1. Pineapple Milkshake": "Rs. 80.00",
+            "2. Banana Milshake": "Rs. 80.00",
+            "3. Strawberry Milkshake": "Rs. 80.00",
+            "4. Pomegranate Milkshake": "Rs. 80.00",
+            "5. Chiku Milkshake": "Rs. 80.00",
+            "6. Mango Milkshake": "Rs. 80.00"
+          },
+          "dosa": {
+            "1. Idli (2Nos)": "Rs. 50.00",
+            "2. Set Dosa": "Rs. 50.00",
+            "3. Adai Dosa (4 Dhalls)": "Rs. 60.00",
+            "4. Curry Lea Dosa": "Rs. 60.00",
+            "5. Drumstick Leaf Dosa": "Rs. 60.00",
+            "6. Ragi Dosa": "Rs. 60.00",
+            "7. Kambu (Rye) Dosa": "Rs. 60.00",
+            "8. Dhall Podi Dosa (sesame)": "Rs. 70.00",
+            "9. Egg-Dosa": "Rs. 70.00"
+          },
+          "lunch": {
+            "1. Sambar Rice": "Rs. 70.00",
+            "2. Curd Rice": "Rs. 70.00",
+            "3. Parotta Veg": "Rs. 70.00",
+            "4. Parotta Chicken": "Rs. 80.00"
+          },
+          "soup": {
+            "1. Vegetable Soup": "Rs. 60.00",
+            "2. Chicken Soup": "Rs. 80.00"
+          },
+          "noodles": {
+            "1. Maggie Flavour Masala Noodles": "Rs. 70.00",
+            "2. Maggie Peri peri": "Rs. 80.00",
+            "3. Maggie Cheese, Egg": "Rs. 90.00",
+            "4. Maggie Chicken": "Rs. 100.00"
+          },
+          "roll": {
+            "1. Roll": "Rs. 50.00"
+          },
+          "sandwich": {
+            "1. Millets & Sprouts Veg Sandwich": "Rs. 80.00",
+            "2. Millets & Sprouts Corn Sandwich": "Rs. 80.00",
+            "3. Masala Cheese Tost Sandwich": "Rs. 90.00"
+          },
+          "wrap": {
+            "1. Millets & Sprouts Wrap": "Rs. 70.00"
+          },
+          "shawarma": {
+            "1. Regular Chicken Shawarma Roll": "Rs. 90.00",
+            "2. Regular Plate Shawarma": "Rs. 110.00",
+            "3. Chilli Cheese Regular Roll": "Rs. 110.00",
+            "4. Regular Peri Peri Shawarma Roll": "Rs. 100.00",
+            "5. Spl. Whole Chicken Shawarma Roll": "Rs. 130.00",
+            "6. Chilli Cheese Regular Plate": "Rs. 140.00",
+            "7. Spl. Plate Chicken Shawarma": "Rs. 150.00",
+            "8. Spl. Chilli Cheese Roll": "Rs. 150.00",
+            "9. Spl Peri Peri Shawarma Plate": "Rs. 160.00",
+            "10. Spl. Chilli Cheese Plate": "Rs. 170.00"
+          },
+          "chaat": {
+            "1. Bhel Poori": "Rs. 50.00",
+            "2. Pani Poori": "Rs. 50.00",
+            "3. Mushroom Fry masala": "Rs. 50.00",
+            "4. Aloo Chaat": "Rs. 50.00",
+            "5. Vada Pav": "Rs. 50.00",
+            "6. Masala Poori": "Rs. 60.00",
+            "7. Dahi Bhel Poori": "Rs. 60.00",
+            "8. Sev Poori": "Rs. 60.00",
+            "9. Channa Samosa": "Rs. 60.00",
+            "10. Dahi Samosa": "Rs. 60.00",
+            "11. Cutlet Chenna": "Rs. 60.00",
+            "12. Pav Bhaji": "Rs. 80.00",
+            "13. Cheese Pav Bhaji": "Rs. 90.00"
+          },
+          "snacks": {
+            "1. Veg Puff": "Rs. 20.00",
+            "2. Egg Puff": "Rs. 25.00",
+            "3. Chicken Puff": "Rs. 30.00",
+            "4. Sundal (channa)": "Rs. 40.00",
+            "5. Vegetable Cutlet 2pc": "Rs. 30.00",
+            "6. Veg.Samosa 2pc": "Rs. 30.00",
+            "7. Kuzhi Paniyaram-4pc": "Rs. 30.00",
+            "8. Keerai Vadai-2 pc": "Rs. 30.00",
+            "9. Veg. Bajji-2 pc": "Rs. 30.00",
+            "10. Potato Pops": "Rs. 60.00",
+            "11. Spring Potato": "Rs. 60.00",
+            "12. Veg Pakoda": "Rs. 60.00",
+            "13. Chicken Pakoda": "Rs. 100.00",
+            "Sweet corn": "Rs. 50.00"
+          },
+          "cut_fruits": {
+            "1. Watermelon": "Rs. 40.00",
+            "2. Mixed Cut Fruits": "Rs. 50.00",
+            "3. Ice Cream + Fruits": "Rs. 70.00"
+          }
+        },
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-018",
+      "name": "Carewell Cafe (AB3)",
+      "category": "Campus Cafe / Canteen",
+      "description": "Cafe located in Academic Block 3 (AB3) serving morning refreshments, sandwiches, egg varieties, Chinese starters and main courses, fresh juices, Indian main courses, South Indian breakfast/lunch, snacks, and MRP beverages/biscuits.",
+      "location": "AB3 (Academic Block 3), VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "Carewell Cafe (AB3)",
+        "category": "Campus Cafe / Canteen",
+        "description": "Cafe located in Academic Block 3 (AB3) serving morning refreshments, sandwiches, egg varieties, Chinese starters and main courses, fresh juices, Indian main courses, South Indian breakfast/lunch, snacks, and MRP beverages/biscuits.",
+        "location": "AB3 (Academic Block 3), VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Morning Refreshments, Breakfast, Lunch, Snacks, Chinese & Indian Meals, Fresh Juices, Egg Orders",
+          "Biscuits, Cool Drinks, and Ice Cream sold at MRP"
+        ],
+        "price_information": {
+          "morning_refreshments": {
+            "Tea 100 Ml": 15,
+            "Masala Tea": 20,
+            "Black Tea": 20,
+            "Lemon Tea": 20,
+            "Green Tea": 20,
+            "Filter Coffee": 20,
+            "Black Coffee": 20,
+            "Horlicks": 30,
+            "Boost": 30,
+            "Bournvita": 30,
+            "Nattu Sakkarai Tea": 20,
+            "Nattu Sakkarai Coffee": 25,
+            "Milk": 15,
+            "Nattu Sakkarai Milk": 20
+          },
+          "sandwich_verities": {
+            "Veg Sandwich": 50,
+            "Egg Sandwich": 70,
+            "Panner Sandwich": 70,
+            "Gralic&cheese Sandwich": 60,
+            "Chicken Sandwich": 90,
+            "Extra Cheese": 10
+          },
+          "egg_verieties": {
+            "BOLIED EGG": 15,
+            "HALF BOIL": 20,
+            "FULL BOIL": 20,
+            "OMELETTE": 40,
+            "EGG BHURJI": 40
+          },
+          "chinese_main_course_and_starter": {
+            "Veg Fried Rice": 80,
+            "Egg Fried Rice": 90,
+            "Paneer Fried Rice": 100,
+            "Chicken Fried Rice": 120,
+            "Veg Noodles": 80,
+            "Egg Noodles": 90,
+            "Chicken Noodles": 120,
+            "Chilli Gobi": 90,
+            "Chilli Mushroom": 90,
+            "Chilli Panner": 90,
+            "Gobi Manchurian": 90,
+            "Mushroom Manchurian": 90,
+            "Panner Manchurian": 90,
+            "Chilli Chicken": 120,
+            "Chicken 65": 120
+          },
+          "fresh_juice": {
+            "BUTTER MILK": 30,
+            "LASSI": 45,
+            "WATER MELON": 50,
+            "POMEGRANATE": 70,
+            "LEMON JUICE": 30,
+            "FRESH LIME SODA": 35
+          },
+          "indian_main_course": {
+            "VEG BIRIYANI": 100,
+            "VEG PULAO": 100,
+            "CHICKEN BIRIYANI": 120,
+            "CHICKEN 65 BIRIYANI": 150,
+            "PLAIN BIRIYANI": 90,
+            "CHAPPATHI WITH GRAVY 2 NOS": 30
+          },
+          "snacks_menu": {
+            "Medhu Vada": 15,
+            "Masala Vada": 15,
+            "Veg Bonda": 15,
+            "Pani Poori 6 Nos": 30,
+            "Bhelpoori": 35,
+            "Bread Bhaji 1 Nos": 15,
+            "Onion Bhaji 1 Nos": 15,
+            "Vazhakkai Bhaji 1 Nos": 15,
+            "Egg Bhaji 1 Nos": 20,
+            "Potato Bhaji 1 Nos": 15,
+            "Keerai Vada 1 Nos": 15,
+            "Onion Pokada": 25,
+            "Seaiyam Sweet Bonda": 20,
+            "Gobi 65": 40,
+            "Bhandi Pokada": 40,
+            "Veg Samosa": 15,
+            "Veg Cutlet": 15,
+            "Sambar Vada": 25,
+            "Curd Vada": 25,
+            "Sweet Corn": 25,
+            "Peanut Plain": 25,
+            "Masala Peanut": 30,
+            "Red Rice Puttu": 25,
+            "Boiled Channa": 25,
+            "Masala Channa": 25,
+            "Boiled Green Peas": 25,
+            "Kuzhakattai Sweet": 25
+          },
+          "breakfast_menu": {
+            "Idly 2 Nos": 30,
+            "Mini Sambar Idly": 30,
+            "Plain Dosa": 45,
+            "Masala Dosa": 55,
+            "Podi Dosa": 50,
+            "Kal Dosa 2 Nos": 50,
+            "Onion Dosa": 55,
+            "Egg Dosa": 60,
+            "Ghee Dosa": 60,
+            "Butter Dosa": 60,
+            "Panner Dosa": 70,
+            "Mushroom Dosa": 70,
+            "Veg Uthappam 2 Nos": 50,
+            "Onion Uthappam 2 Nos": 55,
+            "Pongal": 40,
+            "Rava Kichadi": 40,
+            "Semiya Rava Kichadi": 40,
+            "Poori With Veg Curry 2 Nos": 50,
+            "Chappati With Channa Masala": 40
+          },
+          "south_indian_main_course": {
+            "SAMBAR RICE": 70,
+            "CURD RICE": 60,
+            "LEMON RICE": 60,
+            "PODI RICE": 60,
+            "RASAM SADAM": 60,
+            "TOMATO RICE": 70
+          },
+          "retail_mrp_items": {
+            "Biscuit": "@MRP",
+            "Cool Drinks": "@MRP",
+            "Ice Cream": "@MRP"
+          },
+          "whiteboard_daily_specials": {
+            "date_written": "1/10/2026",
+            "lunch_menu": {
+              "SAMBAR RICE": "70/-",
+              "LEMON RICE": "60/-",
+              "TOMATO RICE": "70/-",
+              "CURD RICE": "70/- (partially cropped)"
+            },
+            "egg_order": {
+              "BOILED EGG": 15,
+              "OMELETTE": 40,
+              "EGG PODIMAS": 40,
+              "HALF BOIL": 20,
+              "FULL BOIL": 20
+            }
+          }
+        },
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-019",
+      "name": "SRRC | GYM Khaana (Unit of Shree Raja Rajeshwari Catering (P) Ltd.)",
+      "category": "Campus Restaurant / Multi-Cuisine Dining (AC)",
+      "description": "Air-conditioned restaurant ('GYM Khaana', a unit of Shree Raja Rajeshwari Catering (P) Ltd.) serving South Indian breakfast, snacks, thali/executive meals, North Indian combos, soups, salads, veg & non-veg Chinese/Indian starters and gravies, tandoor, grill, barbeque, pasta, shawarma, chaat, juices, milkshakes, and desserts.",
+      "location": "Below VIT Gymnasium, VIT Chennai (needs_verification - location not printed on menu board itself)",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "SRRC | GYM Khaana (Unit of Shree Raja Rajeshwari Catering (P) Ltd.)",
+        "category": "Campus Restaurant / Multi-Cuisine Dining (AC)",
+        "description": "Air-conditioned restaurant ('GYM Khaana', a unit of Shree Raja Rajeshwari Catering (P) Ltd.) serving South Indian breakfast, snacks, thali/executive meals, North Indian combos, soups, salads, veg & non-veg Chinese/Indian starters and gravies, tandoor, grill, barbeque, pasta, shawarma, chaat, juices, milkshakes, and desserts.",
+        "location": "Below VIT Gymnasium, VIT Chennai (needs_verification - location not printed on menu board itself)",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Air-Conditioned (A/C) Dining",
+          "Rates inclusive of GST @ 5%",
+          "Take away available (extra charges of Rs 10/-)",
+          "Maximum 20 minutes to deliver the food (subject to availability)"
+        ],
+        "price_information": {
+          "breakfast_ac": {
+            "IDLY (2 NOS)": "₹25",
+            "SAMBAR IDLY (2 NOS)": "₹34",
+            "VADA 1 (40 GRM)": "₹20",
+            "SAMBAR VADA (1 NO)": "₹25",
+            "CURD VADA (1 NO)": "₹28",
+            "VADA CURRY (60 GRM)": "₹23",
+            "PONGAL (150 GRM)": "₹65",
+            "KAL DOSA": "₹56",
+            "PLAIN DOSA": "₹65",
+            "GHEE ROAST SPL": "₹74",
+            "GHEE ROAST MASALA": "₹80",
+            "MYSORE MASALA DOSA": "₹86",
+            "PANEER MASALA DOSA": "₹86",
+            "MUSHROOM MASALA DOSA": "₹86",
+            "THAKKALI THOKKU DOSA": "₹86",
+            "SCZHEWAN DOSA (PLAIN)": "₹86",
+            "SCZHEWAN PANEER MASALA DOSA": "₹86",
+            "SCZHEWAN MUSHROOM MASALA DOSA": "₹86",
+            "CORN CHEESE DOSA": "₹86",
+            "ALOO PARATHA WITH CURD": "₹40",
+            "CHOLA POORI": "₹57",
+            "CHICKEN CHEESE DOSAI": "₹86",
+            "CHICKEN CURRY DOSAI/KEEMA": "₹115",
+            "YERA THOKKU DOSA": "₹115",
+            "UTTAPAM": "₹80",
+            "PLAIN ONION UTTAPAM": "₹80",
+            "ONION DOSA": "₹80",
+            "MASALA DOSA": "₹80",
+            "PODI DOSA": "₹80",
+            "GHEE ROAST": "₹74",
+            "GHEE PODI DOSA": "₹74",
+            "GHEE ROAST MASALA (2nd listing)": "₹74",
+            "EGG DOSA": "₹110",
+            "UPPUMA (SEMIYA/RAVA)": "₹80",
+            "RAVA KITCHIDI": "₹55",
+            "POORI MASALA": "₹65",
+            "CORNFLAKES (50 GRM + HOT MILK)": "₹40",
+            "TEA": "₹23",
+            "COFFEE": "₹23",
+            "LEMON TEA/BLACK COFFEE": "₹28",
+            "HORLICKS": "₹28",
+            "BOOST": "₹28",
+            "MILK": "₹28"
+          },
+          "snacks": {
+            "ONION PAKKODA (80 GMS)": "₹50",
+            "ASSORTED BAJJI (2 NOS)": "₹50",
+            "BREAD BAJJI (2 NOS)": "₹40",
+            "MYSORE BONDA (2 NOS)": "₹40"
+          },
+          "meals": {
+            "THALI MEALS": "₹130",
+            "EXECUTIVE LUNCH (SWEET, PULKA-2NOS, VEG CURRY, VEG PULAO, RAITHA, RICE, SAMBAR, KARAKULAMBU, RASAM, PORIYAL, KOOTU, CURD, APPALAM, PICKLE, ICE CREAM-1 SCOOP)": "₹135",
+            "NORTH-INDIAN COMBO (VEG) (SWEET, VEG-BIRIYANI, RAITHA, ROTI, VEG SABHJI, VEG DRY, RICE, CURD, SALAD, PICKLE, PAPAD)": "₹125",
+            "BISIBELABATH / CURD RICE": "₹50",
+            "CURD": "₹17"
+          },
+          "soup_veg": {
+            "VEG CLEAR SOUP": "₹55",
+            "SWEET CORN VEG SOUP": "₹69",
+            "HOT & SOUR VEG SOUP": "₹69",
+            "BURNT GARLIC SOUP": "₹50",
+            "TOMATO SOUP": "₹69",
+            "VEG MANCHOW SOUP": "₹69"
+          },
+          "soup_non_veg": {
+            "CHICKEN CLEAR SOUP": "₹80",
+            "SWEET CORN CHICKEN SOUP": "₹80",
+            "HOT & SOUR CHICKEN SOUP": "₹80",
+            "CHICKEN MANCHOW SOUP": "₹80",
+            "CREAM OF CHICKEN SOUP": "₹80"
+          },
+          "salad_raitha_veg": {
+            "GREEN SALAD": "₹45",
+            "RUSSIAN SALAD": "₹55",
+            "ONION RAITHA": "₹35",
+            "MIXED RAITHA": "₹45"
+          },
+          "rice_and_noodles_veg": {
+            "VEG FRIED RICE": "₹90",
+            "SCHEZWAN FRIED RICE": "₹100",
+            "VEG NOODLES": "₹90",
+            "VEG BIRIYANI": "₹110",
+            "MUSHROOM BIRIYANI": "₹130",
+            "PULAO - VEG, JEERA (ANY ONE)": "₹92",
+            "PULAO - KAJU, PANEER, MUSHROOM (ANY ONE)": "₹109"
+          },
+          "noodles": {
+            "PANEER, MUSHROOM, SEZHUWAN (ANY ONE)": "₹125",
+            "AMERICAN CHOPUSEY": "₹115"
+          },
+          "rice_and_noodles_non_veg": {
+            "CHICKEN FRIED RICE": "₹135",
+            "CHICKEN NOODLES": "₹135",
+            "EGG BIRIYANI": "₹120",
+            "MUGALI DUM CHICKEN BIRIYANI": "₹165",
+            "CHICKEN 65 BIRIYANI": "₹184",
+            "MUTTON BIRIYANI (FRIDAY ONLY)": "₹240",
+            "FISH BIRIYANI": "₹225",
+            "PRAWN BIRIYANI": "₹225",
+            "FRIED RICE - EGG, SEZHUWAN (ANY ONE)": "₹115",
+            "PRAWN FRIED RICE": "₹180",
+            "NOODLES - EGG, SEZHUWAN (ANY ONE)": "₹115",
+            "NOODLES - PRAWN": "₹180",
+            "AMERICAN CHOUUSEY - NON VEG": "₹155"
+          },
+          "starters_veg_dry_or_gravy_any_one": {
+            "GOBI 65, CHILLY GOBI": "₹95",
+            "GOBI MANCHURIAN": "₹100",
+            "VEG BALL MANCHURIAN": "₹125",
+            "BABY CORN 65, CHILLY, MANCHURIAN, SEZHUWAN": "₹125",
+            "PANEER 65, CHILLY, DRAGAN, MANCHURIAN, SEZHUWAN": "₹145",
+            "MUSHROOM PEPPER FRY, CHILLY, MANCHURIAN": "₹145",
+            "VEG SPRING ROLL": "₹85"
+          },
+          "starters_nonveg_dry_or_gravy_any_one": {
+            "EGG PEPPER FRY": "₹115",
+            "CHICKEN 65 (WITH BONE) WITH SALAD": "₹115",
+            "CHICKEN 65 (BONELESS) WITH SALAD": "₹155",
+            "CHICKEN (CHILLY/GARLIC/GINGER) WITH SALAD": "₹155",
+            "MALAI BUTTER CHICKEN MASALA": "₹160",
+            "CHICKEN TIKKA MASALA": "₹170",
+            "DRAGON CHICKEN, SEZHUWAN CHICKEN": "₹160",
+            "CHICKEN PEPPER FRY, CHICKEN CHUKKA": "₹160",
+            "CHICKEN SPRING ROLL": "₹125",
+            "CHICKEN LOLLIPOP (4 PIECES)": "₹155",
+            "CHICKEN WINGS (7 PIECES)": "₹155",
+            "MUTTON SHEEK KABAB": "₹240",
+            "MUTTON PEPPER FRY, MUTTON CHUKKA": "₹205",
+            "PRAWN PEPPER FRY, CHILLY PRAWN, SEZHUWAN PRAWN": "₹205",
+            "FISH65, CHILLY FISH, GARLIC FISH SEZHUWAN": "₹190",
+            "FISH FRY KATLA": "₹110",
+            "FISHFRY VANJARAM": "₹220",
+            "FISH FINGERS": "₹180",
+            "FISH TIKKA": "₹180",
+            "FISH TIKKA HARIYALI": "₹180",
+            "PRAWN TIKKA": "₹210",
+            "MALAI PRAWN": "₹220"
+          },
+          "starter_tandoor_veg": {
+            "VEG SHEEK KABAB": "₹125",
+            "TANDOOR GOBI / TIKKA": "₹125",
+            "PANEER TIKKA / MUSHROOM TIKKA": "₹150",
+            "PANEER TIKKA HARIYALI": "₹160",
+            "PANEER MALAI KABAB": "₹170",
+            "TANDOORI PLATTER (VEG)": "₹170",
+            "ROASTED PAPAD (1 NO)": "₹25",
+            "MASALA PAPAD (1 NO)": "₹35"
+          },
+          "starter_tandoor_non_veg": {
+            "CHICKEN TIKKA": "₹170",
+            "CHICKEN TIKKA HARIYALI": "₹180",
+            "CHICKEN KABAB": "₹170",
+            "CHICKEN MALAI KABAB": "₹180",
+            "CHICKEN SHEEK KABAB": "₹170",
+            "CHICKEN KASTHURI KABAB": "₹180",
+            "CHICKEN TANGARI KABAB": "₹180",
+            "CHICKEN RESHMI KABAB": "₹180",
+            "TANDOORI CHICKEN (QUARTER)": "₹115",
+            "TANDOORI CHICKEN (HALF)": "₹215",
+            "TANDOORI CHICKEN (FULL)": "₹425",
+            "TANDOORI PLATTER (NON-VEG)": "₹250"
+          },
+          "eggs_to_order": {
+            "EGG BURJI": "₹35",
+            "BOILED EGG": "₹20",
+            "BREAD OMLETTE (2 SLICES)": "₹50",
+            "OMELETTE (SINGLE)": "₹28",
+            "CHEESE OMELETTE": "₹60",
+            "CHEESE TOMATO OMELETTE": "₹65"
+          },
+          "veg_gravy_any_one": {
+            "DAL FRY / DAL THADUKA / LASSONY": "₹90",
+            "GREENPEAS / GOBI MASALA / ALOO GOBI MASALA / KADAI VEG": "₹100",
+            "PANEER BUTTER MASALA / KADAI PANEER": "₹145",
+            "MUSHROOM MASALA / PEPPER MASALA": "₹145",
+            "PANEER TIKKA MASALA / PANEER PASANTHA (5 PIECES)": "₹170",
+            "MALAI KOFTA MASALA": "₹170"
+          },
+          "non_veg_gravy_any_one": {
+            "EGG MASALA (2 EGGS)": "₹110",
+            "CHICKEN CHETTINADU": "₹155",
+            "CHICKEN PEPPER MASALA": "₹155",
+            "KADAI CHICKEN": "₹155",
+            "BUTTER CHICKEN MASALA": "₹155",
+            "FISH CURRY": "₹155",
+            "FISH MASALA GRAVY": "₹155",
+            "PRAWN PEPPER MASALA": "₹190",
+            "PRAWN MALABAR CURRY": "₹190"
+          },
+          "north_indian_gravy_non_veg": {
+            "CHICKEN MAKHINI": "₹160",
+            "CHICKEN ROGAN JOSH": "₹160",
+            "CHICKEN HYDERBAD": "₹160",
+            "KAJU CHICKEN": "₹180"
+          },
+          "breads": {
+            "PULKA / CHAPPATHI": "₹45",
+            "PLAIN NAAN / ROTI / KULCHA": "₹40",
+            "GARLIC ROTI / GARLIC NAAN": "₹45",
+            "BUTTER NAAN / KULCHA / ROTI": "₹50",
+            "STUFFED NAAN": "₹55",
+            "ALOO PARATHA": "₹50",
+            "PANEER PARATHA": "₹60",
+            "KASHMIRI NAAN": "₹70"
+          },
+          "pasta": {
+            "VEG PASTA": "₹100",
+            "EGG PASTA": "₹110",
+            "CHICKEN PASTA": "₹145"
+          },
+          "shawarma": {
+            "SHAWARMA ROLLS": "₹90",
+            "SHAWARMA PLATE": "₹100",
+            "MEXICON ROLL": "₹110"
+          },
+          "grill": {
+            "GRILL CHICKEN (HALF)": "₹225",
+            "GRILL CHICKEN (FULL)": "₹425"
+          },
+          "barbeque": {
+            "PEPPER BARBEQUE (HALF)": "₹210",
+            "PEPPER BARBEQUE (FULL)": "₹410",
+            "BARBEQUE CHICKEN (HALF)": "₹210",
+            "BARBEQUE CHICKEN (FULL)": "₹410"
+          },
+          "chat_items": {
+            "PANI PURI": "₹40",
+            "BHEL PURI": "₹40",
+            "DAHI PURI": "₹63",
+            "KOTCHARI": "₹40",
+            "DAHI KOTCHARI": "₹63",
+            "SAMOSA": "₹34",
+            "PAV BHAJI (2 NOS)": "₹50",
+            "CHEESE PAV BHAJI (2 NOS)": "₹63",
+            "CUTLET": "₹34",
+            "CHAT SAMOSA": "₹63",
+            "PANEER BAV BHAJI": "₹74",
+            "SEV PURI": "₹50",
+            "PAPADI CHAT": "₹50",
+            "CHANNA MASALA": "₹40"
+          },
+          "juices_and_milk_shakes": {
+            "MINT / GINGER LEMON": "₹50",
+            "MILK SHAKE (VANNILA)": "₹74",
+            "STRAWBERRY / CHOCOLATES": "₹74",
+            "PISTA": "₹86",
+            "LASSI": "₹50",
+            "BLACK CURRENT": "₹95",
+            "BUTTER MILK": "₹40",
+            "FRESH LIME SODA": "₹50",
+            "MOSAMBI JUICE": "₹69",
+            "GRAPE JUICE": "₹69",
+            "PINEAPPLE JUICE": "₹69",
+            "CHIKKU JUICE": "₹69",
+            "POMOGRANITE JUICE": "₹74",
+            "ORANGE JUICE": "₹74",
+            "FIG JUICE": "₹74"
+          },
+          "desserts_and_sweets": {
+            "VANNILA ICE CREAM": "₹46",
+            "STRAWBERRY ICE CREAM": "₹46",
+            "BUTTER SCOTH ICE CREAM": "₹50",
+            "PISTA ICE CREAM": "₹50",
+            "CHOCOLATE ICECREAM": "₹50",
+            "MANGO ICE CREAM": "₹50",
+            "BLACK CURRENT": "₹55",
+            "FALUDDA": "₹100",
+            "GULAB JAMOON": "₹28",
+            "PUMBKIN HALWA": "₹50",
+            "CARROT HALWA": "₹63",
+            "GULAB JAMOON WITH I/C": "₹69",
+            "CARROT HALWA WITH I/C": "₹69",
+            "HOT FUDGE NUTS SUNDAY": "₹100",
+            "SPL DELIGHT": "₹100"
+          },
+          "extras": {
+            "Take away extra charges": "Rs 10/-"
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-020",
+      "name": "Yippee / ITC Products Counter",
+      "category": "Food Stall / Quick Bites & Noodles",
+      "description": "ITC-branded food stall serving Sunbean hot beverages, cold refreshers/shakes, Yippee noodles & pasta, Master Chef burgers/sandwiches, and quick bites.",
+      "location": "VIT Chennai (specific block not stated)",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Yippee / ITC Products Counter",
+        "category": "Food Stall / Quick Bites & Noodles",
+        "description": "ITC-branded food stall serving Sunbean hot beverages, cold refreshers/shakes, Yippee noodles & pasta, Master Chef burgers/sandwiches, and quick bites.",
+        "location": "VIT Chennai (specific block not stated)",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "MRP - Only ITC Products"
+        ],
+        "price_information": {
+          "hot_beverages": {
+            "Filter Coffee by Sunbean": "15.00/-",
+            "Sunbean Cappuccino": "20.00/-",
+            "Sunbean Mochaccino": "20.00/-",
+            "Sunbean Hazelnut": "20.00/-",
+            "Sunbean Irish Cream": "25.00/-",
+            "Tea": "15.00/-",
+            "Lemon Tea": "15.00/-",
+            "Green Tea": "15.00/-"
+          },
+          "cold_refreshers": {
+            "Iced Lemon Tea": "30.00/-",
+            "Frothy Cold Coffee": "40.00/-",
+            "Chocolate Frappe": "50.00/-",
+            "Hazelnut Frappe": "60.00/-",
+            "Irish Cold Coffee": "60.00/-",
+            "Dark Fantasy Shake": "70.00/-",
+            "Fabelle Shake": "80.00/-"
+          },
+          "yippee_noodles_pasta": {
+            "Veg Yippee Noodles": "40.00/-",
+            "Veg Mood Masala Noodles": "50.00/-",
+            "Cheese Noodles": "55",
+            "Egg Noodles": "60.00/-",
+            "Chicken Noodles": "70.00/-",
+            "Korean Noodles": "60.00/-",
+            "Atta Noodles": "60.00/-",
+            "Pasta Treat Masala": "70"
+          },
+          "sandwiches_and_burger": {
+            "Master Chef Veg Burger": "70.00/-",
+            "Master Chef Chicken Burger": "80.00/-",
+            "Veg Cheese Sandwich": "50.00/-",
+            "Egg Cheese Sandwich": "75.00/-",
+            "Chicken Cheese Sandwich": "75.00/-",
+            "Club Sandwich": "75.00/-"
+          },
+          "quick_bites": {
+            "Omlette 2 Egg": "40.00/-",
+            "Bread Omlette": "40.00/-",
+            "Cheese Bread Omlette": "55.00/-",
+            "Master Chef Veg Nuggets": "60.00/-",
+            "Master Chef Chicken Nuggets": "70.00/-",
+            "Master Chef French Fries": "60.00/-"
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-021",
+      "name": "EVA - AAVIN Parlour",
+      "category": "Dairy Parlour / Ice Cream & Beverages",
+      "description": "Aavin dairy and ice cream parlour ('EVA - AAVIN') selling ice cream candies, kulfis, sweets, milkshakes, bottled drinks, cones, yogurt, lassi, hot drinks, and cookies.",
+      "location": "VIT Chennai (specific block not stated)",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "EVA - AAVIN Parlour",
+        "category": "Dairy Parlour / Ice Cream & Beverages",
+        "description": "Aavin dairy and ice cream parlour ('EVA - AAVIN') selling ice cream candies, kulfis, sweets, milkshakes, bottled drinks, cones, yogurt, lassi, hot drinks, and cookies.",
+        "location": "VIT Chennai (specific block not stated)",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Feedback and complaints desk via phone/email"
+        ],
+        "price_information": {
+          "candy": {
+            "CHOCO BAR": 30,
+            "MANGO DUET": 25,
+            "GRAPE DUET": 25,
+            "CHOCO FEAST": 40
+          },
+          "kulfi": {
+            "KULFI BAR": 40,
+            "CHOCOLATE KULFI": null,
+            "BADAM KULFI": 45,
+            "PISTA KULFI": 45,
+            "STRAWBERRY KULFI": null
+          },
+          "sweet": {
+            "DARK CHOCOLATE": 30,
+            "MILK CHOCOLATE": 30,
+            "MILK KHOA": 50,
+            "MILK PEDA": 55,
+            "RASAGULLA": 45,
+            "GULAB JAMUN": 50,
+            "BUTTER MURUKKU": 80,
+            "CAKE": 30
+          },
+          "milk_shake_and_drinks": {
+            "BADAM MILK SHAKE": 30,
+            "PISTA MILK SHAKE - A": 30,
+            "MANGO SHAKE - A": 30,
+            "CHOCOLATE MILK SHAKE - A": 30,
+            "CARDAMON MILK SHAKE - A": 30,
+            "STRAWBERRY MILK SHAKE - A": 30,
+            "LOVYA SHAKE": 30,
+            "VENNILA MILK SHAKE": 35,
+            "CHOCOLATE MILK SHAKE": 35,
+            "BUTTER SCOTCH MILK SHAKE": 35,
+            "COLD COFFEE": 35,
+            "STRAWBERRY MILK SHAKE": 35,
+            "BADAM SHAKE TIN": 60,
+            "GULKAND SHAKE TIN": 60,
+            "RABDI SHAKE TIN": 60,
+            "MAA BOTTLE": 40,
+            "TENDER COCONUT DRINK": 48,
+            "GOLI SODA": 30,
+            "GOLISODA (S)": 40,
+            "WATER BOTTLE - 500 Ml": 10,
+            "WATER BOTTLE 1 LIT": 20,
+            "WATER BOTTLE 2 LIT": 30,
+            "WATER BOTTLE 5 LIT": 70
+          },
+          "cone_and_ice_cream": {
+            "CHOCOLATE CONE -SMALL": 45,
+            "BUTTER SCOTCH CONE - SMALL": 45,
+            "DOUBLE CHOCOLATE CONE": 50,
+            "BELGIUM CHOCOLATE CONE": 50,
+            "BUTTER SCOTCH CONE": 50,
+            "BLACK CURRANT CONE": 50,
+            "RED VELVET CONE": 50,
+            "STRAWBERRY CONE": 50,
+            "VENNILA CONE": 50,
+            "RASPBERRY TRUFFLE CONE": 50,
+            "CARIBBEAN ALMOND CONE": 50,
+            "COTTON CANDY CONE": 50,
+            "KESAR PISTA CONE": 50,
+            "CASATA": 45,
+            "VENNILA BALL": 28
+          },
+          "yogurt_and_lassi": {
+            "BLUEBERRY YOGURT": 30,
+            "STRAWBERRY YOGURT": 30,
+            "MANGO YOGURT": 30,
+            "MANGO LASSI": 25,
+            "MALAI LASSI": 25,
+            "BUTTER MILK PACKET": 10,
+            "BUTTER MILK CUP": 15,
+            "CURD": 30
+          },
+          "hot_drink": {
+            "MILK": 10,
+            "COFFEE": 20,
+            "BADAM HOT DRINK": 20,
+            "PISTA HOT DRINK": 20
+          },
+          "cookies": {
+            "MILK BISCUIT": 12,
+            "BUTTER COOKIES": 35,
+            "CHOCOLATE COOKIES": 35,
+            "CUSTURED COOKIES": 35,
+            "GONE MAD": 5
+          }
+        },
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-022",
+      "name": "North Square North Indian & Beverages Counter",
+      "category": "Food Court / North Indian Breakfast, Lunch & Beverages",
+      "description": "Counter at North Square serving North Indian breakfast items (roti sabji, parathas, pav bhaji, chola bhature), lunch combos/biriyani, hot & cold beverages, and flavored ice cream.",
+      "location": "North Square, VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "North Square North Indian & Beverages Counter",
+        "category": "Food Court / North Indian Breakfast, Lunch & Beverages",
+        "description": "Counter at North Square serving North Indian breakfast items (roti sabji, parathas, pav bhaji, chola bhature), lunch combos/biriyani, hot & cold beverages, and flavored ice cream.",
+        "location": "North Square, VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Breakfast, Lunch, Hot & Cold Beverages, Flavored Ice Cream"
+        ],
+        "price_information": {
+          "breckfast": {
+            "Roti Sabji (2 roties)": "₹ 40",
+            "Roti Sabji + Chicken Curry (2 roties)": "₹ 80",
+            "Aloo Paratha (1 Piece)": "₹ 30",
+            "Gopi Paratha (1 Piece)": "₹ 40",
+            "Paneer Paratha (1 Piece)": "₹ 45",
+            "Pav Bhaji (3 Piece)": "₹ 70",
+            "Chola Bhature": "₹ 90"
+          },
+          "lunch": {
+            "Veg combo": "₹ 100",
+            "Chicken combo": "₹ 160",
+            "Chilli parotta": "₹ 65",
+            "Veg briyani with raitha": "₹ 70",
+            "Variety rice with fries": "₹ 65"
+          },
+          "hot_and_cold_beverage": {
+            "Tea": "₹ 12",
+            "Coffee": "₹ 15",
+            "Lemon Tea": "₹ 20",
+            "Badam Milk": "₹ 50"
+          },
+          "cool_drinks": {
+            "Water bottle": "₹ 20",
+            "Malai Lassi": "₹ 40",
+            "Rose milk": "₹ 45",
+            "Badam milk": "₹ 60",
+            "Butter milk": "₹ 35",
+            "Lemon mint": "₹ 40"
+          },
+          "flavored_ice_cream": {
+            "Single Flavored ice cream": "₹ 30",
+            "Mix Flavored ice cream": "₹ 35"
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-023",
+      "name": "Alpha Menu (North Square)",
+      "category": "Food Court / Shawarma & Indo-Chinese",
+      "description": "Food stall at North Square featuring an extensive Chicken Shawarma menu (Roll, Plate, Spl Roll, Spl Plate), Half/Full fried rice and noodles, Manchurian/Chilli starters, biriyani, and omelettes.",
+      "location": "North Square, VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "Alpha Menu (North Square)",
+        "category": "Food Court / Shawarma & Indo-Chinese",
+        "description": "Food stall at North Square featuring an extensive Chicken Shawarma menu (Roll, Plate, Spl Roll, Spl Plate), Half/Full fried rice and noodles, Manchurian/Chilli starters, biriyani, and omelettes.",
+        "location": "North Square, VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Shawarma, Fried Rice, Noodles, Starters, Biriyani, Add-ons"
+        ],
+        "price_information": {
+          "chicken_shawarma": {
+            "Regular Shawarma": {
+              "Roll": "₹ 90",
+              "Plate": "₹ 150",
+              "Spl Roll": "₹ 140",
+              "Spl Plate": "₹ 170"
+            },
+            "BBQ shawarma": {
+              "Roll": "₹ 100",
+              "Plate": "₹ 160",
+              "Spl Roll": "₹ 150",
+              "Spl Plate": "₹ 190"
+            },
+            "Chilli garlic shawarma": {
+              "Roll": "₹ 100",
+              "Plate": "₹ 160",
+              "Spl Roll": "₹ 150",
+              "Spl Plate": "₹ 180"
+            },
+            "Chipotle shawarma": {
+              "Roll": "₹ 100",
+              "Plate": "₹ 160",
+              "Spl Roll": "₹ 150",
+              "Spl Plate": "₹ 190"
+            },
+            "Mexican shawarma": {
+              "Roll": "₹ 100",
+              "Plate": "₹ 180",
+              "Spl Roll": "₹ 150",
+              "Spl Plate": "₹ 170"
+            },
+            "Peri Peri shawarma": {
+              "Roll": "₹ 130",
+              "Plate": "₹ 180",
+              "Spl Roll": "₹ 170",
+              "Spl Plate": "₹ 180"
+            },
+            "Melting cheese shawarma": {
+              "Roll": "₹ 150",
+              "Plate": "₹ 190",
+              "Spl Roll": "₹ 150",
+              "Spl Plate": "₹ 200"
+            },
+            "Tandoori shawarma": {
+              "Roll": "₹ 130",
+              "Plate": "₹ 180",
+              "Spl Roll": "₹ 160",
+              "Spl Plate": "₹ 200"
+            },
+            "Schezwan Shawarma": {
+              "Roll": "₹ 130",
+              "Plate": "₹ 170",
+              "Spl Roll": "₹ 150",
+              "Spl Plate": "₹ 180"
+            },
+            "Thousand Island": {
+              "Roll": "₹ 130",
+              "Plate": "₹ 160",
+              "Spl Roll": "₹ 160",
+              "Spl Plate": "₹ 190"
+            },
+            "Hot and spicy": {
+              "Roll": "₹ 130",
+              "Plate": "₹ 150",
+              "Spl Roll": "₹ 160",
+              "Spl Plate": "₹ 200"
+            },
+            "Jumbo Shawarma": {
+              "Roll": "₹ 200"
+            }
+          },
+          "rice_and_noodles": {
+            "Chicken Rice": {
+              "Half": "₹ 85",
+              "Full": "₹ 130"
+            },
+            "Chicken Noodles": {
+              "Half": "₹ 85",
+              "Full": "₹ 130"
+            },
+            "Egg Noodles": "₹ 110",
+            "Egg Rice": "₹ 110",
+            "Veg Rice": "₹ 100",
+            "Mushroom Rice": "₹ 110",
+            "Gobi Rice": "₹ 110",
+            "Paneer Rice": "₹ 110",
+            "Veg Noodles": "₹ 110",
+            "Mushroom Noodles": "₹ 110",
+            "Gobi Noodles": "₹ 110",
+            "Veg Noodles (2nd listing)": "₹ 110"
+          },
+          "starters_and_biriyani": {
+            "Gobi Manchurian": "₹ 100",
+            "Mushroom Manchurian": "₹ 100",
+            "Paneer Manchurian": "₹ 120",
+            "Paneer Chilli": "₹ 120",
+            "Mushroom Chilli": "₹ 110",
+            "Gobi Chilli": "₹ 110",
+            "Chicken Chilli": "₹ 140",
+            "Chicken Manchurian": "₹ 140",
+            "Chicken 65": "₹ 150",
+            "Chicken Pakoda": "₹ 130",
+            "Chicken Biriyani": "₹ 140",
+            "Veg Biriyani": "₹ 110",
+            "Egg Biriyani": "₹ 100",
+            "65 Biriyani": "₹ 148",
+            "Chicken Pakoda Biriyani": "₹ 140",
+            "Dragon Chickenchicken": "₹ 130",
+            "Lollipop": "₹ 140",
+            "Pepper Chicken": "₹ 150",
+            "Honey Chicken": "₹ 160",
+            "Sausage Lollipop": "₹ 150"
+          },
+          "quick_bites_and_extras": {
+            "Bread omelette": "₹ 40",
+            "Cheese bread omelette": "₹ 50",
+            "Extra Egg": "₹ 15",
+            "Extra Chicken": "₹ 20",
+            "Double Egg": "₹ 30",
+            "Extra Spicy": "₹ 30"
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-024",
+      "name": "SRI'S Menu (North Square)",
+      "category": "Food Court / Pasta, Momos, Fries & Fried Chicken",
+      "description": "North Square counter ('SRI'S - Refreshment with a smile! Sri's \"the place to be\"') serving Italian veg & non-veg pasta, flavored French fries, momos, fried veg snacks, fried chicken buckets, pizza, and burger combos.",
+      "location": "North Square, VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "SRI'S Menu (North Square)",
+        "category": "Food Court / Pasta, Momos, Fries & Fried Chicken",
+        "description": "North Square counter ('SRI'S - Refreshment with a smile! Sri's \"the place to be\"') serving Italian veg & non-veg pasta, flavored French fries, momos, fried veg snacks, fried chicken buckets, pizza, and burger combos.",
+        "location": "North Square, VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Pasta, Loaded French Fries, Momos, Fried Chicken Buckets, Pizza, Burger & Fries Combos"
+        ],
+        "price_information": {
+          "italian_pasta_veg": {
+            "White Sauce": "₹ 110",
+            "Red Sauce": "₹ 120",
+            "Yellow Sauce": "₹ 110",
+            "Pink Sauce": "₹ 120",
+            "Green Sauce": "₹ 120",
+            "Tandoori Pasta": "₹ 120"
+          },
+          "italian_non_veg_pasta": {
+            "Chicken Steak": "₹ 150",
+            "Chicken Meat Ball Pasta": "₹ 150"
+          },
+          "french_fries": {
+            "Tandoori Cheese Fries": "₹ 95",
+            "Bbq Cheese Fries": "₹ 95",
+            "Mayo French Fries": "₹ 95",
+            "Thousand Island Fries": "₹ 95",
+            "Mexican French Fries": "₹ 95",
+            "Chipotle French Fries": "₹ 95",
+            "Peri Peri French Fries": "₹ 95",
+            "Honey Chilli French": "₹ 95",
+            "Chicken Loaded Fries": "₹ 170"
+          },
+          "momos": {
+            "Veg Dumpling Momos (6 Piece)": "₹ 70",
+            "Paneer Dumpling (6 Piece)": "₹ 95",
+            "Paneer Tikka Momos (6 Piece)": "₹ 95",
+            "Chicken Tikka Momos (6 Piece)": "₹ 125",
+            "Chicken Dumpling Momos (6 Piece)": "₹ 125",
+            "Prawn Dumpling Momo (6 Piece)": "₹ 150"
+          },
+          "fried_veg": {
+            "Veg Nuggets (5 Piece)": "₹ 80",
+            "Veg Cheese Balls (5 Piece)": "₹ 90"
+          },
+          "fried_non_veg": {
+            "Chicken Nuggets (5 Piece)": "₹ 110",
+            "Chicken Cheese Ball (5 Piece)": "₹ 100",
+            "Fried Chicken Strips Bucket (12 Piece)": "₹ 300",
+            "Fried Chicken Strips Bucket (6 Piece)": "₹ 150",
+            "Crispy Leg (5 Piece)": "₹ 299",
+            "Eight PC Bucket": "₹ 450"
+          },
+          "pizza": {
+            "Veg Pizza": "₹ 90",
+            "Non Veg Pizza": "₹ 140"
+          },
+          "fries_combo": {
+            "Veg burger + fries + Coke": "₹ 140",
+            "Chicken burger + chicken loaded Fries + Pepsi": "₹ 160"
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-025",
+      "name": "HOT & COOL (North Square)",
+      "category": "Food Court / Juice, Milkshakes, Rolls & Snacks",
+      "description": "North Square counter ('HOT & COOL') serving hot drinks, soups, fresh juices, rolls, sandwiches, Maggi varieties, puffs/snacks, rice items, milkshakes, and lassi.",
+      "location": "North Square, VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified",
+      "raw_record": {
+        "name": "HOT & COOL (North Square)",
+        "category": "Food Court / Juice, Milkshakes, Rolls & Snacks",
+        "description": "North Square counter ('HOT & COOL') serving hot drinks, soups, fresh juices, rolls, sandwiches, Maggi varieties, puffs/snacks, rice items, milkshakes, and lassi.",
+        "location": "North Square, VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Fresh Juices, Cut Fruits, Milkshakes, Lassi, Maggi, Rolls, Sandwiches, Snacks"
+        ],
+        "price_information": {
+          "hot": {
+            "COFFEE": "Rs. 15.00",
+            "TEA": "Rs. 15.00",
+            "BOOST": "Rs. 40.00",
+            "BADAM MILK": "Rs. 40.00",
+            "HOT CHOCOLATE": "Rs. 40.00",
+            "SOUP(VEG/TOMATO)": "Rs. 50.00",
+            "CHICKEN SOUP": "Rs. 70.00"
+          },
+          "juice": {
+            "LEMON": "Rs. 30.00",
+            "LEMON SODA": "Rs. 40.00",
+            "NANNARI SARBATH": "Rs. 40.00",
+            "SUGARCANE": "Rs. 40.00",
+            "WATERMELON": "Rs. 50.00",
+            "MUSKMELON": "Rs. 50.00",
+            "ORANGE": "Rs. 60.00",
+            "CARROT": "Rs. 50.00",
+            "BEETROOT": "Rs. 50.00",
+            "PINEAPPLE": "Rs. 70.00",
+            "MANGO": "Rs. 70.00",
+            "APPLE": "Rs. 80.00",
+            "POMEGRANATE": "Rs. 80.00",
+            "CHIKKU": "Rs. 80.00",
+            "DRAGON FRUIT": "Rs. 100.00",
+            "LYCHEE": "Rs. 100.00"
+          },
+          "roll": {
+            "VEG ROLL": "Rs. 40.00",
+            "CHICKEN ROLL": "Rs. 60.00",
+            "EGG ROLL": "Rs. 75.00"
+          },
+          "sandwich": {
+            "CHILLY CHEESE SANDWICH": "Rs. 80.00",
+            "SPL GRILL SANDWICH": "Rs. 100.00"
+          },
+          "maggi": {
+            "VEG MAGGIE": "Rs. 70.00",
+            "VEG MAGGIE HALF": "Rs. 35.00",
+            "CHEESE MAGGIE": "Rs. 90.00",
+            "CHEESE MAGGIE HALF": "Rs. 55.00",
+            "EGG MAGGIE": "Rs. 90.00",
+            "EGG MAGGIE HALF": "Rs. 55.00"
+          },
+          "snacks": {
+            "VEG PUFF": "Rs. 20.00",
+            "EGG PUFF": "Rs. 25.00",
+            "CHICKEN PUFF": "Rs. 30.00",
+            "SAMOSA": "Rs. 30.00",
+            "SWEET CORN": "Rs. 50.00",
+            "SPRING POTATO": "Rs. 60.00",
+            "SAMBAR RICE": "Rs. 60.00",
+            "CURD RICE": "Rs. 60.00"
+          },
+          "milkshake": {
+            "OREO": "Rs. 60.00",
+            "BROWNEE": "Rs. 60.00",
+            "CHOCOLATE": "Rs. 60.00",
+            "VANILLA": "Rs. 60.00",
+            "BOURBON SHAKE": "Rs. 60.00",
+            "MANGO": "Rs. 70.00",
+            "PINEAPPLE": "Rs. 70.00",
+            "STRAWBERRY": "Rs. 80.00",
+            "POMEGRANATE": "Rs. 80.00",
+            "CHIKKU": "Rs. 80.00",
+            "DRAGON FRUIT": "Rs. 100.00",
+            "LICHI": "Rs. 100.00",
+            "DRY FRUIT SHAKE": "Rs. 100.00"
+          },
+          "lassi": {
+            "SALTED LASSI": "Rs. 50.00",
+            "SWEET LASSI": "Rs. 50.00",
+            "MINT LASSI": "Rs. 60.00",
+            "ROSE LASSI": "Rs. 60.00",
+            "ORANGE LASSI": "Rs. 70.00",
+            "MANGO LASSI": "Rs. 70.00",
+            "BANANA LASSI": "Rs. 70.00",
+            "STRAWBERRY LASSI": "Rs. 70.00",
+            "CHOCOLATE LASSI": "Rs. 90.00",
+            "KESAR PISTA LASSI": "Rs. 90.00",
+            "SAFFRON LASSI": "Rs. 90.00"
+          }
+        },
+        "verification_status": "verified"
+      }
+    },
+    {
+      "record_id": "CAMPUS-026",
+      "name": "Hunger (Unit of Shree Raja Rajeshwari Catering Pvt Ltd)",
+      "category": "Campus Cafe / Fast Casual Dining",
+      "description": "Modern fast-casual eatery ('Hunger', operated under Shree Raja Rajeshwari Catering Pvt Ltd / SRR Quality Foods) serving burrito bowls, salad bowls, burgers, pasta, loaded fries, fried appetizers, pizza, desserts, and iced tea/shakes.",
+      "location": "VIT Chennai (specific block not stated)",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "Hunger (Unit of Shree Raja Rajeshwari Catering Pvt Ltd)",
+        "category": "Campus Cafe / Fast Casual Dining",
+        "description": "Modern fast-casual eatery ('Hunger', operated under Shree Raja Rajeshwari Catering Pvt Ltd / SRR Quality Foods) serving burrito bowls, salad bowls, burgers, pasta, loaded fries, fried appetizers, pizza, desserts, and iced tea/shakes.",
+        "location": "VIT Chennai (specific block not stated)",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "Burrito Bowls (Choice of Cilantro/Mexican Rice), Salad Bowls, Burgers, Pasta, Pizza, Loaded Fries, Desserts, Iced Tea & Shakes",
+          "Tobacco-Free Zone signage"
+        ],
+        "price_information": {
+          "burrito_bowl": {
+            "Mexican Paneer Bowl": "₹220",
+            "Butter Chicken": "₹230",
+            "Crunchy Chicken Bowl": "₹230"
+          },
+          "salad_bowl": {
+            "Paneer & Red Bean": "₹150",
+            "Cobb Salad": "₹190",
+            "Thai Chicken": "₹170"
+          },
+          "burger": {
+            "Classic Veggies": "₹190",
+            "Crispy Fried Paneer": "₹190",
+            "Hunger Beast": "₹290",
+            "Hunger Spl Fried Chicken": "₹220",
+            "Twin Chicken": "₹290",
+            "Crunchy Chicken Bite": "₹220"
+          },
+          "pasta": {
+            "Macs & Cheese": "₹200",
+            "Penne Cheesy Cheesy": "₹200",
+            "Crunchy Chicken Arrabbiata": "₹230"
+          },
+          "pizza": {
+            "Margarita": "₹190",
+            "Garden Veggies": "₹200",
+            "Four Cheese": "₹210",
+            "Cheesy Chicken": "₹210",
+            "Chicken Pepperoni": "₹230"
+          },
+          "dessert": {
+            "Tiramisu": "₹130",
+            "Brownies": "₹130"
+          },
+          "ice_tea_and_shakes": {
+            "Blue Ice": "₹80",
+            "Ice Mint": "₹80",
+            "Virgin Mojito": "₹80",
+            "Thick Milo": "₹130",
+            "Peanut Butter": "₹130",
+            "Biscoff": "₹130"
+          },
+          "hunger_munchies": {
+            "Cheese Loaded Fries": "₹110",
+            "Cheese Chettinadu Chicken Loaded Fries": "₹190",
+            "Crispy Chicken Loaded Fries": "₹190"
+          },
+          "hunger_mouthful": {
+            "Crunchy Broccoli Bites": "₹150",
+            "Cajun Paneer": "₹150",
+            "Herbs Crusted Fried Cheese Finger": "₹190",
+            "Crispy Corn": "₹110",
+            "Hunger Spl Fried Chicken": "₹210",
+            "Sesame Fried Chicken": "₹210"
+          }
+        },
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-027",
+      "name": "VIT Chennai Campus Transport Service (AmazeCC)",
+      "category": "Campus Transport / Bus Service",
+      "description": "Campus bus service across 110 total routes (85 routes running live) with AC and Non-AC buses, boarding points, vehicle placements, live tracking, and daily QR bus attendance.",
+      "location": "VIT Chennai Campus",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "VIT Chennai Campus Transport Service (AmazeCC)",
+        "category": "Campus Transport / Bus Service",
+        "description": "Campus bus service across 110 total routes (85 routes running live) with AC and Non-AC buses, boarding points, vehicle placements, live tracking, and daily QR bus attendance.",
+        "location": "VIT Chennai Campus",
+        "opening_hours": null,
+        "facilities_or_services": [
+          "110 total bus routes (85 live routes)",
+          "AC and Non-AC buses",
+          "Live bus tracking ('Track my bus')",
+          "Daily attendance QR scanner on bus"
+        ],
+        "price_information": null,
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    },
+    {
+      "record_id": "CAMPUS-028",
+      "name": "VIT Chennai Bus Routes Directory (96 Extracted Routes)",
+      "category": "Campus Transport / Route List",
+      "description": "Extracted bus routes from AmazeCC transport directory (Routes 1–110, excluding 14 skipped routes between page scroll gaps).",
+      "location": "Chennai & Suburbs to VIT Chennai",
+      "opening_hours": null,
+      "verification_status": "verified_with_minor_ambiguities",
+      "raw_record": {
+        "name": "VIT Chennai Bus Routes Directory (96 Extracted Routes)",
+        "category": "Campus Transport / Route List",
+        "description": "Extracted bus routes from AmazeCC transport directory (Routes 1–110, excluding 14 skipped routes between page scroll gaps).",
+        "location": "Chennai & Suburbs to VIT Chennai",
+        "opening_hours": null,
+        "facilities_or_services": [
+          {
+            "route_no": 1,
+            "route_name": "THIRUVOTTIYUR",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 2,
+            "route_name": "PURASAIWALKAM",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 3,
+            "route_name": "PARRYS",
+            "bus_type": "AC",
+            "stops_count": 7
+          },
+          {
+            "route_no": 4,
+            "route_name": "KALPAKKAM",
+            "bus_type": "AC",
+            "stops_count": 5
+          },
+          {
+            "route_no": 5,
+            "route_name": "STERLING ROAD",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 6,
+            "route_name": "SANTHOME",
+            "bus_type": "AC",
+            "stops_count": 5
+          },
+          {
+            "route_no": 7,
+            "route_name": "TRIPLICANE",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 8,
+            "route_name": "BESANT NAGAR",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 9,
+            "route_name": "MANDAVELL",
+            "bus_type": "AC",
+            "stops_count": null
+          },
+          {
+            "route_no": 11,
+            "route_name": "POWER HOUSE",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 12,
+            "route_name": "ASHOK PILLAR",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 13,
+            "route_name": "KUTCHERY ROAD",
+            "bus_type": "AC",
+            "stops_count": 5
+          },
+          {
+            "route_no": 14,
+            "route_name": "ADYAR AAVIN",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 15,
+            "route_name": "ΑΜΜΑ ΝΑΝΑ",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 16,
+            "route_name": "THIRUVANMIYUR",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 17,
+            "route_name": "DEVAR STATUE (NANDANAM JUN...",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 18,
+            "route_name": "GANDHIMANDAPAM",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 19,
+            "route_name": "AYODHYA MANDAPAM",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 20,
+            "route_name": "PERUNGUDI",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 21,
+            "route_name": "ADAMBAKKAM POLICE BOOTH",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 22,
+            "route_name": "PHOENIX MALL",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 23,
+            "route_name": "VGP",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 24,
+            "route_name": "MADIPAKKAM POONNIΑΜΜΑΝ Κ...",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 27,
+            "route_name": "SHOLINGANALLUR",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 28,
+            "route_name": "ECHANGADU SIGNAL",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 29,
+            "route_name": "VELACHERY VIJAYANAGAR",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 30,
+            "route_name": "PERAMBUR",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 31,
+            "route_name": "MANALI NEW TOWN",
+            "bus_type": "AC",
+            "stops_count": 6
+          },
+          {
+            "route_no": 32,
+            "route_name": "REDHILLS",
+            "bus_type": "AC",
+            "stops_count": 5
+          },
+          {
+            "route_no": 33,
+            "route_name": "PADI EAST AVENUE",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 34,
+            "route_name": "THIRUVALLUR",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 35,
+            "route_name": "AYANAVARAM",
+            "bus_type": "AC",
+            "stops_count": 7
+          },
+          {
+            "route_no": 36,
+            "route_name": "DAGAC (AMBEDKAR COLLEGE)",
+            "bus_type": "AC",
+            "stops_count": 6
+          },
+          {
+            "route_no": 37,
+            "route_name": "SRIPERUMBUDUR",
+            "bus_type": "AC",
+            "stops_count": 5
+          },
+          {
+            "route_no": 38,
+            "route_name": "VEPPAMPATTU RLY.",
+            "bus_type": "AC",
+            "stops_count": 6
+          },
+          {
+            "route_no": 39,
+            "route_name": "KANCHIPURAM",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 40,
+            "route_name": "NATRAJA THEATERE",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 43,
+            "route_name": "RAMAPURAM JUNCTION",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 44,
+            "route_name": "THIRUMULLAIVOYAL BUS STAND",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 45,
+            "route_name": "KOLATHUR",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 46,
+            "route_name": "KALIAMMAN KOIL MAIN ROAD (K...",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 47,
+            "route_name": "IYYAPANTHANGAL BUS STAND",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 48,
+            "route_name": "THIRUVERKADU ARCH",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 49,
+            "route_name": "AMBEDKAR NAGAR",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 50,
+            "route_name": "GOVARDANAGIRI",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 51,
+            "route_name": "CHINTHAMANI",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 52,
+            "route_name": "KK NAGAR DEPOT",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 53,
+            "route_name": "COLLECTOR NAGAR",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 54,
+            "route_name": "VANAGARAM",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 55,
+            "route_name": "NOLAMBUR",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 56,
+            "route_name": "ICF",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 59,
+            "route_name": "SENTHIL NAGAR",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 60,
+            "route_name": "MUGALIVAKKAM",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 61,
+            "route_name": "MANGADU",
+            "bus_type": "AC",
+            "stops_count": 6
+          },
+          {
+            "route_no": 62,
+            "route_name": "AMINJIKARAI",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 63,
+            "route_name": "CMBT",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 64,
+            "route_name": "AVICHI SCHOOL",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 65,
+            "route_name": "PORUR SARAVANA STORE",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 66,
+            "route_name": "THIRUMANGALAM",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 67,
+            "route_name": "MADHANANDAPURAM",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 68,
+            "route_name": "METHA NAGAR",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 69,
+            "route_name": "MAHINDRA CITY",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 70,
+            "route_name": "KAUVERY HOSPITAL",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 71,
+            "route_name": "NANGANALLUR J.K MAHAL",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 72,
+            "route_name": "NANGANALLUR PARK",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 75,
+            "route_name": "POTHERI",
+            "bus_type": "Non-AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 76,
+            "route_name": "RAJENDRA PRASAD ROAD (A)",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 77,
+            "route_name": "VARATHARAJAN THEATRE",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 78,
+            "route_name": "PADAPAI",
+            "bus_type": "Non-AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 79,
+            "route_name": "MADRAS CHRISTIAN COLLEG...",
+            "bus_type": "Non-AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 80,
+            "route_name": "IRUMBULIYUR",
+            "bus_type": "Non-AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 81,
+            "route_name": "MAHALAKSHMI NAGAR",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 82,
+            "route_name": "LAKSHMIPURAM",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 83,
+            "route_name": "BHARATH UNIVERSITY",
+            "bus_type": "Non-AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 84,
+            "route_name": "BALAJI DENTAL COLLEGE",
+            "bus_type": "Non-AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 85,
+            "route_name": "VELACHERY RAILWAY STATIO...",
+            "bus_type": "Non-AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 86,
+            "route_name": "SEMBAKKAM",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 87,
+            "route_name": "GOWRIVAKKAM",
+            "bus_type": "Non-AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 88,
+            "route_name": "RAJAKILPAKKAM",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 91,
+            "route_name": "KAMARAJAPURAM",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 92,
+            "route_name": "PADUR",
+            "bus_type": "Non-AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 93,
+            "route_name": "PALLIKARANAI JEYACHANDR...",
+            "bus_type": "Non-AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 94,
+            "route_name": "PUP SCHOOL - MEDAVAKKAM",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 95,
+            "route_name": "MEDAVAKKAM PUTHU KOIL",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 96,
+            "route_name": "KALMANDAPAM",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 97,
+            "route_name": "SEMMANCHERI",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 98,
+            "route_name": "TTK ROAD",
+            "bus_type": "AC",
+            "stops_count": 3
+          },
+          {
+            "route_no": 99,
+            "route_name": "THILLAI GANGA NAGAR SUBWAY",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 100,
+            "route_name": "MADIPAKKAM KEELKATALAI",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 101,
+            "route_name": "DLF APTS",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 102,
+            "route_name": "MOOLAKADAI",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 103,
+            "route_name": "GOLDEN FLATS",
+            "bus_type": "AC",
+            "stops_count": 2
+          },
+          {
+            "route_no": 104,
+            "route_name": "DAILY THANTHI",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 107,
+            "route_name": "VALASARAVAKKAM",
+            "bus_type": "AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 108,
+            "route_name": "ALANDUR METRO",
+            "bus_type": "AC",
+            "stops_count": 4
+          },
+          {
+            "route_no": 109,
+            "route_name": "URAPAKKAM",
+            "bus_type": "Non-AC",
+            "stops_count": 1
+          },
+          {
+            "route_no": 110,
+            "route_name": "RAJENDRA PRASAD ROAD (B)",
+            "bus_type": "Non-AC",
+            "stops_count": 2
+          }
+        ],
+        "price_information": null,
+        "verification_status": "verified_with_minor_ambiguities"
+      }
+    }
+  ],
+  "web_timings_update": [
+    {
+      "name": "Gazebo VIT Chennai",
+      "category": "Food Court",
+      "opening_hours": "Mon-Sun: 7:00 AM - 9:00 PM",
+      "verification_status": "verified_from_web"
+    },
+    {
+      "name": "North Square",
+      "category": "Food Court & Campus Shops",
+      "opening_hours": {
+        "google_maps": "Mon-Sun: 7:00 AM - 7:00 PM",
+        "vhelp_outlets": "10:00 AM - 7:00 PM (Everyday) / 10:00 AM - 8:00 PM (Mon-Sat, Closed Sun)"
+      },
+      "verification_status": "needs_verification"
+    },
+    {
+      "name": "Gymkhaana Restaurant",
+      "category": "Campus Restaurant",
+      "opening_hours": {
+        "vhelp": "Mon-Sat: 10:00 AM - 8:00 PM (Closed Sunday)",
+        "official_site": "Mon-Sat: 12:00 PM - 9:00 PM (Closed Sunday)"
+      },
+      "verification_status": "needs_verification"
+    }
+  ]
+}
