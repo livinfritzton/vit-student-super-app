@@ -1,0 +1,750 @@
+﻿{
+    "campus":  "VIT Chennai",
+    "source":  "VIT Academic Blocks Guide (AB1â€“AB4)",
+    "verification_status":  "user_provided_pending_verification",
+    "blocks":  [
+                   {
+                       "id":  "AB1",
+                       "name":  "Academic Block 1",
+                       "landmarks":  [
+                                         {
+                                             "name":  "Nethaji Auditorium",
+                                             "location":  "7th Floor"
+                                         },
+                                         {
+                                             "name":  "Gallery Seminar Hall",
+                                             "location":  "Room 101"
+                                         },
+                                         {
+                                             "name":  "Xerox Shop",
+                                             "location":  "Stairwell landing area"
+                                         },
+                                         {
+                                             "name":  "Xerox Shop",
+                                             "location":  "6th Floor"
+                                         },
+                                         {
+                                             "name":  "Ping Pong Tables",
+                                             "location":  "Main Entrance"
+                                         },
+                                         {
+                                             "name":  "Ping Pong Tables",
+                                             "location":  "Inner Atrium"
+                                         }
+                                     ],
+                       "floors":  [
+                                      {
+                                          "floor":  "Ground Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "1",
+                                                            "name":  "Manufacturing Lab I"
+                                                        },
+                                                        {
+                                                            "room":  "2",
+                                                            "name":  "Electrical Machines Lab"
+                                                        },
+                                                        {
+                                                            "room":  "3",
+                                                            "name":  "Basic Workshop I"
+                                                        },
+                                                        {
+                                                            "room":  "4",
+                                                            "name":  "Thermal Engineering Systems I"
+                                                        },
+                                                        {
+                                                            "room":  "5",
+                                                            "name":  "Manufacturing Lab II"
+                                                        },
+                                                        {
+                                                            "room":  "6",
+                                                            "name":  "Strength of Materials Lab"
+                                                        },
+                                                        {
+                                                            "room":  "7",
+                                                            "name":  "Fluid Mechanics Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "1st Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "101",
+                                                            "name":  "Gallery Seminar Hall"
+                                                        },
+                                                        {
+                                                            "room":  "102",
+                                                            "name":  "Chemistry Lab"
+                                                        },
+                                                        {
+                                                            "room":  "104",
+                                                            "name":  "Basic Electrical Hardware and Software Lab"
+                                                        },
+                                                        {
+                                                            "room":  "105",
+                                                            "name":  "EEE Hobby Centre"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "2nd Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "202",
+                                                            "name":  "Engineering Physics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "205",
+                                                            "name":  "Internet Lab"
+                                                        },
+                                                        {
+                                                            "room":  "206",
+                                                            "name":  "Cloud Computing Lab"
+                                                        },
+                                                        {
+                                                            "room":  "207",
+                                                            "name":  "Digital Microprocessor Lab"
+                                                        },
+                                                        {
+                                                            "room":  "208",
+                                                            "name":  "Data Analytics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "209",
+                                                            "name":  "Software Engineering Lab"
+                                                        },
+                                                        {
+                                                            "room":  "210",
+                                                            "name":  "Multicore Processing Lab"
+                                                        },
+                                                        {
+                                                            "room":  "213",
+                                                            "name":  "Transportation Lab"
+                                                        },
+                                                        {
+                                                            "room":  "214",
+                                                            "name":  "Embedded Systems I"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "3rd Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "303",
+                                                            "name":  "Engineering Graphics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "304, 307",
+                                                            "name":  "Sponsored and Research Chemistry / Physics"
+                                                        },
+                                                        {
+                                                            "room":  "306",
+                                                            "name":  "Control and Instrumentation Lab"
+                                                        },
+                                                        {
+                                                            "room":  "307A",
+                                                            "name":  "Analog Electronics Circuit Lab"
+                                                        },
+                                                        {
+                                                            "room":  "311",
+                                                            "name":  "Centre for Excellence and Information Security"
+                                                        },
+                                                        {
+                                                            "room":  "313",
+                                                            "name":  "Cloud Computing and Data Analytics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "314",
+                                                            "name":  "Language Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "4th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "403A",
+                                                            "name":  "Materials Characterisation Lab"
+                                                        },
+                                                        {
+                                                            "room":  "403B",
+                                                            "name":  "Dynamics and Machinery Lab"
+                                                        },
+                                                        {
+                                                            "room":  "404",
+                                                            "name":  "Research Physics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "404A",
+                                                            "name":  "Programming Language Lab"
+                                                        },
+                                                        {
+                                                            "room":  "404B",
+                                                            "name":  "DBMS Lab"
+                                                        },
+                                                        {
+                                                            "room":  "405",
+                                                            "name":  "Language Lab"
+                                                        },
+                                                        {
+                                                            "room":  "406A",
+                                                            "name":  "CIM and Robotics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "406B",
+                                                            "name":  "CAD/CAM Lab"
+                                                        },
+                                                        {
+                                                            "room":  "406C",
+                                                            "name":  "Engineering Graphics Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "5th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "505",
+                                                            "name":  "Communication Engineering Lab"
+                                                        },
+                                                        {
+                                                            "room":  "505A",
+                                                            "name":  "IoT Lab"
+                                                        },
+                                                        {
+                                                            "room":  "506A",
+                                                            "name":  "Digital System Design Lab"
+                                                        },
+                                                        {
+                                                            "room":  "507B",
+                                                            "name":  "Electrical Simulations Lab"
+                                                        },
+                                                        {
+                                                            "room":  "513",
+                                                            "name":  "Advanced Mechanical Design Lab"
+                                                        },
+                                                        {
+                                                            "room":  "514",
+                                                            "name":  "Building Drawings Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "6th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "603",
+                                                            "name":  "Power Electronics Hardware Lab"
+                                                        },
+                                                        {
+                                                            "room":  "603A",
+                                                            "name":  "Embedded Software Lab"
+                                                        },
+                                                        {
+                                                            "room":  "605A",
+                                                            "name":  "Open Source Programming Lab"
+                                                        },
+                                                        {
+                                                            "room":  "605B",
+                                                            "name":  "Microsoft Innovation Lab"
+                                                        },
+                                                        {
+                                                            "room":  "606",
+                                                            "name":  "SMBS/SAS Research Lab"
+                                                        },
+                                                        {
+                                                            "room":  "606A",
+                                                            "name":  "Embedded Systems II"
+                                                        },
+                                                        {
+                                                            "room":  "607",
+                                                            "name":  "Power Systems and Simulation Lab"
+                                                        },
+                                                        {
+                                                            "room":  "607B",
+                                                            "name":  "Advanced VLSI Design Lab"
+                                                        },
+                                                        {
+                                                            "room":  "613",
+                                                            "name":  "Case Tools Lab"
+                                                        },
+                                                        {
+                                                            "room":  "614",
+                                                            "name":  "DBMS-II Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "6th or 7th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  null,
+                                                            "name":  "Protection and Switchgear Lab"
+                                                        }
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "AB2",
+                       "name":  "Academic Block 2",
+                       "landmarks":  [
+                                         {
+                                             "name":  "Yippie Cafe",
+                                             "location":  "Basement"
+                                         },
+                                         {
+                                             "name":  "Xerox Shop",
+                                             "location":  "Basement"
+                                         }
+                                     ],
+                       "floors":  [
+                                      {
+                                          "floor":  "Basement",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  null,
+                                                            "name":  "Yippie Cafe"
+                                                        },
+                                                        {
+                                                            "room":  null,
+                                                            "name":  "Xerox Shop"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "Ground Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "1",
+                                                            "name":  "Integrated Structure and Construction Lab"
+                                                        },
+                                                        {
+                                                            "room":  "2",
+                                                            "name":  "Concrete Lab"
+                                                        },
+                                                        {
+                                                            "room":  "3",
+                                                            "name":  "Microwave Antenna Engineering / Embedded Systems 2"
+                                                        },
+                                                        {
+                                                            "room":  "5",
+                                                            "name":  "Nano Technology Lab"
+                                                        },
+                                                        {
+                                                            "room":  "8",
+                                                            "name":  "E\u0026E Workshop"
+                                                        },
+                                                        {
+                                                            "room":  "9",
+                                                            "name":  "Advanced IC Engines Lab"
+                                                        },
+                                                        {
+                                                            "room":  "10",
+                                                            "name":  "Project Lab"
+                                                        },
+                                                        {
+                                                            "room":  "13",
+                                                            "name":  "Advanced Drives Lab"
+                                                        },
+                                                        {
+                                                            "room":  "14",
+                                                            "name":  "Turbo Machines Lab"
+                                                        },
+                                                        {
+                                                            "room":  "15",
+                                                            "name":  "Advanced Manufacturing Technology Lab"
+                                                        },
+                                                        {
+                                                            "room":  "16",
+                                                            "name":  "Soil Mechanics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "17",
+                                                            "name":  "Advanced Surveying Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "3rd Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "301A",
+                                                            "name":  "Maths Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "4th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "401",
+                                                            "name":  "PCB Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "5th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "501",
+                                                            "name":  "Microcontroller Applications Lab"
+                                                        },
+                                                        {
+                                                            "room":  "502",
+                                                            "name":  "Advanced Networks Lab"
+                                                        },
+                                                        {
+                                                            "room":  "504",
+                                                            "name":  "Advanced Battery Research Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "6th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "601A",
+                                                            "name":  "Nano Technology Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "7th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "701A",
+                                                            "name":  "Psychometric Lab"
+                                                        }
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "AB3",
+                       "name":  "Academic Block 3",
+                       "landmarks":  [
+                                         {
+                                             "name":  "Kamaraj Auditorium",
+                                             "location":  "Ground Floor"
+                                         }
+                                     ],
+                       "floors":  [
+                                      {
+                                          "floor":  "Ground Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "1",
+                                                            "name":  "Integrated Structure and Construction Lab"
+                                                        },
+                                                        {
+                                                            "room":  "2",
+                                                            "name":  "Concrete Lab"
+                                                        },
+                                                        {
+                                                            "room":  "3",
+                                                            "name":  "Microwave Antenna / Embedded Systems 2"
+                                                        },
+                                                        {
+                                                            "room":  "4",
+                                                            "name":  "Nano Technology Lab"
+                                                        },
+                                                        {
+                                                            "room":  "5",
+                                                            "name":  "E\u0026E Workshop"
+                                                        },
+                                                        {
+                                                            "room":  "6",
+                                                            "name":  "Advanced IC Engines Lab"
+                                                        },
+                                                        {
+                                                            "room":  "7",
+                                                            "name":  "Project Lab"
+                                                        },
+                                                        {
+                                                            "room":  "8",
+                                                            "name":  "Advanced Drives Lab"
+                                                        },
+                                                        {
+                                                            "room":  "9",
+                                                            "name":  "Turbo Machines Lab"
+                                                        },
+                                                        {
+                                                            "room":  "10",
+                                                            "name":  "Advanced Manufacturing Lab"
+                                                        },
+                                                        {
+                                                            "room":  "11",
+                                                            "name":  "Soil Mechanics Lab"
+                                                        },
+                                                        {
+                                                            "room":  "12",
+                                                            "name":  "Advanced Surveying Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "1st Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "101A",
+                                                            "name":  "SELECT Electrical Engineering Research"
+                                                        },
+                                                        {
+                                                            "room":  "102",
+                                                            "name":  "SMBS Mechanical Engineering Research"
+                                                        },
+                                                        {
+                                                            "room":  "103",
+                                                            "name":  "Advanced Concrete Lab"
+                                                        },
+                                                        {
+                                                            "room":  "104",
+                                                            "name":  "Aerodynamics Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "3rd Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "301A",
+                                                            "name":  "Maths Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "4th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "401A",
+                                                            "name":  "PCB Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "5th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "501",
+                                                            "name":  "Microcontroller Applications Lab"
+                                                        },
+                                                        {
+                                                            "room":  "502",
+                                                            "name":  "Advanced Networks Lab"
+                                                        },
+                                                        {
+                                                            "room":  "504",
+                                                            "name":  "Advanced Battery Research Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "6th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "601A",
+                                                            "name":  "Nano Technology Lab"
+                                                        }
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "AB4",
+                       "name":  "Academic Block 4",
+                       "landmarks":  [
+                                         {
+                                             "name":  "Ping Pong Tables",
+                                             "location":  "Entrance adjacent to AB3"
+                                         }
+                                     ],
+                       "floors":  [
+                                      {
+                                          "floor":  "Ground Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "G02",
+                                                            "name":  "Welldoc Healthcare AI"
+                                                        },
+                                                        {
+                                                            "room":  "G04",
+                                                            "name":  "eVIT-RC Electric Vehicles I"
+                                                        },
+                                                        {
+                                                            "room":  "G05",
+                                                            "name":  "eVIT-RC Electric Vehicles II"
+                                                        },
+                                                        {
+                                                            "room":  "G06",
+                                                            "name":  "Smart Grid Technology / CGST"
+                                                        },
+                                                        {
+                                                            "room":  "G07",
+                                                            "name":  "AICTE Idea / Makers Space"
+                                                        },
+                                                        {
+                                                            "room":  "G09",
+                                                            "name":  "Stryker Medical Technology"
+                                                        },
+                                                        {
+                                                            "room":  "G10",
+                                                            "name":  "Human Movement Analytics / CeHMA"
+                                                        },
+                                                        {
+                                                            "room":  "G11",
+                                                            "name":  "Advanced Materials / CAMIT I"
+                                                        },
+                                                        {
+                                                            "room":  "G12",
+                                                            "name":  "Advanced Materials / CAMIT II"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "1st Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "101",
+                                                            "name":  "Cyber-Physical Systems / CCPS"
+                                                        },
+                                                        {
+                                                            "room":  "102",
+                                                            "name":  "Neuroscience Research"
+                                                        },
+                                                        {
+                                                            "room":  "103",
+                                                            "name":  "Conference Room"
+                                                        },
+                                                        {
+                                                            "room":  "104",
+                                                            "name":  "Applied Data Science / CADS"
+                                                        },
+                                                        {
+                                                            "room":  "105",
+                                                            "name":  "AI and Robotics / CHAIR"
+                                                        },
+                                                        {
+                                                            "room":  "106",
+                                                            "name":  "Network and Video Data / CNVD"
+                                                        },
+                                                        {
+                                                            "room":  "107",
+                                                            "name":  "Environmental Research / Climate Lab"
+                                                        },
+                                                        {
+                                                            "room":  "111, 112",
+                                                            "name":  "Automotive Technology / CEAT"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "2nd Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "204",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "205",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "206",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "207",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "208, 209, 210",
+                                                            "name":  "CTS Data Centre Phases I-III"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "3rd Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  null,
+                                                            "name":  "Administrative Offices"
+                                                        },
+                                                        {
+                                                            "room":  "307",
+                                                            "name":  "Specialized Engineering and Computing Lab"
+                                                        },
+                                                        {
+                                                            "room":  "308",
+                                                            "name":  "Specialized Engineering and Computing Lab"
+                                                        },
+                                                        {
+                                                            "room":  "309",
+                                                            "name":  "Specialized Engineering and Computing Lab"
+                                                        },
+                                                        {
+                                                            "room":  "311",
+                                                            "name":  "Specialized Engineering and Computing Lab"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "4th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  "407",
+                                                            "name":  "Advanced Networks Lab"
+                                                        },
+                                                        {
+                                                            "room":  "408",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "409",
+                                                            "name":  "Digital System Design Lab"
+                                                        },
+                                                        {
+                                                            "room":  "410",
+                                                            "name":  "Communication Engineering Lab"
+                                                        },
+                                                        {
+                                                            "room":  "411",
+                                                            "name":  "IoT Lab"
+                                                        },
+                                                        {
+                                                            "room":  "415",
+                                                            "name":  "Alumni Office"
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "floor":  "5th Floor",
+                                          "rooms":  [
+                                                        {
+                                                            "room":  null,
+                                                            "name":  "Departmental Store Room"
+                                                        },
+                                                        {
+                                                            "room":  "507",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "508",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "509",
+                                                            "name":  "Specialized Lab"
+                                                        },
+                                                        {
+                                                            "room":  "511",
+                                                            "name":  "Specialized Lab"
+                                                        }
+                                                    ]
+                                      }
+                                  ]
+                   }
+               ]
+}

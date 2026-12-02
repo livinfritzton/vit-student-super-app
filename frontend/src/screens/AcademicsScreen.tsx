@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -14,10 +14,12 @@ export function AcademicsScreen({
   onOpenAttendance,
   onOpenCGPA,
   onOpenTimetable,
+  onOpenAcademicBlocks,
 }: {
   onOpenAttendance: () => void;
   onOpenCGPA: () => void;
   onOpenTimetable: () => void;
+  onOpenAcademicBlocks: () => void;
 }) {
   return (
     <ScrollView style={styles.screen}>
@@ -88,6 +90,31 @@ export function AcademicsScreen({
             color={colors.muted}
           />
         </Pressable>
+        <Pressable
+          style={styles.card}
+          onPress={onOpenAcademicBlocks}
+        >
+          <View style={styles.iconBox}>
+            <Feather
+              name="map"
+              size={24}
+              color={colors.primary}
+            />
+          </View>
+          <View style={styles.info}>
+            <Text style={styles.title}>
+              Academic Blocks
+            </Text>
+            <Text style={styles.subtitle}>
+              Find classrooms, labs and campus facilities
+            </Text>
+          </View>
+          <Feather
+            name="chevron-right"
+            size={20}
+            color={colors.muted}
+          />
+        </Pressable>
       </View>
     </ScrollView>
   );
@@ -132,3 +159,4 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
+

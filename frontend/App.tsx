@@ -9,6 +9,7 @@ import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { PlaceholderScreen } from "./src/screens/PlaceholderScreen";
 import { CampusScreen } from "./src/screens/CampusScreen";
 import { AcademicsScreen } from "./src/screens/AcademicsScreen";
+import { AcademicBlocksScreen } from "./src/screens/AcademicBlocksScreen";
 import { AttendanceScreen } from "./src/screens/AttendanceScreen";
 import { CGPAScreen } from "./src/screens/CGPAScreen";
 
@@ -20,13 +21,13 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabName>("Home");
 
   const [academicPage, setAcademicPage] =
-    useState<"home" | "attendance" | "timetable" | "cgpa">("home");
+    useState<"home" | "attendance" | "timetable" | "cgpa" | "academicBlocks">("home");
 
   const [academicOrigin, setAcademicOrigin] =
     useState<"Home" | "Academics">("Academics");
 
   const openAcademic = (
-    page: "home" | "attendance" | "timetable" | "cgpa",
+    page: "home" | "attendance" | "timetable" | "cgpa" | "academicBlocks",
     origin: "Home" | "Academics" = "Academics"
   ) => {
     setAcademicPage(page);
@@ -85,6 +86,7 @@ export default function App() {
                     onOpenAttendance={() => openAcademic("attendance")}
                     onOpenCGPA={() => openAcademic("cgpa")}
                     onOpenTimetable={() => openAcademic("timetable")}
+                    onOpenAcademicBlocks={() => openAcademic("academicBlocks")}
                   />
                 )}
                 {academicPage === "attendance" && (
@@ -93,6 +95,10 @@ export default function App() {
                 {academicPage === "cgpa" && (
                   <CGPAScreen onBack={backFromAcademic} />
                 )}
+                {academicPage === "academicBlocks" && (
+                  <AcademicBlocksScreen onBack={backFromAcademic} />
+                )}
+
                 {academicPage === "timetable" && (
                   <PlaceholderScreen title="Timetable" />
                 )}
@@ -120,5 +126,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+
 
 

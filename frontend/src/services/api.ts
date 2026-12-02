@@ -93,3 +93,66 @@ export async function getTransportRoutes(
     `/transport/routes${query ? `?${query}` : ""}`
   );
 }
+
+export interface AcademicRoom {
+  room: string | null;
+  name: string;
+}
+
+export interface AcademicFloor {
+  floor: string;
+  rooms: AcademicRoom[];
+}
+
+export interface AcademicLandmark {
+  name: string;
+  location: string | null;
+}
+
+export interface AcademicBlock {
+  id: string;
+  name: string;
+  landmarks: AcademicLandmark[];
+  floors: AcademicFloor[];
+}
+
+export interface AcademicBlocksResponse {
+  campus: string;
+  source: string;
+  verification_status: string;
+  blocks: AcademicBlock[];
+}
+
+export interface AcademicSearchResult {
+  block: string;
+  floor?: string;
+  room?: string | null;
+  name: string;
+  location?: string | null;
+  type: "room" | "landmark";
+}
+
+export interface AcademicSearchResponse {
+  total: number;
+  results: AcademicSearchResult[];
+}
+
+export async function getAcademicBlocks(): Promise<AcademicBlocksResponse> {
+  return request<AcademicBlocksResponse>("/academic-blocks");
+}
+
+export async function getAcademicBlock(
+  blockId: string
+): Promise<AcademicBlock> {
+  return request<AcademicBlock>(
+    `/academic-blocks/${encodeURIComponent(blockId)}`
+  );
+}
+
+export async function searchAcademicBlocks(
+  query: string
+): Promise<AcademicSearchResponse> {
+  return request<AcademicSearchResponse>(
+    `/academic-blocks/search?q=${encodeURIComponent(query)}`
+  );
+}
