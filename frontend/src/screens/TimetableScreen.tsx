@@ -1,3 +1,4 @@
+import { FullTimetableScreen } from "./FullTimetableScreen";
 import React, { useEffect, useState } from "react";
 import {
   View,
@@ -46,6 +47,7 @@ function newId() {
 
 export function TimetableScreen({ onBack }: { onBack: () => void }) {
   const [courses, setCourses] = useState<TimetableCourse[]>([]);
+  const [fullTimetable, setFullTimetable] = useState(false);
   const [tab, setTab] = useState<Tab>("Today");
   const [day, setDay] = useState<Day>(getToday() || "Monday");
   const [loading, setLoading] = useState(true);
@@ -260,6 +262,10 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
   }
 
   function goBack() {
+    if (fullTimetable) {
+      setFullTimetable(false);
+      return;
+    }
     if (saving) return;
     if (editing) {
       setEditing(false);
@@ -312,6 +318,15 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
           )}
         </View>
       </View>
+    );
+  }
+
+  if (fullTimetable) {
+    return (
+      <FullTimetableScreen
+        courses={courses}
+        onBack={() => setFullTimetable(false)}
+      />
     );
   }
 
@@ -566,6 +581,42 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
               </View>
 
               
+
+              <Pressable
+                disabled={saving}
+                onPress={() => setFullTimetable(true)}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  padding: 15,
+                  gap: 12,
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 12,
+                }}
+              >
+                <Feather
+                  name="calendar"
+                  size={23}
+                  color={colors.primary}
+                />
+
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.heading}>
+                    Full Weekly Timetable
+                  </Text>
+                  <Text style={styles.muted}>
+                    View complete FFCS grid and course reference
+                  </Text>
+                </View>
+
+                <Feather
+                  name="chevron-right"
+                  size={20}
+                  color={colors.primary}
+                />
+              </Pressable>
 
               {clashes.length > 0 && (
                 <Text style={styles.errorText}>
