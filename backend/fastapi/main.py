@@ -64,3 +64,10 @@ app.include_router(timetable_router)
 from app.routers.forum import router as forum_router
 
 app.include_router(forum_router)
+
+
+from app.routers.ebooks import router as ebooks_router
+from app.routers.sports import router as sports_router
+
+app.include_router(ebooks_router)
+app.include_router(sports_router)

@@ -12,6 +12,8 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 
+import { EbookLibraryScreen } from "./EbookLibraryScreen";
+import { SportsScreen } from "./SportsScreen";
 import { FAQScreen } from "./FAQScreen";
 import { ScreenHeader } from "../components/ScreenHeader";
 import {
@@ -23,7 +25,7 @@ import {
 import { colors } from "../theme";
 import { findBusRouteDetail, BusRouteDetail } from "../data/busRouteDetails";
 
-type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq" | "forum";
+type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq" | "forum" | "ebooks" | "sports";
 
 const FOOD_PATTERN =
   /cafe|canteen|restaurant|food|dairy|aavin|ice cream|beverage|menu counter|shawarma|juice|snack|hunger|parlour/i;
@@ -546,7 +548,17 @@ export function CampusScreen() {
     facilities: "Facilities",
     faq: "FAQ",
     forum: "Campus Connect",
+    ebooks: "E-Library",
+    sports: "Sports & Recreation",
   };
+
+  if (section === "ebooks") {
+    return <EbookLibraryScreen onBack={goHome} />;
+  }
+
+  if (section === "sports") {
+    return <SportsScreen onBack={goHome} />;
+  }
 
   if (section === "forum") {
     return <ForumScreen onBack={goHome} />;
@@ -663,6 +675,20 @@ export function CampusScreen() {
               icon="map-pin"
               color="#9333EA"
               onPress={() => openSection("facilities")}
+            />
+            <SectionTile
+              title="E-Library"
+              subtitle="Explore e-books and academic resources"
+              icon="book-open"
+              color="#4F46E5"
+              onPress={() => openSection("ebooks")}
+            />
+            <SectionTile
+              title="Sports & Recreation"
+              subtitle="Explore sports and campus recreation facilities"
+              icon="award"
+              color="#059669"
+              onPress={() => openSection("sports")}
             />
             <SectionTile
               title="FAQ"
