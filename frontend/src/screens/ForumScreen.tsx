@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import { emptyForumState, loadForumState, saveForumState, toggleForumItem, createLocalId, REPORT_REASONS, ReportReason, ForumLocalState } from "../services/forumStorage";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -76,6 +77,189 @@ export function ForumScreen({
 }) {
   const { width } = useWindowDimensions();
 
+  const [local, setLocal] = useState(emptyForumState);
+  const localRef = useRef<ForumLocalState>(emptyForumState());
+  const savingRef = useRef(false);
+
+  const [ready, setReady] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [tab, setTab] = useState<"All" | "Saved" | "My Posts">("All");
+  const [composer, setComposer] = useState(false);
+  const [draftTitle, setDraftTitle] = useState("");
+  const [draftContent, setDraftContent] = useState("");
+  const [draftCategory, setDraftCategory] =
+    useState<ForumCategory>("Academic Doubts");
+  const [replyDraft, setReplyDraft] = useState("");
+  const [reportOpen, setReportOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [settings, setSettings] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    loadForumState()
+      .then(data => {
+        if (!active) return;
+        localRef.current = data;
+        setLocal(data);
+        setReady(true);
+      })
+      .catch(() => {
+        if (active) {
+          setMessage("Unable to load local storage. Restart the screen.");
+        }
+      });
+
+    return () => { active = false; };
+  }, []);
+
+  async function updateLocal(
+    updater: (state: ForumLocalState) => ForumLocalState
+  ): Promise<boolean> {
+    if (!ready || savingRef.current) return false;
+
+    savingRef.current = true;
+    setSaving(true);
+
+    try {
+      const next = updater(localRef.current);
+      await saveForumState(next);
+      localRef.current = next;
+      setLocal(next);
+      setMessage("");
+      return true;
+    } catch {
+      setMessage("Unable to save changes. Please try again.");
+      return false;
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
+  }
+
+  function action(
+    label: string,
+    handler: () => void,
+    active = false
+  ) {
+    return (
+      <Pressable
+        key={label}
+        disabled={!ready || saving}
+        onPress={handler}
+        style={{
+          padding: 10,
+          borderRadius: 10,
+          backgroundColor: active
+            ? colors.primary : colors.paleBlue,
+          opacity: !ready || saving ? 0.5 : 1,
+        }}
+      >
+        <Text style={{
+          fontSize: 12,
+          fontWeight: "700",
+          color: active ? "#FFFFFF" : colors.primary,
+        }}>
+          {label}
+        </Text>
+      </Pressable>
+    );
+  }
+
+  async function createPost() {
+    const title = draftTitle.trim();
+    const content = draftContent.trim();
+
+    if (title.length < 5 || content.length < 10) {
+      setMessage("Enter a title of at least 5 characters and a description of at least 10.");
+      return;
+    }
+
+    const post: ForumPost = {
+      id: createLocalId(),
+      title,
+      content,
+      category: draftCategory,
+      author: "You (Local Demo)",
+      created_at: new Date().toISOString(),
+      votes: 0,
+      reply_count: 0,
+      is_demo: true,
+    };
+
+    const ok = await updateLocal(state => ({
+      ...state,
+      posts: [post, ...state.posts],
+    }));
+
+    if (ok) {
+      setDraftTitle("");
+      setDraftContent("");
+      setComposer(false);
+      setTab("My Posts");
+      setCategory("All");
+      setSearch("");
+      setMessage("Discussion saved on this device only.");
+    }
+  }
+
+  async function createReply(postId: number) {
+    const content = replyDraft.trim();
+
+    if (content.length < 2) {
+      setMessage("Enter a reply of at least 2 characters.");
+      return;
+    }
+
+    const reply: ForumReply = {
+      id: createLocalId(),
+      post_id: postId,
+      author: "You (Local Demo)",
+      content,
+      created_at: new Date().toISOString(),
+      is_demo: true,
+    };
+
+    const ok = await updateLocal(state => ({
+      ...state,
+      replies: [...state.replies, reply],
+    }));
+
+    if (ok) {
+      setReplyDraft("");
+      setMessage("Reply saved locally.");
+    }
+  }
+
+  function voteCount(post: ForumPost) {
+    return post.votes + (local.votes.includes(post.id) ? 1 : 0);
+  }
+
+  function replyCount(post: ForumPost) {
+    return post.reply_count +
+      local.replies.filter(r => r.post_id === post.id).length;
+  }
+
+  async function reportPost(id: number, reason: ReportReason) {
+    const ok = await updateLocal(state => ({
+      ...state,
+      reports: [
+        ...state.reports.filter(r => r.postId !== id),
+        {
+          postId: id,
+          reason,
+          createdAt: new Date().toISOString(),
+        },
+      ],
+    }));
+
+    if (ok) {
+      setReportOpen(false);
+      setMessage("Demo report recorded locally. No moderator has been notified.");
+    }
+  }
+
   const [posts, setPosts] = useState<ForumPost[]>([]);
   const [category, setCategory] =
     useState<ForumCategory | "All">("All");
@@ -130,7 +314,7 @@ export function ForumScreen({
     setReplyLoading(true);
     setReplyError("");
 
-    getForumReplies(selected.id)
+    (selected.id < 0 ? Promise.resolve([] as ForumReply[]) : getForumReplies(selected.id))
       .then(data => {
         if (active) setReplies(data);
       })
@@ -155,7 +339,11 @@ export function ForumScreen({
   const visiblePosts = useMemo(() => {
     const term = search.trim().toLowerCase();
 
-    return posts
+    return [...local.posts, ...posts]
+      .filter(post => !local.blockedAuthors.includes(post.author))
+      .filter(post => !local.reports.some(r => r.postId === post.id))
+      .filter(post => tab !== "Saved" || local.bookmarks.includes(post.id))
+      .filter(post => tab !== "My Posts" || post.id < 0)
       .filter(post => {
         if (
           category !== "All" &&
@@ -173,7 +361,7 @@ export function ForumScreen({
       })
       .sort((a, b) => {
         if (sort === "popular") {
-          return b.votes - a.votes || b.id - a.id;
+          return voteCount(b) - voteCount(a) || b.id - a.id;
         }
 
         return (
@@ -182,9 +370,19 @@ export function ForumScreen({
           b.id - a.id
         );
       });
-  }, [posts, category, search, sort]);
+  }, [posts, category, search, sort, local, tab]);
 
   function goBack() {
+    setMessage("");
+    setReportOpen(false);
+    setDeleteOpen(false);
+    setReplyDraft("");
+
+    if (composer || settings) {
+      setComposer(false);
+      setSettings(false);
+      return;
+    }
     if (selected) {
       setSelected(null);
     } else {
@@ -198,7 +396,13 @@ export function ForumScreen({
     return (
       <Pressable
         key={post.id}
-        onPress={() => setSelected(post)}
+        onPress={() => {
+          setSelected(post);
+          setMessage("");
+          setReportOpen(false);
+          setDeleteOpen(false);
+          setReplyDraft("");
+        }}
         style={styles.postCard}
       >
         <View style={styles.row}>
@@ -249,7 +453,7 @@ export function ForumScreen({
               color={colors.primary}
             />
             <Text style={styles.statText}>
-              {post.votes}
+              {voteCount(post)}
             </Text>
           </View>
 
@@ -260,7 +464,7 @@ export function ForumScreen({
               color={colors.muted}
             />
             <Text style={styles.statText}>
-              {post.reply_count} replies
+              {replyCount(post)} replies
             </Text>
           </View>
 
@@ -327,12 +531,113 @@ export function ForumScreen({
             color={colors.primary}
           />
           <Text style={styles.noticeText}>
-            Prototype mode. All discussions are sample
-            content. Public posting is not enabled.
+            Local demo only. Use fictional information.
+            Do not enter names, contact details or private student information.
           </Text>
         </View>
 
-        {selected ? (
+        {!!message && (
+          <View style={styles.notice}>
+            <Text style={styles.noticeText}>{message}</Text>
+          </View>
+        )}
+
+        {!ready && (
+          <Text style={styles.meta}>
+            Local interactions are unavailable until storage loads.
+          </Text>
+        )}
+
+        {composer ? (
+          <View style={styles.postCard}>
+            <Text style={styles.heading}>Create discussion</Text>
+
+            <Text style={styles.meta}>
+              This discussion will remain on this device.
+            </Text>
+
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+              {FORUM_CATEGORIES.map(item =>
+                action(item, () => setDraftCategory(item), draftCategory === item)
+              )}
+            </View>
+
+            <TextInput
+              style={styles.formInput}
+              placeholder="Discussion title"
+              value={draftTitle}
+              onChangeText={setDraftTitle}
+              maxLength={150}
+            />
+
+            <TextInput
+              style={[styles.formInput, { minHeight: 130, textAlignVertical: "top" }]}
+              placeholder="Write a sample discussion..."
+              value={draftContent}
+              onChangeText={setDraftContent}
+              multiline
+              maxLength={3000}
+            />
+
+            <Text style={styles.meta}>
+              {draftContent.length}/3000 characters
+            </Text>
+
+            <View style={styles.actionRow}>
+              {action("Save discussion", createPost, true)}
+              {action("Cancel", () => setComposer(false))}
+            </View>
+          </View>
+        ) : settings ? (
+          <View style={styles.postCard}>
+            <Text style={styles.heading}>Community settings</Text>
+
+            <Text style={styles.bodyText}>
+              Be respectful. Do not share personal information,
+              harass other users or arrange private meetings.
+              Use official campus channels for safety concerns.
+            </Text>
+
+            <Text style={styles.heading}>Blocked demo authors</Text>
+
+            {local.blockedAuthors.length === 0 && (
+              <Text style={styles.meta}>No blocked authors.</Text>
+            )}
+
+            {local.blockedAuthors.map(author => (
+              <View key={author} style={styles.row}>
+                <Text style={styles.bodyText}>{author}</Text>
+                {action("Unblock", () => {
+                  void updateLocal(state => ({
+                    ...state,
+                    blockedAuthors: state.blockedAuthors.filter(a => a !== author),
+                  }));
+                })}
+              </View>
+            ))}
+
+            <Text style={styles.heading}>Local reports</Text>
+
+            {local.reports.length === 0 && (
+              <Text style={styles.meta}>No reports recorded.</Text>
+            )}
+
+            {local.reports.map(report => (
+              <View key={report.postId} style={styles.postCard}>
+                <Text style={styles.bodyText}>{report.reason}</Text>
+                <Text style={styles.meta}>Demo report only</Text>
+                {action("Restore discussion", () => {
+                  void updateLocal(state => ({
+                    ...state,
+                    reports: state.reports.filter(r => r.postId !== report.postId),
+                  }));
+                })}
+              </View>
+            ))}
+
+            {action("Back to discussions", () => setSettings(false))}
+          </View>
+        ) : selected ? (
           <>
             <View style={styles.postCard}>
               <Text style={styles.meta}>
@@ -359,14 +664,116 @@ export function ForumScreen({
                   color={colors.primary}
                 />
                 <Text style={styles.statText}>
-                  {selected.votes} votes
+                  {voteCount(selected)} votes
                 </Text>
               </View>
+            </View>
+
+            <View style={styles.postCard}>
+              <View style={styles.actionRow}>
+                {action(
+                  local.votes.includes(selected.id) ? "Upvoted" : "Upvote",
+                  () => {
+                    void updateLocal(state => ({
+                      ...state,
+                      votes: toggleForumItem(state.votes, selected.id),
+                    }));
+                  },
+                  local.votes.includes(selected.id)
+                )}
+
+                {action(
+                  local.bookmarks.includes(selected.id) ? "Saved" : "Bookmark",
+                  () => {
+                    void updateLocal(state => ({
+                      ...state,
+                      bookmarks: toggleForumItem(state.bookmarks, selected.id),
+                    }));
+                  },
+                  local.bookmarks.includes(selected.id)
+                )}
+
+                {selected.id > 0 && action("Report", () => {
+                  setReportOpen(v => !v);
+                })}
+
+                {selected.id > 0 && action("Block author", async () => {
+                  const ok = await updateLocal(state => ({
+                    ...state,
+                    blockedAuthors: [...new Set([
+                      ...state.blockedAuthors, selected.author
+                    ])],
+                  }));
+                  if (ok) {
+                    setSelected(null);
+                    setMessage("Demo author blocked locally.");
+                  }
+                })}
+
+                {selected.id < 0 && action("Delete post", () => {
+                  setDeleteOpen(v => !v);
+                })}
+              </View>
+
+              {deleteOpen && (
+                <View style={styles.postCard}>
+                  <Text style={styles.bodyText}>
+                    Delete this local discussion and its replies?
+                  </Text>
+                  {action("Confirm deletion", async () => {
+                    const id = selected.id;
+                    const ok = await updateLocal(state => ({
+                      ...state,
+                      posts: state.posts.filter(p => p.id !== id),
+                      replies: state.replies.filter(r => r.post_id !== id),
+                      votes: state.votes.filter(v => v !== id),
+                      bookmarks: state.bookmarks.filter(v => v !== id),
+                      reports: state.reports.filter(r => r.postId !== id),
+                    }));
+                    if (ok) {
+                      setSelected(null);
+                      setDeleteOpen(false);
+                    }
+                  })}
+                  {action("Cancel deletion", () => setDeleteOpen(false))}
+                </View>
+              )}
+
+              {reportOpen && (
+                <View style={{ gap: 8 }}>
+                  <Text style={styles.heading}>Report reason</Text>
+                  <Text style={styles.meta}>
+                    Reports are local simulations only.
+                  </Text>
+                  {REPORT_REASONS.map(reason =>
+                    action(reason, async () => {
+                      await reportPost(selected.id, reason);
+                      if (localRef.current.reports.some(r => r.postId === selected.id)) {
+                        setSelected(null);
+                      }
+                    })
+                  )}
+                </View>
+              )}
             </View>
 
             <Text style={styles.heading}>
               Replies
             </Text>
+
+            <View style={styles.postCard}>
+              <TextInput
+                style={[styles.formInput, { minHeight: 80 }]}
+                placeholder="Write a sample reply..."
+                value={replyDraft}
+                onChangeText={setReplyDraft}
+                multiline
+                maxLength={1500}
+              />
+              {action("Add local reply", () => {
+                void createReply(selected.id);
+              }, true)}
+            </View>
 
             {replyLoading ? (
               <ActivityIndicator
@@ -376,14 +783,14 @@ export function ForumScreen({
               <Text style={styles.errorText}>
                 {replyError}
               </Text>
-            ) : replies.length === 0 ? (
+            ) : [...replies, ...local.replies.filter(r => r.post_id === selected.id)].filter(r => !local.blockedAuthors.includes(r.author)).length === 0 ? (
               <View style={styles.postCard}>
                 <Text style={styles.meta}>
                   No replies yet.
                 </Text>
               </View>
             ) : (
-              replies.map(reply => (
+              [...replies, ...local.replies.filter(r => r.post_id === selected.id)].filter(r => !local.blockedAuthors.includes(r.author)).map(reply => (
                 <View
                   key={reply.id}
                   style={styles.postCard}
@@ -419,6 +826,28 @@ export function ForumScreen({
               <Text style={styles.heroSubtitle}>
                 Learn, share and discover together.
               </Text>
+            </View>
+
+            <View style={styles.actionRow}>
+              {action("+ New discussion", () => {
+                setComposer(true);
+                setMessage("");
+              }, true)}
+
+              {action("Community settings", () => {
+                setSettings(true);
+                setMessage("");
+              })}
+            </View>
+
+            <View style={styles.actionRow}>
+              {(["All", "Saved", "My Posts"] as const).map(item =>
+                action(item, () => {
+                  setTab(item);
+                  setCategory("All");
+                  setSearch("");
+                }, tab === item)
+              )}
             </View>
 
             <View style={styles.searchBox}>
@@ -619,6 +1048,21 @@ export function ForumScreen({
 }
 
 const styles = StyleSheet.create({
+  formInput: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    backgroundColor: colors.background,
+    color: colors.text,
+    padding: 12,
+    fontSize: 14,
+  },
+  actionRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    alignItems: "center",
+  },
   screen: {
     flex: 1,
     backgroundColor: colors.background,
