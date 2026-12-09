@@ -3,10 +3,11 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { colors } from "../theme";
 
-export type TabName = "Home" | "Academics" | "Services" | "Profile";
+export type TabName = "Home" | "Academics" | "Exams" | "Services" | "Profile";
 const tabs: { label: TabName; icon: React.ComponentProps<typeof Feather>["name"] }[] = [
   { label: "Home", icon: "home" },
   { label: "Academics", icon: "book-open" },
+  { label: "Exams", icon: "award" },
   { label: "Services", icon: "grid" },
   { label: "Profile", icon: "user" },
 ];

@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from "react";
+import { RecordedCGPAPredictor } from "../components/RecordedCGPAPredictor";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -562,6 +563,8 @@ export function CGPAScreen({
         Manual academic calculator. Predictions are estimates.
         Verify official results in VTOP.
       </Text>
+      <RecordedCGPAPredictor />
+
     </ScrollView>
   );
 }

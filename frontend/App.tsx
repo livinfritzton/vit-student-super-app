@@ -1,3 +1,8 @@
+import { GradeViewScreen } from "./src/screens/GradeViewScreen";
+import { MarkViewScreen } from "./src/screens/MarkViewScreen";
+import { ExamScheduleScreen } from "./src/screens/ExamScheduleScreen";
+import { ExaminationScreen, ExaminationPage } from "./src/screens/ExaminationScreen";
+import { Pressable, Text } from "react-native";
 import { TimetableScreen } from "./src/screens/TimetableScreen";
 
 import React, { useState } from "react";
@@ -21,6 +26,13 @@ export default function App() {
   const [user, setUser] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabName>("Home");
 
+  const [examinationPage, setExaminationPage] =
+    useState<ExaminationPage>("home");
+
+  const backFromExamination = () => {
+    setExaminationPage("home");
+  };
+
   const [academicPage, setAcademicPage] =
     useState<"home" | "attendance" | "timetable" | "cgpa" | "academicBlocks">("home");
 
@@ -42,11 +54,13 @@ export default function App() {
   };
 
   const changeTab = (tab: TabName) => {
+    setExaminationPage("home");
     setAcademicPage("home");
     setActiveTab(tab);
   };
 
   const handleLogout = () => {
+    setExaminationPage("home");
     setUser(null);
     setActiveTab("Home");
   };
@@ -102,6 +116,37 @@ export default function App() {
 
                 {academicPage === "timetable" && (
                   <TimetableScreen onBack={backFromAcademic} />
+                )}
+              </>
+            )}
+
+            {activeTab === "Exams" && (
+              <>
+                {examinationPage === "home" && (
+                  <ExaminationScreen
+                    onOpenGrades={() => setExaminationPage("grades")}
+                    onOpenCGPA={() => setExaminationPage("cgpa")}
+                    onOpenMarks={() => setExaminationPage("marks")}
+                    onOpenSchedule={() => setExaminationPage("schedule")}
+                  />
+                )}
+
+                {examinationPage === "cgpa" && (
+                  <CGPAScreen onBack={backFromExamination} />
+                )}
+
+                {examinationPage === "schedule" && (
+                  <ExamScheduleScreen onBack={backFromExamination} />
+                )}
+
+                {examinationPage === "marks" && (
+                  <MarkViewScreen onBack={backFromExamination} />
+                )}
+
+                {examinationPage === "grades" && (
+                  <GradeViewScreen
+                    onBack={backFromExamination}
+                  />
                 )}
               </>
             )}

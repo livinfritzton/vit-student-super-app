@@ -1,17 +1,18 @@
 {
-  "expo": {
-    "name": "VIT Student Super App",
-    "slug": "vit-student-super-app",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "plugins": [
-      "expo-status-bar",
-      "expo-font",
-      "expo-sharing"
-    ]
-  }
+    "expo":  {
+                 "name":  "VIT Student Super App",
+                 "slug":  "vit-student-super-app",
+                 "version":  "1.0.0",
+                 "orientation":  "portrait",
+                 "userInterfaceStyle":  "light",
+                 "assetBundlePatterns":  [
+                                             "**/*"
+                                         ],
+                 "plugins":  [
+                                 "expo-status-bar",
+                                 "expo-font",
+                                 "expo-sharing",
+                                 "expo-notifications"
+                             ]
+             }
 }
