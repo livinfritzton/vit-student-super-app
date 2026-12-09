@@ -14,6 +14,8 @@ import { Feather } from "@expo/vector-icons";
 
 import { EbookLibraryScreen } from "./EbookLibraryScreen";
 import { SportsScreen } from "./SportsScreen";
+import { CampusMapScreen } from "./CampusMapScreen";
+import { ClubFinderScreen } from "./ClubFinderScreen";
 import { FAQScreen } from "./FAQScreen";
 import { ScreenHeader } from "../components/ScreenHeader";
 import {
@@ -25,7 +27,7 @@ import {
 import { colors } from "../theme";
 import { findBusRouteDetail, BusRouteDetail } from "../data/busRouteDetails";
 
-type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq" | "forum" | "ebooks" | "sports";
+type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq" | "forum" | "ebooks" | "sports" | "campusMap" | "clubs";
 
 const FOOD_PATTERN =
   /cafe|canteen|restaurant|food|dairy|aavin|ice cream|beverage|menu counter|shawarma|juice|snack|hunger|parlour/i;
@@ -550,7 +552,17 @@ export function CampusScreen() {
     forum: "Campus Connect",
     ebooks: "E-Library",
     sports: "Sports & Recreation",
+    campusMap: "Interactive Campus Map",
+    clubs: "Clubs & Chapters",
   };
+
+  if (section === "campusMap") {
+    return <CampusMapScreen onBack={goHome} />;
+  }
+
+  if (section === "clubs") {
+    return <ClubFinderScreen onBack={goHome} />;
+  }
 
   if (section === "ebooks") {
     return <EbookLibraryScreen onBack={goHome} />;
@@ -689,6 +701,20 @@ export function CampusScreen() {
               icon="award"
               color="#059669"
               onPress={() => openSection("sports")}
+            />
+            <SectionTile
+              title="Interactive Campus Map"
+              subtitle="Explore buildings and campus locations"
+              icon="map"
+              color="#2563EB"
+              onPress={() => openSection("campusMap")}
+            />
+            <SectionTile
+              title="Clubs & Chapters"
+              subtitle="Discover clubs and find your interests"
+              icon="users"
+              color="#9333EA"
+              onPress={() => openSection("clubs")}
             />
             <SectionTile
               title="FAQ"

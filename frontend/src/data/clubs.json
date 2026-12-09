@@ -1,0 +1,1289 @@
+[
+  {
+    "id": 1,
+    "name": "Voice-IT (VIT Chennai's Radio)",
+    "type": "Club",
+    "tags": [
+      "PERFORMANCE",
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Dance Club",
+    "type": "Club",
+    "tags": [
+      "PERFORMANCE",
+      "CULTURE",
+      "PHYSICAL"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "VITC Debate Society",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "LEADERSHIP",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Dramatics Club",
+    "type": "Club",
+    "tags": [
+      "PERFORMANCE",
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Fine Arts Club (TFAC)",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Culture IT *",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Music Club",
+    "type": "Club",
+    "tags": [
+      "PERFORMANCE",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Quiz Club",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "TEDxVIT",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "LEADERSHIP",
+      "BUSINESS"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "The Comedy Club",
+    "type": "Club",
+    "tags": [
+      "PERFORMANCE",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "The Photography Club",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "VITC Film Society",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "CULTURE",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Designers Club",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "MACHINES",
+      "BUSINESS"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Event Managers Club",
+    "type": "Club",
+    "tags": [
+      "LEADERSHIP",
+      "BUSINESS",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Fraternity of Young Innovators (FYI)",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "LEADERSHIP",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "PlaceXP",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Pop Culture",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "ResourceXP",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Short Film Club",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "CULTURE",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Socrates *",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "VIT Finance and Management Club",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Culinary Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Fitness Club",
+    "type": "Club",
+    "tags": [
+      "PHYSICAL"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Health Club",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "SCIENCE",
+      "PHYSICAL"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Nutrition Club",
+    "type": "Club",
+    "tags": [
+      "PHYSICAL",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Sports Club",
+    "type": "Club",
+    "tags": [
+      "PHYSICAL",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Trekking Club",
+    "type": "Club",
+    "tags": [
+      "PHYSICAL",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Yoga Club",
+    "type": "Club",
+    "tags": [
+      "PHYSICAL",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Bengali Literary Society",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "English Literary Association",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Gujarati Literary Association",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Hindi Literary Association",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Kannada Literary Association",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Malayalam Literary Association",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Marathi Literary Association",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Arignar Anna Tamil Mandram",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Telugu Literary Association",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Odia Literary Association (Kalinga Jyoti)",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "The Capsule (VIT Newsletter Club)",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "National Service Scheme (NSS)",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "PHYSICAL"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Nature Lovers Club",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Red Ribbon Club",
+    "type": "Club",
+    "tags": [
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Rotaract Club",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "LEADERSHIP",
+      "BUSINESS"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Uddeshya",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Youth Red Cross (YRC)",
+    "type": "Club",
+    "tags": [
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Biosphere Club",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Enactus VIT Chennai",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "SOCIAL",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Girl Up",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "The White Helmets",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "PHYSICAL"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "VITeach",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Woman Development Cell",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Yuva",
+    "type": "Club",
+    "tags": [
+      "SOCIAL",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Google Developer Groups on Campus",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Dream Merchants *",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Entrepreneurship Cell (E-Cell)",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Environment & Energy Protection Club (E2PC)",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Internet of Things Community (IoThinc)",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "CODING"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Linux Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Robotics Club",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "CODING"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Game Development Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Aerospace Club",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Android Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Autonomous Unmanned Vehicle Club",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "CODING"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "AutoVIT",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Business Innovation Community (BIC)",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "CAD Club",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "CIVITEK",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Cloud Computing Club",
+    "type": "Club",
+    "tags": [
+      "CODING"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Code Y-Gen",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Data Science Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "SCIENCE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Humanoid Club",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "CODING"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Microsoft Innovation Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "BUSINESS"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Open Source Programming Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Tech Researchers Club (TRC)",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "CODING"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "The Hack Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Vitaram *",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Zero Bugs Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Mathematics Club",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Mharo Rajasthan",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Sangam Club (Uttar Pradesh)",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Magadh Mithila Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Newton School Coding Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Animation Club",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "CULTURE"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Virtual Reality Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "DESIGN",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Sahayatha",
+    "type": "Club",
+    "tags": [
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Wakhra Punjab",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Delish Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "VITsion Film Makers Club",
+    "type": "Club",
+    "tags": [
+      "DESIGN",
+      "CULTURE",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Seraphic *",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "VITsol Debate Society",
+    "type": "Club",
+    "tags": [
+      "THINKING",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Prodinno",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "DESIGN",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Anime Realm",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Fraternity of Leaders",
+    "type": "Club",
+    "tags": [
+      "LEADERSHIP",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Artificial Intelligence Club",
+    "type": "Club",
+    "tags": [
+      "CODING",
+      "SCIENCE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "iSpace",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "180DC (180 Degrees Consulting)",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "SOCIAL",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "CSED (VNEST) *",
+    "type": "Club",
+    "tags": [
+      "BUSINESS",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "French Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Haryana Hood",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Japanese Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Madhya Milan Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Namami Assam",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "SOCIAL",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Havoltz",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "AWS Cloud Clubs",
+    "type": "Club",
+    "tags": [
+      "CODING"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Agrhi Innovators Club",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "MACHINES",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "The Quantumplators",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "Bionary Club",
+    "type": "Club",
+    "tags": [
+      "SCIENCE",
+      "CODING"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "ASME-VITCC (Mechanical Engineers)",
+    "type": "Club",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Fable Club",
+    "type": "Club",
+    "tags": [
+      "CULTURE",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "CodeChef - VIT Chennai",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "ISHRAE",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Energy and Fuel Users' Association (ENFUSE)",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Indian Concrete Institute Student Chapter",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "IAEMP Student Chapter",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 115,
+    "name": "Society of Automotive Engineers (SAE)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 116,
+    "name": "SEDS Antariksh Chapter",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "Optical Society of America (OSA)",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "SOCIAL"
+    ]
+  },
+  {
+    "id": 118,
+    "name": "CYSCOM",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "SPIE Student Chapter",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "IEEE",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "CODING",
+      "LEADERSHIP"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "IEEE Computer Society (IEEE-CS)",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 122,
+    "name": "IEEE Power and Energy Society (IEEE-PES)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "IEEE Robotics & Automation Society (IEEE-RAS)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "CODING"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "IEEE Signal Processing Society (IEEE-SPS)",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "CODING"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "IEEE Women in Engineering (IEEE-WIE)",
+    "type": "Chapter",
+    "tags": [
+      "LEADERSHIP",
+      "SOCIAL",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "IEEE Photonics Society",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 127,
+    "name": "CITTAA Student Chapter *",
+    "type": "Chapter",
+    "tags": [
+      "SOCIAL",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 128,
+    "name": "DAO Community *",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "BUSINESS"
+    ]
+  },
+  {
+    "id": 129,
+    "name": "ACM Student Chapter",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "THINKING",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 130,
+    "name": "IEEE Engineering in Medicine and Biology (EMBS)",
+    "type": "Chapter",
+    "tags": [
+      "SCIENCE",
+      "MACHINES"
+    ]
+  },
+  {
+    "id": 131,
+    "name": "Toastmasters International",
+    "type": "Chapter",
+    "tags": [
+      "LEADERSHIP",
+      "THINKING",
+      "PERFORMANCE"
+    ]
+  },
+  {
+    "id": 132,
+    "name": "Integrated Circuits & System Design (ICSD)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 133,
+    "name": "ASME Chapter (Mechanical Engineers)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "DESIGN"
+    ]
+  },
+  {
+    "id": 134,
+    "name": "IEEE Electron Devices Society (IEEE-EDS)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 135,
+    "name": "IEEE Microwave Theory and Technology Society (IEEE-MTTS)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 136,
+    "name": "IEEE Vehicular Technology Society (IEEE-VTS)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 137,
+    "name": "IEEE Solid State Circuits Society (IEEE-SSCS)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 138,
+    "name": "Institution of Engineers India (IEI)",
+    "type": "Chapter",
+    "tags": [
+      "MACHINES",
+      "SCIENCE"
+    ]
+  },
+  {
+    "id": 139,
+    "name": "Computer Society of India (CSI) Student Chapter",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "THINKING"
+    ]
+  },
+  {
+    "id": 140,
+    "name": "ACM Women's Chapter",
+    "type": "Chapter",
+    "tags": [
+      "CODING",
+      "LEADERSHIP",
+      "SOCIAL"
+    ]
+  }
+]
