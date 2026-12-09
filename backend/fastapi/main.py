@@ -61,3 +61,6 @@ app.include_router(academic_blocks_router)
 from app.routers.timetable import router as timetable_router
 
 app.include_router(timetable_router)
+from app.routers.forum import router as forum_router
+
+app.include_router(forum_router)

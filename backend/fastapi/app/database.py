@@ -1,3 +1,4 @@
+from app.models.forum import ForumPost, ForumReply, ForumVote, ForumBookmark, ForumReport
 from app.models.timetable import TimetableProfile
 from pathlib import Path
 from sqlmodel import SQLModel, create_engine, Session

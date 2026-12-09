@@ -1,3 +1,4 @@
+import { ForumScreen } from "./ForumScreen";
 import { getFoodTiming, getFoodTimingLabel } from "../data/foodTimings";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -22,7 +23,7 @@ import {
 import { colors } from "../theme";
 import { findBusRouteDetail, BusRouteDetail } from "../data/busRouteDetails";
 
-type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq";
+type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq" | "forum";
 
 const FOOD_PATTERN =
   /cafe|canteen|restaurant|food|dairy|aavin|ice cream|beverage|menu counter|shawarma|juice|snack|hunger|parlour/i;
@@ -544,7 +545,12 @@ export function CampusScreen() {
     food: "Food Spots",
     facilities: "Facilities",
     faq: "FAQ",
+    forum: "Campus Connect",
   };
+
+  if (section === "forum") {
+    return <ForumScreen onBack={goHome} />;
+  }
 
   if (section === "faq") {
     return <FAQScreen onBack={goHome} />;
@@ -575,6 +581,58 @@ export function CampusScreen() {
           <ScreenHeader title="Campus Services" subtitle="Explore services at VIT Chennai" />
           <ScrollView contentContainerStyle={styles.homeContent} showsVerticalScrollIndicator={false}>
             <Text style={styles.welcomeTitle}>Explore Services</Text>
+
+            <Pressable
+              onPress={() => setSection("forum")}
+              style={{
+                backgroundColor: colors.primary,
+                borderRadius: 18,
+                padding: 18,
+                marginVertical: 10,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 14,
+              }}
+            >
+              <View style={{
+                width: 48,
+                height: 48,
+                borderRadius: 14,
+                backgroundColor: "#FFFFFF25",
+                alignItems: "center",
+                justifyContent: "center",
+              }}>
+                <Feather
+                  name="message-circle"
+                  size={25}
+                  color="#FFFFFF"
+                />
+              </View>
+
+              <View style={{ flex: 1 }}>
+                <Text style={{
+                  color: "#FFFFFF",
+                  fontSize: 18,
+                  fontWeight: "800",
+                }}>
+                  Campus Connect
+                </Text>
+
+                <Text style={{
+                  color: "#DCEAFF",
+                  fontSize: 12,
+                  marginTop: 5,
+                }}>
+                  Student Discussion Forum
+                </Text>
+              </View>
+
+              <Feather
+                name="chevron-right"
+                size={23}
+                color="#FFFFFF"
+              />
+            </Pressable>
             <Text style={styles.welcomeSubtitle}>
               Choose a category to browse the campus directory.
             </Text>
