@@ -57,3 +57,7 @@ app.include_router(cgpa_router)
 from app.routers.academic_blocks import router as academic_blocks_router
 
 app.include_router(academic_blocks_router)
+
+from app.routers.timetable import router as timetable_router
+
+app.include_router(timetable_router)

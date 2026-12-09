@@ -1,4 +1,5 @@
-﻿
+import { TimetableScreen } from "./src/screens/TimetableScreen";
+
 import React, { useState } from "react";
 import { StatusBar, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -100,7 +101,7 @@ export default function App() {
                 )}
 
                 {academicPage === "timetable" && (
-                  <PlaceholderScreen title="Timetable" />
+                  <TimetableScreen onBack={backFromAcademic} />
                 )}
               </>
             )}

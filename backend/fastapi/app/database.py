@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+from app.models.timetable import TimetableProfile
+from pathlib import Path
 from sqlmodel import SQLModel, create_engine, Session
 
 from app.models import Place, CampusRecord, CampusTimingUpdate
