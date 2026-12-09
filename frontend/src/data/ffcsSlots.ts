@@ -12,6 +12,7 @@ export type CourseType = "Theory" | "Lab";
 
 export type TimetableCourse = {
   groupId?: string;
+  credits?: number;
   id: string;
   name: string;
   code: string;

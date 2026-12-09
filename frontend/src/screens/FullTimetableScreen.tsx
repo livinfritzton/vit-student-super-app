@@ -1,4 +1,5 @@
-﻿import React, { useMemo, useState } from "react";
+import { downloadTimetable, printTimetable } from "../services/timetableExport";
+import React, { useMemo, useState } from "react";
 import {
   View,
   Text,
@@ -37,6 +38,31 @@ export function FullTimetableScreen({
 }) {
   const { width } = useWindowDimensions();
   const [mode, setMode] = useState<Mode>("Auto");
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
+
+  async function handleExport(action: "download" | "print") {
+    if (exporting) return;
+
+    setExporting(true);
+    setExportError("");
+
+    try {
+      if (action === "download") {
+        await downloadTimetable(courses);
+      } else {
+        await printTimetable(courses);
+      }
+    } catch (error) {
+      setExportError(
+        error instanceof Error
+          ? error.message
+          : "Unable to export timetable."
+      );
+    } finally {
+      setExporting(false);
+    }
+  }
 
   const actualMode =
     mode === "Auto"
@@ -241,7 +267,80 @@ export function FullTimetableScreen({
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.heading}>Class Schedule</Text>
+        <View style={{
+          flexDirection: "row",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 10,
+        }}>
+          <View style={{ flex: 1, minWidth: 130 }}>
+            <Text style={styles.heading}>Class Schedule</Text>
+          </View>
+
+          <Pressable
+            disabled={exporting || courses.length === 0}
+            onPress={() => handleExport("download")}
+            style={{
+              backgroundColor: colors.green,
+              borderRadius: 9,
+              padding: 11,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 6,
+              opacity: exporting || !courses.length ? 0.5 : 1,
+            }}
+          >
+            <Feather name="download" size={16} color="#FFFFFF" />
+            <Text style={{
+              color: "#FFFFFF",
+              fontSize: 12,
+              fontWeight: "700",
+            }}>
+              PDF
+            </Text>
+          </Pressable>
+
+          <Pressable
+            disabled={exporting || courses.length === 0}
+            onPress={() => handleExport("print")}
+            style={{
+              backgroundColor: colors.primary,
+              borderRadius: 9,
+              padding: 11,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 6,
+              opacity: exporting || !courses.length ? 0.5 : 1,
+            }}
+          >
+            <Feather name="printer" size={16} color="#FFFFFF" />
+            <Text style={{
+              color: "#FFFFFF",
+              fontSize: 12,
+              fontWeight: "700",
+            }}>
+              Print
+            </Text>
+          </Pressable>
+        </View>
+
+        {exporting && (
+          <Text style={styles.muted}>
+            Preparing timetable...
+          </Text>
+        )}
+
+        {!!exportError && (
+          <Text style={{
+            color: "#DC2626",
+            fontSize: 12,
+            padding: 10,
+            backgroundColor: "#FEE2E2",
+            borderRadius: 8,
+          }}>
+            {exportError}
+          </Text>
+        )}
 
         <Text style={styles.muted}>
           {mode === "Auto"
@@ -338,7 +437,41 @@ export function FullTimetableScreen({
         )}
 
         <View style={styles.reference}>
-          <Text style={styles.heading}>Course Reference</Text>
+          <View style={{
+          flexDirection: "row",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 10,
+        }}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.heading}>Course Reference</Text>
+          </View>
+
+          <View style={{
+            backgroundColor: colors.paleBlue,
+            paddingHorizontal: 13,
+            paddingVertical: 9,
+            borderRadius: 9,
+          }}>
+            <Text style={{
+              color: colors.primary,
+              fontWeight: "800",
+              fontSize: 13,
+            }}>
+              {Number(courses.reduce(
+                (total, course) => total + (course.credits ?? 0),
+                0
+              ).toFixed(2))} Credits
+            </Text>
+          </View>
+        </View>
+
+        {courses.some(course => course.credits == null) && (
+          <Text style={styles.muted}>
+            {courses.filter(course => course.credits == null).length}
+            {" component(s) have unspecified credits. Total is incomplete."}
+          </Text>
+        )}
 
           <Text style={styles.muted}>
             {new Set(courses.map(c => c.groupId ?? c.id)).size}

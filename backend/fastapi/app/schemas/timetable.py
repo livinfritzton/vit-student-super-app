@@ -1,4 +1,4 @@
-﻿from typing import Literal, Optional
+from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
 
@@ -10,6 +10,7 @@ class TimetableCourse(BaseModel):
     faculty: str = Field(max_length=200)
     room: str = Field(max_length=100)
     type: Literal["Theory", "Lab"]
+    credits: Optional[float] = Field(default=None, ge=0, le=30)
     slots: list[str] = Field(min_length=1, max_length=60)
     color: str = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
 

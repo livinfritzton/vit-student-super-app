@@ -63,6 +63,8 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
   const [type, setType] = useState<CourseMode>("Theory");
 
   const [theoryRoom, setTheoryRoom] = useState("");
+  const [theoryCredits, setTheoryCredits] = useState("");
+  const [labCredits, setLabCredits] = useState("");
   const [theoryFaculty, setTheoryFaculty] = useState("");
   const [theorySlots, setTheorySlots] = useState<string[]>([]);
 
@@ -127,6 +129,8 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
     setType(theory && lab ? "Both" : lab ? "Lab" : "Theory");
 
     setTheoryRoom(theory?.room ?? "");
+    setTheoryCredits(theory?.credits?.toString() ?? "");
+    setLabCredits(lab?.credits?.toString() ?? "");
     setTheoryFaculty(theory?.faculty ?? "");
     setTheorySlots(theory?.slots ?? []);
 
@@ -188,6 +192,20 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
       return;
     }
 
+    const validCredits = (value: string) =>
+      !value.trim() ||
+      (/^\d+(\.\d+)?$/.test(value.trim()) &&
+        Number(value) >= 0 &&
+        Number(value) <= 30);
+
+    if (
+      (type !== "Lab" && !validCredits(theoryCredits)) ||
+      (type !== "Theory" && !validCredits(labCredits))
+    ) {
+      setError("Enter valid credits between 0 and 30.");
+      return;
+    }
+
     const groupId = editId ?? newId();
 
     const existing = courses.filter(
@@ -209,6 +227,9 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
         id: existing.find(c => c.type === "Theory")?.id ?? newId(),
         type: "Theory",
         room: theoryRoom.trim().toUpperCase(),
+        credits: theoryCredits.trim()
+          ? Number(theoryCredits)
+          : undefined,
         faculty: theoryFaculty.trim(),
         slots: theorySlots,
       });
@@ -220,6 +241,9 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
         id: existing.find(c => c.type === "Lab")?.id ?? newId(),
         type: "Lab",
         room: labRoom.trim().toUpperCase(),
+        credits: labCredits.trim()
+          ? Number(labCredits)
+          : undefined,
         faculty: labFaculty.trim(),
         slots: labSlots,
       });
@@ -469,6 +493,22 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
                       />
 
                       <Text style={styles.label}>
+                        {component} credits (optional)
+                      </Text>
+
+                      <TextInput
+                        style={styles.input}
+                        value={isTheory ? theoryCredits : labCredits}
+                        onChangeText={
+                          isTheory ? setTheoryCredits : setLabCredits
+                        }
+                        keyboardType="decimal-pad"
+                        placeholder={isTheory ? "e.g. 3" : "e.g. 1"}
+                        placeholderTextColor={colors.muted}
+                        maxLength={5}
+                      />
+
+                      <Text style={styles.label}>
                         {component} faculty
                       </Text>
 
@@ -524,6 +564,34 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
                     )}
                   </Pressable>
                 ))}
+              </View>
+
+              <View style={{
+                backgroundColor: colors.paleBlue,
+                padding: 14,
+                borderRadius: 12,
+                gap: 5,
+              }}>
+                <Text style={styles.label}>
+                  Entered course credits
+                </Text>
+
+                <Text style={{
+                  fontSize: 24,
+                  fontWeight: "800",
+                  color: colors.primary,
+                }}>
+                  {Number((
+                    (type !== "Lab"
+                      ? Number(theoryCredits) || 0 : 0) +
+                    (type !== "Theory"
+                      ? Number(labCredits) || 0 : 0)
+                  ).toFixed(2))}
+                </Text>
+
+                <Text style={styles.muted}>
+                  Enter credits according to your VTOP registration.
+                </Text>
               </View>
 
               <Text style={styles.label}>Weekly class preview</Text>
