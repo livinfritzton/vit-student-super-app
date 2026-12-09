@@ -1,3 +1,4 @@
+import { getFoodTiming, getFoodTimingLabel } from "../data/foodTimings";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -175,7 +176,15 @@ function FoodGrid({ records, onSelect }: { records: CampusRecord[]; onSelect: (r
     {records.map(record => <Pressable key={record.record_id} onPress={() => onSelect(record)} style={({pressed}) => [styles.card, { width: "48%", alignItems: "center", justifyContent: "center", minHeight: 150, marginBottom: 0, gap: 10 }, pressed && styles.pressed]}>
       <View style={[styles.tileIcon, { backgroundColor: "#FFF0DF" }]}><Feather name="coffee" size={26} color="#EA580C" /></View>
       <Text style={[styles.cardTitle, { textAlign: "center", fontSize: 14 }]}>{getDisplayName(record)}</Text>
-      <Text style={styles.mutedText}>Menu & timings</Text>
+      <View style={{ alignItems: "center", gap: 4 }}>
+  <Feather name="clock" size={14} color={colors.primary} />
+  <Text style={{ color: colors.primary, fontSize: 12, fontWeight: "700", textAlign: "center" }}>
+    {getFoodTimingLabel(record.name)}
+  </Text>
+  <Text style={{ color: colors.muted, fontSize: 10, textAlign: "center" }}>
+    {getFoodTiming(record.name)?.note ?? ""}
+  </Text>
+</View>
       <Feather name="chevron-right" size={16} color={colors.primary} />
     </Pressable>)}
   </View>;
@@ -220,7 +229,11 @@ function FoodDetail({ record, onBack }: { record: CampusRecord; onBack: () => vo
       {!!query && <Pressable onPress={() => setQuery("")}><Feather name="x-circle" size={18} color={colors.muted} /></Pressable>}
     </View>
     <ScrollView contentContainerStyle={styles.listContent} showsVerticalScrollIndicator={false}>
-      <View style={styles.card}><View style={styles.infoHeading}><Feather name="clock" size={16} color={colors.primary} /><Text style={styles.infoHeadingText}>Opening hours</Text></View><View style={styles.infoContent}><HoursDisplay value={getOpeningHours(record)} /></View></View>
+      <View style={styles.card}><View style={styles.infoHeading}><Feather name="clock" size={16} color={colors.primary} /><Text style={styles.infoHeadingText}>Opening hours</Text></View><View style={styles.infoContent}><HoursDisplay value={getFoodTiming(record.name) ? getFoodTimingLabel(record.name) : getOpeningHours(record)} />
+<Text style={[styles.mutedText, { marginTop: 6 }]}>
+  {getFoodTiming(record.name)?.note ?? ""}
+</Text>
+</View></View>
       {filtered.length === 0 && <Text style={styles.emptyText}>{term ? "No matching items." : "Menu information not available"}</Text>}
       {filtered.map(group => <View key={group.title} style={styles.card}>
         <Pressable onPress={() => setCollapsed(prev => ({ ...prev, [group.title]: !prev[group.title] }))} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -782,3 +795,4 @@ const styles = StyleSheet.create({
   errorTitle: { color: colors.text, fontSize: 17, fontWeight: "800", marginTop: 12 },
   emptyText: { color: colors.muted, textAlign: "center", paddingVertical: 35, fontSize: 13 },
 });
+
