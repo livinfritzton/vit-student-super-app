@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 
+import { FAQScreen } from "./FAQScreen";
 import { ScreenHeader } from "../components/ScreenHeader";
 import {
   CampusRecord,
@@ -21,7 +22,7 @@ import {
 import { colors } from "../theme";
 import { findBusRouteDetail, BusRouteDetail } from "../data/busRouteDetails";
 
-type Section = "home" | "transport" | "hostels" | "food" | "facilities";
+type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq";
 
 const FOOD_PATTERN =
   /cafe|canteen|restaurant|food|dairy|aavin|ice cream|beverage|menu counter|shawarma|juice|snack|hunger|parlour/i;
@@ -542,7 +543,12 @@ export function CampusScreen() {
     hostels: "Hostels",
     food: "Food Spots",
     facilities: "Facilities",
+    faq: "FAQ",
   };
+
+  if (section === "faq") {
+    return <FAQScreen onBack={goHome} />;
+  }
 
   if (section === "hostels") {
     return <HostelDirectory onBack={goHome} />;
@@ -599,6 +605,13 @@ export function CampusScreen() {
               icon="map-pin"
               color="#9333EA"
               onPress={() => openSection("facilities")}
+            />
+            <SectionTile
+              title="FAQ"
+              subtitle="Frequently asked student questions"
+              icon="help-circle"
+              color="#0891B2"
+              onPress={() => openSection("faq")}
             />
           </ScrollView>
         </>
