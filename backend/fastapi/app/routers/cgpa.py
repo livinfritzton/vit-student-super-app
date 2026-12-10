@@ -2,7 +2,9 @@
 from sqlmodel import Session
 
 from app.database import get_session
-from app.models.cgpa import CGPAProfile
+from app.models.student_cgpa import StudentCGPAProfile as CGPAProfile
+from app.models.student import StudentProfile
+from app.routers.auth import get_current_student
 from app.schemas.cgpa import (
     CGPAProfileUpdate,
     SGPACalculate,
@@ -22,13 +24,16 @@ GRADE_POINTS = {
 }
 
 
-def get_profile(session: Session):
-    return session.get(CGPAProfile, 1)
+def get_profile(session: Session, student_id: str):
+    return session.get(CGPAProfile, student_id)
 
 
 @router.get("/profile")
-def read_profile(session: Session = Depends(get_session)):
-    profile = get_profile(session)
+def read_profile(
+    session: Session = Depends(get_session),
+    student: StudentProfile = Depends(get_current_student),
+):
+    profile = get_profile(session, student.id)
 
     if profile is None:
         return {
@@ -54,11 +59,12 @@ def read_profile(session: Session = Depends(get_session)):
 def update_profile(
     data: CGPAProfileUpdate,
     session: Session = Depends(get_session),
+    student: StudentProfile = Depends(get_current_student),
 ):
-    profile = get_profile(session)
+    profile = get_profile(session, student.id)
 
     if profile is None:
-        profile = CGPAProfile(id=1)
+        profile = CGPAProfile(student_id=student.id)
 
     profile.current_cgpa = data.current_cgpa
     profile.completed_credits = data.completed_credits
@@ -68,11 +74,14 @@ def update_profile(
     session.commit()
     session.refresh(profile)
 
-    return read_profile(session)
+    return read_profile(session, student)
 
 
 @router.post("/calculate")
-def calculate_sgpa(data: SGPACalculate):
+def calculate_sgpa(
+    data: SGPACalculate,
+    student: StudentProfile = Depends(get_current_student),
+):
     total_credits = sum(
         subject.credits for subject in data.subjects
     )
@@ -94,8 +103,9 @@ def calculate_sgpa(data: SGPACalculate):
 def predict_cgpa(
     data: CGPAPredict,
     session: Session = Depends(get_session),
+    student: StudentProfile = Depends(get_current_student),
 ):
-    profile = get_profile(session)
+    profile = get_profile(session, student.id)
 
     current_cgpa = profile.current_cgpa if profile else 0
     completed_credits = profile.completed_credits if profile else 0

@@ -1,4 +1,4 @@
-﻿import { API_BASE_URL } from "./api";
+import { authenticatedRequest } from "./authApi";
 
 export interface CourseInput {
   course_name: string;
@@ -38,30 +38,19 @@ async function request<T>(
   method = "GET",
   body?: unknown
 ): Promise<T> {
-  const response = await fetch(
-    `${API_BASE_URL}/attendance${path}`,
+  return authenticatedRequest<T>(
+    "/attendance" + path,
     {
       method,
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
-      body: body === undefined
-        ? undefined
-        : JSON.stringify(body)
+      body:
+        body === undefined
+          ? undefined
+          : JSON.stringify(body),
     }
   );
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(
-      typeof data.detail === "string"
-        ? data.detail
-        : JSON.stringify(data.detail || data)
-    );
-  }
-
-  return data as T;
 }
 
 export function getAttendanceCourses() {

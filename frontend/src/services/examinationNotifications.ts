@@ -1,5 +1,5 @@
-﻿import { Platform } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
+import { createStudentStorage } from "./studentStorage";
 import { ExamEntry } from "../types/examination";
 import { getExamTimestamp } from "./examinationStorage";
 
@@ -43,7 +43,8 @@ async function notificationModule() {
 export async function loadReminderPreferences():
   Promise<ReminderPreferences> {
 
-  const raw = await AsyncStorage.getItem(PREF_KEY);
+  const storage = createStudentStorage();
+  const raw = await storage.getItem(PREF_KEY);
 
   if (!raw) {
     return {
@@ -84,7 +85,8 @@ export async function saveReminderPreferences(
     )],
   };
 
-  await AsyncStorage.setItem(
+  const storage = createStudentStorage();
+  await storage.setItem(
     PREF_KEY,
     JSON.stringify(validated)
   );
@@ -201,7 +203,7 @@ export interface ReminderSyncResult {
   permissionGranted: boolean;
 }
 
-export function syncExamReminders(
+function syncExamRemindersInternal(
   entries: ExamEntry[]
 ): Promise<ReminderSyncResult> {
   return transaction(async () => {
@@ -326,4 +328,23 @@ export async function getScheduledReminderCount():
   return scheduled.filter(
     item => item.content.data?.owner === OWNER
   ).length;
+}
+
+
+// Temporary safety gate during account isolation.
+export function syncExamReminders(
+  _entries: ExamEntry[]
+): Promise<ReminderSyncResult> {
+  return transaction(async () => {
+    const cancelled = await cancelOwnedNotifications();
+
+    return {
+      scheduled: 0,
+      skipped: 0,
+      cancelled,
+      failed: 0,
+      supported: false,
+      permissionGranted: false,
+    };
+  });
 }

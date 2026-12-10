@@ -4,32 +4,37 @@ import { Feather } from "@expo/vector-icons";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { FeatureCard } from "../components/FeatureCard";
 import { AcademicSummaryCards } from "../components/AcademicSummaryCards";
-import { announcements, modules, student } from "../data/studentData";
+import { announcements, modules } from "../data/studentData";
+import { StudentProfile } from "../services/authApi";
 import { colors } from "../theme";
 
 export function DashboardScreen({
+  student,
   onOpenProfile,
   onOpenServices,
   onOpenAcademics,
   onOpenAttendance,
   onOpenCGPA,
   onOpenTimetable,
+  onOpenExamination,
 }: {
+  student: StudentProfile;
   onOpenProfile: () => void;
   onOpenServices: () => void;
   onOpenAcademics: () => void;
   onOpenAttendance: () => void;
   onOpenCGPA: () => void;
   onOpenTimetable: () => void;
+  onOpenExamination: () => void;
 }) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Hello Student" subtitle="VIT Chennai | Student Super App" />
+      <ScreenHeader title={`Hello, ${student.name.split(" ")[0]}`} subtitle="VIT Chennai | Student Super App" />
       <Pressable onPress={onOpenProfile} style={styles.profileStrip}>
         <View style={styles.avatar}><Feather name="user" size={22} color={colors.primary} /></View>
         <View style={styles.studentInfo}>
           <Text style={styles.studentName}>{student.name}</Text>
-          <Text style={styles.regNo}>{student.registrationNumber}</Text>
+          <Text style={styles.regNo}>{student.registration_number}</Text>
         </View>
         <Feather name="chevron-right" size={20} color={colors.muted} />
       </Pressable>
@@ -54,6 +59,8 @@ export function DashboardScreen({
                 onOpenAttendance();
               } else if (module.title === "Timetable") {
                 onOpenTimetable();
+              } else if (/^exams?$|^examinations?\b/i.test(module.title.trim())) {
+                onOpenExamination();
               } else if (module.title === "CGPA Calculator") {
                 onOpenCGPA();
               }

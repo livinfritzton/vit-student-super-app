@@ -1,28 +1,9 @@
-﻿import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createAcademicCollection } from "./academicCollection";
 
 import {
   ExamEntry,
   CourseMarks,
 } from "../types/examination";
-
-const EXAM_KEY = "@vitss/examination/schedule/v1";
-const MARKS_KEY = "@vitss/examination/marks/v1";
-
-async function readRecords<T>(
-  key: string
-): Promise<T[]> {
-  const raw = await AsyncStorage.getItem(key);
-
-  if (!raw) return [];
-
-  const data = JSON.parse(raw);
-
-  if (!Array.isArray(data)) {
-    throw new Error("Invalid examination storage data.");
-  }
-
-  return data as T[];
-}
 
 let queue: Promise<void> = Promise.resolve();
 
@@ -40,14 +21,16 @@ function transaction<T>(
 }
 
 export function loadExamEntries(): Promise<ExamEntry[]> {
-  return readRecords<ExamEntry>(EXAM_KEY);
+  return createAcademicCollection<ExamEntry>("schedule").read();
 }
 
 export function saveExamEntry(
   entry: ExamEntry
 ): Promise<ExamEntry[]> {
+  const collection = createAcademicCollection<ExamEntry>("schedule");
   return transaction(async () => {
-    const entries = await loadExamEntries();
+    const snapshot = await collection.readOnline();
+    const entries = snapshot.records;
 
     const updated = {
       ...entry,
@@ -59,37 +42,31 @@ export function saveExamEntry(
       updated,
     ];
 
-    await AsyncStorage.setItem(
-      EXAM_KEY,
-      JSON.stringify(next)
-    );
-
-    return next;
+    return collection.save(next, snapshot.revision);
   });
 }
 
 export function deleteExamEntry(
   id: string
 ): Promise<ExamEntry[]> {
+  const collection = createAcademicCollection<ExamEntry>("schedule");
   return transaction(async () => {
-    const entries = await loadExamEntries();
+    const snapshot = await collection.readOnline();
+    const entries = snapshot.records;
 
     const next = entries.filter(item => item.id !== id);
 
-    await AsyncStorage.setItem(
-      EXAM_KEY,
-      JSON.stringify(next)
-    );
-
-    return next;
+    return collection.save(next, snapshot.revision);
   });
 }
 
 export function saveImportedExams(
   imported: ExamEntry[]
 ): Promise<ExamEntry[]> {
+  const collection = createAcademicCollection<ExamEntry>("schedule");
   return transaction(async () => {
-    const existing = await loadExamEntries();
+    const snapshot = await collection.readOnline();
+    const existing = snapshot.records;
     const next = [...existing];
 
     for (const entry of imported) {
@@ -120,24 +97,21 @@ export function saveImportedExams(
       }
     }
 
-    await AsyncStorage.setItem(
-      EXAM_KEY,
-      JSON.stringify(next)
-    );
-
-    return next;
+    return collection.save(next, snapshot.revision);
   });
 }
 
 export function loadCourseMarks(): Promise<CourseMarks[]> {
-  return readRecords<CourseMarks>(MARKS_KEY);
+  return createAcademicCollection<CourseMarks>("marks").read();
 }
 
 export function saveCourseMarks(
   course: CourseMarks
 ): Promise<CourseMarks[]> {
+  const collection = createAcademicCollection<CourseMarks>("marks");
   return transaction(async () => {
-    const courses = await loadCourseMarks();
+    const snapshot = await collection.readOnline();
+    const courses = snapshot.records;
 
     const next = [
       ...courses.filter(item => item.id !== course.id),
@@ -147,29 +121,21 @@ export function saveCourseMarks(
       },
     ];
 
-    await AsyncStorage.setItem(
-      MARKS_KEY,
-      JSON.stringify(next)
-    );
-
-    return next;
+    return collection.save(next, snapshot.revision);
   });
 }
 
 export function deleteCourseMarks(
   id: string
 ): Promise<CourseMarks[]> {
+  const collection = createAcademicCollection<CourseMarks>("marks");
   return transaction(async () => {
-    const courses = await loadCourseMarks();
+    const snapshot = await collection.readOnline();
+    const courses = snapshot.records;
 
     const next = courses.filter(item => item.id !== id);
 
-    await AsyncStorage.setItem(
-      MARKS_KEY,
-      JSON.stringify(next)
-    );
-
-    return next;
+    return collection.save(next, snapshot.revision);
   });
 }
 

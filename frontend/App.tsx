@@ -5,11 +5,19 @@ import { ExaminationScreen, ExaminationPage } from "./src/screens/ExaminationScr
 import { Pressable, Text } from "react-native";
 import { TimetableScreen } from "./src/screens/TimetableScreen";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StatusBar, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-import { LoginScreen } from "./src/screens/LoginScreen";
+import { StudentLoginScreen } from "./src/screens/StudentLoginScreen";
+import {
+  AuthSession,
+  getSession,
+  subscribeToSession,
+  logout,
+} from "./src/services/authApi";
+import { cancelAllExamReminders } from "./src/services/examinationNotifications";
+import { AppState, ActivityIndicator } from "react-native";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { PlaceholderScreen } from "./src/screens/PlaceholderScreen";
@@ -23,7 +31,9 @@ import { BottomNavigation, TabName } from "./src/components/BottomNavigation";
 import { colors } from "./src/theme";
 
 export default function App() {
-  const [user, setUser] = useState<string | null>(null);
+  const [user, setUser] = useState<AuthSession | null>(null);
+  const [ready, setReady] = useState(false);
+  const [cleaning, setCleaning] = useState(false);
   const [activeTab, setActiveTab] = useState<TabName>("Home");
 
   const [examinationPage, setExaminationPage] =
@@ -59,10 +69,101 @@ export default function App() {
     setActiveTab(tab);
   };
 
+  useEffect(() => {
+    let mounted = true;
+    let cleanupGeneration = 0;
+
+    function synchronizeSession() {
+      const current = getSession();
+
+      if (!mounted) return;
+
+      if (current) {
+        setUser(current);
+        return;
+      }
+
+      const generation = ++cleanupGeneration;
+
+      setUser(null);
+      setActiveTab("Home");
+      setAcademicPage("home");
+      setAcademicOrigin("Academics");
+      setExaminationPage("home");
+      setCleaning(true);
+
+      void cancelAllExamReminders()
+        .catch((error) => {
+          console.warn("Reminder cleanup failed:", error);
+        })
+        .finally(() => {
+          if (mounted && generation === cleanupGeneration) {
+            setCleaning(false);
+            setReady(true);
+          }
+        });
+    }
+
+    const unsubscribe =
+      subscribeToSession(synchronizeSession);
+
+    synchronizeSession();
+
+    function checkExpiry() {
+      if (!getSession()) {
+        setUser((previous) => {
+          return previous;
+        });
+
+        // Expired sessions are cleared by the expiry timer.
+      }
+    }
+
+    const appState = AppState.addEventListener(
+      "change",
+      (state) => {
+        if (state === "active") checkExpiry();
+      }
+    );
+
+    return () => {
+      mounted = false;
+      unsubscribe();
+      appState.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+
+    function expireIfNeeded() {
+      if (!getSession()) {
+        void logout().catch(() => undefined);
+      }
+    }
+
+    const timeout = setTimeout(
+      expireIfNeeded,
+      Math.max(0, user.expiresAt - Date.now())
+    );
+
+    const appState = AppState.addEventListener(
+      "change",
+      (state) => {
+        if (state === "active") expireIfNeeded();
+      }
+    );
+
+    return () => {
+      clearTimeout(timeout);
+      appState.remove();
+    };
+  }, [user]);
+
   const handleLogout = () => {
-    setExaminationPage("home");
-    setUser(null);
-    setActiveTab("Home");
+    void logout().catch((error) => {
+      console.warn("Server logout failed:", error);
+    });
   };
 
   return (
@@ -73,25 +174,48 @@ export default function App() {
       />
 
       <View style={styles.container}>
-        {!user ? (
-          <LoginScreen onLoginSuccess={setUser} />
+        {!ready || cleaning ? (
+          <View style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
+            <ActivityIndicator
+              size="large"
+              color={colors.primary}
+            />
+            <Text style={{
+              marginTop: 12,
+              color: colors.muted,
+            }}>
+              Preparing secure session...
+            </Text>
+          </View>
+        ) : !user ? (
+          <StudentLoginScreen
+            onLoginSuccess={() => {
+              setUser(getSession());
+            }}
+          />
         ) : (
           <>
             {activeTab === "Home" && (
               <DashboardScreen
+                student={user.student}
                 onOpenProfile={() => setActiveTab("Profile")}
                 onOpenServices={() => setActiveTab("Services")}
                 onOpenAcademics={() => openAcademic("home")}
                 onOpenAttendance={() => openAcademic("attendance", "Home")}
                 onOpenCGPA={() => openAcademic("cgpa", "Home")}
                 onOpenTimetable={() => openAcademic("timetable", "Home")}
+                onOpenExamination={() => changeTab("Exams")}
               />
             )}
 
-            {activeTab === "Services" && <CampusScreen />}
+            {activeTab === "Services" && <CampusScreen key={user.student.id} student={user.student} />}
 
             {activeTab === "Profile" && (
-              <ProfileScreen onLogout={handleLogout} />
+              <ProfileScreen student={user.student} onLogout={handleLogout} />
             )}
 
             {activeTab === "Academics" && (

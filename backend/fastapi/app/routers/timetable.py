@@ -6,7 +6,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 
 from app.database import get_session
-from app.models.timetable import TimetableProfile
+from app.models.student_timetable import StudentTimetableProfile as TimetableProfile
+from app.models.student import StudentProfile
+from app.routers.auth import get_current_student
 from app.schemas.timetable import TimetableUpdate
 
 
@@ -19,8 +21,9 @@ router = APIRouter(
 @router.get("/")
 def read_timetable(
     session: Session = Depends(get_session),
+    student: StudentProfile = Depends(get_current_student),
 ):
-    profile = session.get(TimetableProfile, 1)
+    profile = session.get(TimetableProfile, student.id)
 
     if profile is None:
         return {
@@ -40,6 +43,7 @@ def read_timetable(
 def save_timetable(
     data: TimetableUpdate,
     session: Session = Depends(get_session),
+    student: StudentProfile = Depends(get_current_student),
 ):
     courses = [
         course.model_dump(exclude_none=True)
@@ -56,7 +60,7 @@ def save_timetable(
 
     payload = json.dumps(courses, ensure_ascii=False)
 
-    profile = session.get(TimetableProfile, 1)
+    profile = session.get(TimetableProfile, student.id)
 
     if profile is None:
         if data.revision != 0:
@@ -67,7 +71,7 @@ def save_timetable(
 
         session.add(
             TimetableProfile(
-                id=1,
+                student_id=student.id,
                 courses_json=payload,
                 revision=1,
             )
@@ -88,7 +92,7 @@ def save_timetable(
         result = session.execute(
             update(TimetableProfile)
             .where(
-                TimetableProfile.id == 1,
+                TimetableProfile.student_id == student.id,
                 TimetableProfile.revision == data.revision,
             )
             .values(

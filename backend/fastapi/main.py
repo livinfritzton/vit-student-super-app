@@ -71,3 +71,10 @@ from app.routers.sports import router as sports_router
 
 app.include_router(ebooks_router)
 app.include_router(sports_router)
+
+
+from app.routers.auth import router as auth_router
+app.include_router(auth_router)
+
+from app.routers.examination import router as examination_router
+app.include_router(examination_router)

@@ -1,3 +1,4 @@
+import { StudentProfile } from "../services/authApi";
 import { ForumScreen } from "./ForumScreen";
 import { getFoodTiming, getFoodTimingLabel } from "../data/foodTimings";
 import React, { useEffect, useMemo, useState } from "react";
@@ -25,7 +26,7 @@ import {
   getTransportRoutes,
 } from "../services/api";
 import { colors } from "../theme";
-import { findBusRouteDetail, BusRouteDetail } from "../data/busRouteDetails";
+import { findBusRouteDetail, BusRouteDetail, BUS_ROUTE_DETAILS } from "../data/busRouteDetails";
 
 type Section = "home" | "transport" | "hostels" | "food" | "facilities" | "faq" | "forum" | "ebooks" | "sports" | "campusMap" | "clubs";
 
@@ -413,7 +414,21 @@ const HOSTELS: HostelBlock[] = [
   { block: "F", gender: "Boys", rooms: "2-bed, 3-bed, 4-bed", attendance: "09:15 PM–10:15 PM (students must be in their rooms)", amenities: ["In-house mess — Ground & First Floor", "Indoor gym — 2nd/3rd Floor", "Laundry", "Counselling"], mess: "PR Caterers — Ground Floor; SRRC Caterers — First Floor. Veg, Non-Veg & Special", laundry: "2nd Floor" },
 ];
 
-function HostelDirectory({ onBack }: { onBack: () => void }) {
+function HostelDirectory({
+  onBack,
+  student,
+}: {
+  onBack: () => void;
+  student: StudentProfile;
+}) {
+  const assignment = student.student_type === "hosteller"
+    ? student.hostel_assignment
+    : null;
+
+  const assignedHostel = HOSTELS.find(
+    hostel => hostel.block === assignment?.hostel_block
+  );
+
   const [selected, setSelected] = useState<HostelBlock | null>(null);
   const details = selected ? [
     { title: "Rooms", value: `${selected.rooms} (AC & Non-AC)` },
@@ -440,6 +455,145 @@ function HostelDirectory({ onBack }: { onBack: () => void }) {
         </View>
       </View>
       <ScrollView key={selected?.block ?? "directory"} contentContainerStyle={styles.homeContent} showsVerticalScrollIndicator={false}>
+
+        {!selected && assignment && (
+          <View style={{
+            backgroundColor: "#16845B",
+            borderRadius: 20,
+            padding: 20,
+            marginBottom: 20,
+            gap: 14,
+          }}>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}>
+              <Text style={{
+                color: "#D1FAE5",
+                fontSize: 13,
+                fontWeight: "800",
+                letterSpacing: 1,
+              }}>
+                MY HOSTEL
+              </Text>
+
+              <Feather
+                name="home"
+                size={26}
+                color="#FFFFFF"
+              />
+            </View>
+
+            <Text style={{
+              color: "#FFFFFF",
+              fontSize: 30,
+              fontWeight: "800",
+            }}>
+              {assignment.hostel_block} Block
+            </Text>
+
+            <Text style={{
+              color: "#D1FAE5",
+              fontSize: 13,
+            }}>
+              {student.name} | {student.registration_number}
+            </Text>
+
+            <View style={{
+              height: 1,
+              backgroundColor: "#57AD8D",
+            }} />
+
+            <View style={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              rowGap: 18,
+            }}>
+              {[
+                ["Room number", assignment.room_number],
+                ["Floor", assignment.floor == null
+                  ? null
+                  : assignment.floor === 0
+                    ? "Ground Floor"
+                    : `Floor ${assignment.floor}`],
+                ["Room type", assignment.room_type],
+                ["Mess type", assignment.mess_type],
+              ].map(([label, value]) => (
+                <View key={label} style={{
+                  width: "50%",
+                  paddingRight: 10,
+                  gap: 5,
+                }}>
+                  <Text style={{
+                    color: "#D1FAE5",
+                    fontSize: 12,
+                  }}>
+                    {label}
+                  </Text>
+
+                  <Text style={{
+                    color: "#FFFFFF",
+                    fontSize: 19,
+                    fontWeight: "800",
+                  }}>
+                    {value ?? "Not assigned"}
+                  </Text>
+                </View>
+              ))}
+            </View>
+
+            {assignedHostel && (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setSelected(assignedHostel)}
+                style={{
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: 13,
+                  padding: 14,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 10,
+                }}
+              >
+                <Text style={{
+                  color: "#106344",
+                  fontSize: 14,
+                  fontWeight: "800",
+                }}>
+                  View my hostel
+                </Text>
+
+                <Feather
+                  name="arrow-right"
+                  size={18}
+                  color="#106344"
+                />
+              </Pressable>
+            )}
+
+            {student.is_demo && (
+              <Text style={{
+                color: "#D1FAE5",
+                fontSize: 11,
+              }}>
+                Synthetic demo room and mess assignment.
+                Not an official hostel allocation.
+              </Text>
+            )}
+          </View>
+        )}
+
+        {!selected && (
+          <Text style={[
+            styles.resultsTitle,
+            { marginBottom: 16 }
+          ]}>
+            Explore all hostel blocks
+          </Text>
+        )}
+
         {selected ? details.map(item => (
           <View key={item.title} style={styles.card}>
             <Text style={styles.cardTitle}>{item.title}</Text>
@@ -459,7 +613,24 @@ function HostelDirectory({ onBack }: { onBack: () => void }) {
   );
 }
 
-export function CampusScreen() {
+export function CampusScreen({ student }: { student: StudentProfile }) {
+  const assignment = student.student_type === "college_bus"
+    ? student.bus_assignment
+    : null;
+
+  const assignedRoutes = BUS_ROUTE_DETAILS.filter(
+    route => route.route_no === assignment?.route_number
+  );
+
+  const assignedDetail = assignedRoutes.length === 1
+    ? assignedRoutes[0]
+    : assignedRoutes.find(route =>
+        route.stops.some(stop =>
+          stop.name === assignment?.boarding_point &&
+          stop.time === assignment?.pickup_time
+        )
+      );
+
   const [section, setSection] = useState<Section>("home");
   const [records, setRecords] = useState<CampusRecord[]>([]);
   const [routes, setRoutes] = useState<TransportRoute[]>([]);
@@ -556,20 +727,138 @@ export function CampusScreen() {
     clubs: "Clubs & Chapters",
   };
 
+
+  if (section === "facilities") {
+    return (
+      <View style={styles.screen}>
+        <View style={styles.sectionHeader}>
+          <Pressable onPress={goHome} style={styles.backButton}>
+            <Feather
+              name="arrow-left"
+              size={21}
+              color={colors.primary}
+            />
+          </Pressable>
+
+          <View style={styles.sectionHeaderText}>
+            <Text style={styles.sectionTitle}>Facilities</Text>
+            <Text style={styles.sectionSubtitle}>
+              Explore campus facilities and resources
+            </Text>
+          </View>
+        </View>
+
+        <ScrollView
+          contentContainerStyle={styles.homeContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.welcomeTitle}>
+            Campus Facilities
+          </Text>
+
+          <SectionTile
+              title="E-Library"
+              subtitle="Explore e-books and academic resources"
+              icon="book-open"
+              color="#4F46E5"
+              onPress={() => openSection("ebooks")}
+            />
+
+          <SectionTile
+              title="Sports & Recreation"
+              subtitle="Explore sports and campus recreation facilities"
+              icon="award"
+              color="#059669"
+              onPress={() => openSection("sports")}
+            />
+
+          <SectionTile
+              title="Interactive Campus Map"
+              subtitle="Explore buildings and campus locations"
+              icon="map"
+              color="#2563EB"
+              onPress={() => openSection("campusMap")}
+            />
+
+          <SectionTile
+              title="Clubs & Chapters"
+              subtitle="Discover clubs and find your interests"
+              icon="users"
+              color="#9333EA"
+              onPress={() => openSection("clubs")}
+            />
+
+          <Text style={[
+            styles.resultsTitle,
+            { marginTop: 20, marginBottom: 12 }
+          ]}>
+            Other campus facilities
+          </Text>
+
+          <View style={styles.searchContainer}>
+            <Feather
+              name="search"
+              size={18}
+              color={colors.muted}
+            />
+
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search other facilities..."
+              placeholderTextColor={colors.muted}
+              value={search}
+              onChangeText={setSearch}
+            />
+
+            {!!search && (
+              <Pressable onPress={() => setSearch("")}>
+                <Feather
+                  name="x-circle"
+                  size={18}
+                  color={colors.muted}
+                />
+              </Pressable>
+            )}
+          </View>
+
+          {loading ? (
+            <ActivityIndicator
+              color={colors.primary}
+              size="large"
+            />
+          ) : error ? (
+            <Text style={styles.emptyText}>{error}</Text>
+          ) : visibleRecords.length === 0 ? (
+            <Text style={styles.emptyText}>
+              No matching facilities.
+            </Text>
+          ) : (
+            visibleRecords.map(record => (
+              <GeneralCard
+                key={record.record_id}
+                record={record}
+              />
+            ))
+          )}
+        </ScrollView>
+      </View>
+    );
+  }
+
   if (section === "campusMap") {
-    return <CampusMapScreen onBack={goHome} />;
+    return <CampusMapScreen onBack={() => openSection("facilities")} />;
   }
 
   if (section === "clubs") {
-    return <ClubFinderScreen onBack={goHome} />;
+    return <ClubFinderScreen onBack={() => openSection("facilities")} />;
   }
 
   if (section === "ebooks") {
-    return <EbookLibraryScreen onBack={goHome} />;
+    return <EbookLibraryScreen onBack={() => openSection("facilities")} />;
   }
 
   if (section === "sports") {
-    return <SportsScreen onBack={goHome} />;
+    return <SportsScreen onBack={() => openSection("facilities")} />;
   }
 
   if (section === "forum") {
@@ -581,7 +870,7 @@ export function CampusScreen() {
   }
 
   if (section === "hostels") {
-    return <HostelDirectory onBack={goHome} />;
+    return <HostelDirectory onBack={goHome} student={student} />;
   }
 
   if (section === "food" && selectedFood) {
@@ -688,34 +977,10 @@ export function CampusScreen() {
               color="#9333EA"
               onPress={() => openSection("facilities")}
             />
-            <SectionTile
-              title="E-Library"
-              subtitle="Explore e-books and academic resources"
-              icon="book-open"
-              color="#4F46E5"
-              onPress={() => openSection("ebooks")}
-            />
-            <SectionTile
-              title="Sports & Recreation"
-              subtitle="Explore sports and campus recreation facilities"
-              icon="award"
-              color="#059669"
-              onPress={() => openSection("sports")}
-            />
-            <SectionTile
-              title="Interactive Campus Map"
-              subtitle="Explore buildings and campus locations"
-              icon="map"
-              color="#2563EB"
-              onPress={() => openSection("campusMap")}
-            />
-            <SectionTile
-              title="Clubs & Chapters"
-              subtitle="Discover clubs and find your interests"
-              icon="users"
-              color="#9333EA"
-              onPress={() => openSection("clubs")}
-            />
+
+
+
+
             <SectionTile
               title="FAQ"
               subtitle="Frequently asked student questions"
@@ -736,6 +1001,103 @@ export function CampusScreen() {
               <Text style={styles.sectionSubtitle}>VIT Chennai campus directory</Text>
             </View>
           </View>
+
+
+          {section === "transport" && assignment && (
+            <View style={{
+              backgroundColor: colors.primary,
+              borderRadius: 18,
+              padding: 18,
+              marginHorizontal: 16,
+              marginBottom: 14,
+              gap: 10,
+            }}>
+              <View style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}>
+                <Text style={{
+                  color: "#DCEAFF",
+                  fontSize: 13,
+                  fontWeight: "700",
+                }}>MY ASSIGNED BUS</Text>
+                <Feather name="truck" size={24} color="#FFFFFF" />
+              </View>
+
+              <Text style={{
+                color: "#FFFFFF",
+                fontSize: 28,
+                fontWeight: "800",
+              }}>
+                Route {assignment.route_number}
+              </Text>
+
+              <Text style={{ color: "#DCEAFF", fontSize: 14 }}>
+                {assignedDetail?.route_name ?? "College transport"}
+                {assignedDetail ? ` - ${assignedDetail.bus_type}` : ""}
+              </Text>
+
+              {[
+                ["Boarding point", assignment.boarding_point],
+                ["Morning pickup", assignment.pickup_time],
+                ["Evening dispersal", assignment.dispersal_time],
+                ["Total stops", assignedDetail?.stops.length],
+              ].map(([label, value]) => (
+                <View key={label} style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  gap: 12,
+                }}>
+                  <Text style={{ color: "#DCEAFF", flex: 1 }}>
+                    {label}
+                  </Text>
+                  <Text style={{
+                    color: "#FFFFFF",
+                    fontWeight: "700",
+                    flex: 1,
+                    textAlign: "right",
+                  }}>
+                    {value ?? "Not assigned"}
+                  </Text>
+                </View>
+              ))}
+
+              {assignedDetail && (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => setSelectedRoute({
+                    route_no: assignedDetail.route_no,
+                    route_name: assignedDetail.route_name,
+                    bus_type: assignedDetail.bus_type,
+                    stops_count: assignedDetail.stops.length,
+                  })}
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    borderRadius: 12,
+                    padding: 13,
+                    alignItems: "center",
+                    marginTop: 4,
+                  }}
+                >
+                  <Text style={{
+                    color: colors.primary,
+                    fontWeight: "800",
+                  }}>View my full route</Text>
+                </Pressable>
+              )}
+
+              {student.is_demo && (
+                <Text style={{
+                  color: "#DCEAFF",
+                  fontSize: 11,
+                }}>
+                  Demo assignment. Dispersal time is illustrative.
+                  Confirm actual timings with the transport office.
+                </Text>
+              )}
+            </View>
+          )}
 
           <View style={styles.searchContainer}>
             <Feather name="search" size={18} color={colors.muted} />

@@ -353,6 +353,13 @@ export function findBusRouteDetail(
   return BUS_ROUTE_DETAILS.find(
     (route) =>
       route.route_no === routeNo &&
-      route.route_name.trim().toLowerCase() === routeName.trim().toLowerCase()
+      (
+        route.route_name.trim().toLowerCase() === routeName.trim().toLowerCase()
+        || (
+          routeNo === 15 &&
+          route.route_name === "AMMA NANA" &&
+          routeName.trim() === "\u0391\u039c\u039c\u0391 \u039d\u0391\u039d\u0391"
+        )
+      )
   );
 }

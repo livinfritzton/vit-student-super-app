@@ -1,4 +1,4 @@
-﻿import { API_BASE_URL } from "./api";
+import { authenticatedRequest } from "./authApi";
 
 export type Grade = "S" | "A" | "B" | "C" | "D" | "E" | "F";
 
@@ -52,8 +52,8 @@ async function request<T>(
   method = "GET",
   body?: unknown
 ): Promise<T> {
-  const response = await fetch(
-    `${API_BASE_URL}/cgpa${path}`,
+  return authenticatedRequest<T>(
+    "/cgpa" + path,
     {
       method,
       headers: {
@@ -65,18 +65,6 @@ async function request<T>(
           : JSON.stringify(body),
     }
   );
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(
-      typeof data.detail === "string"
-        ? data.detail
-        : JSON.stringify(data.detail || data)
-    );
-  }
-
-  return data as T;
 }
 
 export function getCGPAProfile() {

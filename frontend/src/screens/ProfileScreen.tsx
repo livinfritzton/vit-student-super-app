@@ -2,18 +2,34 @@ import React from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ScreenHeader } from "../components/ScreenHeader";
-import { student } from "../data/studentData";
+import { StudentProfile } from "../services/authApi";
 import { colors } from "../theme";
 
-const details = [
-  ["Registration Number", student.registrationNumber],
-  ["Programme", student.programme],
-  ["School", student.school],
-  ["Campus", student.campus],
-  ["Student Type", student.studentType],
-];
+export function ProfileScreen({
+  student,
+  onLogout,
+}: {
+  student: StudentProfile;
+  onLogout: () => void;
+}) {
+  const studentType =
+    student.student_type === "college_bus"
+      ? "Day Scholar - College Bus"
+      : student.student_type === "hosteller"
+      ? "Hosteller"
+      : "Day Scholar - Own Transport";
 
-export function ProfileScreen({ onLogout }: { onLogout: () => void }) {
+  const details = [
+    ["Registration Number", student.registration_number],
+    ["Programme", student.programme],
+    ["Branch", student.branch_code],
+    ["School", student.school],
+    ["Campus", student.campus],
+    ["Admission Year", String(student.admission_year)],
+    ["Year of Study", String(student.year)],
+    ["Semester", String(student.semester)],
+    ["Student Type", studentType],
+  ];
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <ScreenHeader title="Student Profile" subtitle="Your student details" />
@@ -30,7 +46,7 @@ export function ProfileScreen({ onLogout }: { onLogout: () => void }) {
           </View>
         ))}
       </View>
-      <Text style={styles.note}>These are sample profile details. The backend can later supply the signed-in student's actual data.</Text>
+      <Text style={styles.note}>Authenticated test profile. Student information is synthetic and intended for development testing.</Text>
       <Pressable onPress={onLogout} style={({ pressed }) => [styles.logout, pressed && { opacity: 0.8 }]}>
         <Feather name="log-out" size={18} color="#FFFFFF" />
         <Text style={styles.logoutText}>Log Out</Text>

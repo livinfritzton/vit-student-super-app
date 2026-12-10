@@ -1,10 +1,16 @@
-﻿import AsyncStorage from "@react-native-async-storage/async-storage";
 import { TimetableCourse } from "../data/ffcsSlots";
-import { API_BASE_URL } from "./api";
+
+import {
+  AuthError,
+  authenticatedRequest,
+  getSession,
+  requireSession,
+  subscribeToSession,
+} from "./authApi";
+
+import { createStudentStorage } from "./studentStorage";
 
 const STORAGE_KEY = "@vitss/timetable/v1";
-const BACKUP_KEY = "@vitss/timetable/pre-sync-backup";
-const MIGRATED_KEY = "@vitss/timetable/migrated";
 
 interface TimetableResponse {
   configured: boolean;
@@ -12,152 +18,224 @@ interface TimetableResponse {
   courses: TimetableCourse[];
 }
 
-let revision: number | null = null;
-let online = false;
+interface SyncState {
+  studentId: string;
+  accessToken: string;
+  revision: number;
+}
 
-export function isTimetableOnline() {
-  return online;
+let syncState: SyncState | null = null;
+let operation = 0;
+
+subscribeToSession(() => {
+  syncState = null;
+  operation += 1;
+});
+
+export function isTimetableOnline(): boolean {
+  const session = getSession();
+
+  return Boolean(
+    session &&
+    syncState &&
+    syncState.studentId === session.student.id &&
+    syncState.accessToken === session.accessToken
+  );
+}
+
+function assertSession(
+  studentId: string,
+  accessToken: string
+): void {
+  const current = requireSession();
+
+  if (
+    current.student.id !== studentId ||
+    current.accessToken !== accessToken
+  ) {
+    throw new AuthError(
+      "The active student session has changed.",
+      401
+    );
+  }
 }
 
 async function request(
   method = "GET",
   body?: unknown
 ): Promise<TimetableResponse> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/timetable/`,
-      {
-        method,
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: body === undefined
-          ? undefined
-          : JSON.stringify(body),
-      }
-    );
-
-    if (response.status === 409) {
-      throw new Error(
-        "Timetable changed on another device. Reopen the timetable before editing."
+    const data =
+      await authenticatedRequest<TimetableResponse>(
+        "/timetable/",
+        {
+          method,
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body:
+            body === undefined
+              ? undefined
+              : JSON.stringify(body),
+        }
       );
-    }
-
-    if (!response.ok) {
-      throw new Error(`Timetable API error (${response.status})`);
-    }
-
-    const data = await response.json();
 
     if (
       !Array.isArray(data.courses) ||
       !Number.isInteger(data.revision) ||
+      data.revision < 0 ||
       typeof data.configured !== "boolean"
     ) {
       throw new Error("Invalid timetable response.");
     }
 
     return data;
-  } finally {
-    clearTimeout(timeout);
+  } catch (error) {
+    if (
+      error instanceof AuthError &&
+      error.status === 409
+    ) {
+      throw new AuthError(
+        "Timetable changed on another device. Reopen it before editing.",
+        409
+      );
+    }
+
+    throw error;
   }
-}
-
-async function loadLocal(): Promise<TimetableCourse[]> {
-  const stored = await AsyncStorage.getItem(STORAGE_KEY);
-
-  if (!stored) return [];
-
-  const parsed = JSON.parse(stored);
-
-  if (!Array.isArray(parsed)) {
-    throw new Error("Invalid saved timetable.");
-  }
-
-  return parsed;
-}
-
-async function cacheCourses(courses: TimetableCourse[]) {
-  await AsyncStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(courses)
-  );
 }
 
 export async function loadTimetable(): Promise<TimetableCourse[]> {
-  online = false;
-  revision = null;
+  const owner = requireSession();
+  const studentId = owner.student.id;
+  const accessToken = owner.accessToken;
 
-  const local = await loadLocal();
+  const storage = createStudentStorage();
+  const currentOperation = ++operation;
+
+  syncState = null;
+
+  let remote: TimetableResponse;
 
   try {
-    let remote = await request();
+    remote = await request();
+  } catch (error) {
+    assertSession(studentId, accessToken);
 
-    const migrated = await AsyncStorage.getItem(MIGRATED_KEY);
-
-    if (!migrated && local.length > 0) {
-      await AsyncStorage.setItem(
-        BACKUP_KEY,
-        JSON.stringify(local)
-      );
-
-      if (!remote.configured) {
-        remote = await request("PUT", {
-          revision: remote.revision,
-          courses: local,
-        });
-      }
+    if (currentOperation !== operation) {
+      throw new Error("Timetable request superseded.");
     }
 
-    await cacheCourses(remote.courses);
-
-    if (remote.configured) {
-      await AsyncStorage.setItem(MIGRATED_KEY, "true");
+    // Never use cached data after an authorization error.
+    if (error instanceof AuthError) {
+      throw error;
     }
 
-    revision = remote.revision;
-    online = true;
+    // Offline fallback uses only this student's cache.
+    const raw = await storage.getItem(STORAGE_KEY);
 
-    return remote.courses;
-  } catch {
-    return local;
+    assertSession(studentId, accessToken);
+
+    if (currentOperation !== operation) {
+      throw new Error("Timetable request superseded.");
+    }
+
+    if (!raw) {
+      throw error;
+    }
+
+    const cached = JSON.parse(raw);
+
+    if (!Array.isArray(cached)) {
+      throw new Error("Invalid saved timetable.");
+    }
+
+    return cached as TimetableCourse[];
   }
+
+  assertSession(studentId, accessToken);
+
+  if (currentOperation !== operation) {
+    throw new Error("Timetable request superseded.");
+  }
+
+  try {
+    await storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(remote.courses)
+    );
+  } catch {
+    console.warn("Unable to update timetable cache.");
+  }
+
+  assertSession(studentId, accessToken);
+
+  if (currentOperation !== operation) {
+    throw new Error("Timetable request superseded.");
+  }
+
+  syncState = {
+    studentId,
+    accessToken,
+    revision: remote.revision,
+  };
+
+  return remote.courses;
 }
 
 export async function saveTimetable(
   courses: TimetableCourse[]
 ): Promise<void> {
-  if (!online || revision === null) {
+  const owner = requireSession();
+  const studentId = owner.student.id;
+  const accessToken = owner.accessToken;
+
+  if (!isTimetableOnline() || !syncState) {
     throw new Error(
-      "Server unavailable. Reconnect before editing."
+      "Server unavailable. Reopen the timetable before editing."
     );
   }
 
-  let remote: TimetableResponse;
+  const storage = createStudentStorage();
+  const revision = syncState.revision;
+  const currentOperation = ++operation;
 
-  try {
-    remote = await request("PUT", {
-      revision,
-      courses,
-    });
-  } catch (error) {
-    online = false;
-    revision = null;
-    throw error;
+  // Prevent simultaneous writes using the same revision.
+  syncState = null;
+
+  const remote = await request("PUT", {
+    revision,
+    courses,
+  });
+
+  assertSession(studentId, accessToken);
+
+  if (currentOperation !== operation) {
+    throw new Error("Timetable operation superseded.");
   }
 
-  revision = remote.revision;
-
   try {
-    await cacheCourses(remote.courses);
-    await AsyncStorage.setItem(MIGRATED_KEY, "true");
+    await storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(remote.courses)
+    );
   } catch {
-    console.warn("Timetable saved to server, but local cache failed.");
+    console.warn(
+      "Timetable saved to server, but local cache failed."
+    );
   }
+
+  assertSession(studentId, accessToken);
+
+  if (currentOperation !== operation) {
+    throw new Error("Timetable operation superseded.");
+  }
+
+  syncState = {
+    studentId,
+    accessToken,
+    revision: remote.revision,
+  };
 }
 
 export async function clearTimetable(): Promise<void> {

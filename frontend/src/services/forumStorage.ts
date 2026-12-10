@@ -1,4 +1,4 @@
-﻿import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createStudentStorage } from "./studentStorage";
 import {
   ForumPost,
   ForumReply,
@@ -47,7 +47,8 @@ export function emptyForumState(): ForumLocalState {
 export async function loadForumState():
   Promise<ForumLocalState> {
 
-  const raw = await AsyncStorage.getItem(STORAGE_KEY);
+  const storage = createStudentStorage();
+  const raw = await storage.getItem(STORAGE_KEY);
 
   if (!raw) {
     return emptyForumState();
@@ -80,7 +81,8 @@ export async function loadForumState():
 export async function saveForumState(
   state: ForumLocalState
 ): Promise<void> {
-  await AsyncStorage.setItem(
+  const storage = createStudentStorage();
+  await storage.setItem(
     STORAGE_KEY,
     JSON.stringify(state)
   );
@@ -101,5 +103,6 @@ export function createLocalId(): number {
 }
 
 export async function resetForumState(): Promise<void> {
-  await AsyncStorage.removeItem(STORAGE_KEY);
+  const storage = createStudentStorage();
+  await storage.removeItem(STORAGE_KEY);
 }

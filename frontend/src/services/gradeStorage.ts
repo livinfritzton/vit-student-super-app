@@ -1,12 +1,11 @@
-﻿import AsyncStorage from
-  "@react-native-async-storage/async-storage";
+import { createAcademicCollection } from "./academicCollection";
 
 import {
   GradeRecord,
   validateGradeRecord,
 } from "../types/grades";
 
-const STORAGE_KEY = "@vitss/examination/grades/v1";
+
 
 let mutationQueue: Promise<unknown> =
   Promise.resolve();
@@ -27,14 +26,8 @@ function enqueue<T>(
   return result;
 }
 
-export async function loadGradeRecords():
+async function validateRecords(parsed: GradeRecord[]):
   Promise<GradeRecord[]> {
-
-  const raw = await AsyncStorage.getItem(STORAGE_KEY);
-
-  if (raw === null) return [];
-
-  const parsed: unknown = JSON.parse(raw);
 
   if (!Array.isArray(parsed)) {
     throw new Error("Invalid stored grade records.");
@@ -58,10 +51,12 @@ export async function loadGradeRecords():
 export function saveGradeRecord(
   record: GradeRecord
 ): Promise<GradeRecord[]> {
+  const collection = createAcademicCollection<GradeRecord>("grades");
   return enqueue(async () => {
     validateGradeRecord(record);
 
-    const records = await loadGradeRecords();
+    const snapshot = await collection.readOnline();
+    const records = await validateRecords(snapshot.records);
 
     const normalized: GradeRecord = {
       ...record,
@@ -98,30 +93,28 @@ export function saveGradeRecord(
         )
       : [...records, normalized];
 
-    await AsyncStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updated)
-    );
-
-    return updated;
+    return collection.save(updated, snapshot.revision);
   });
 }
 
 export function deleteGradeRecord(
   id: string
 ): Promise<GradeRecord[]> {
+  const collection = createAcademicCollection<GradeRecord>("grades");
   return enqueue(async () => {
-    const records = await loadGradeRecords();
+    const snapshot = await collection.readOnline();
+    const records = await validateRecords(snapshot.records);
 
     const updated = records.filter(
       item => item.id !== id
     );
 
-    await AsyncStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updated)
-    );
-
-    return updated;
+    return collection.save(updated, snapshot.revision);
   });
+}
+
+
+export async function loadGradeRecords(): Promise<GradeRecord[]> {
+  const collection = createAcademicCollection<GradeRecord>("grades");
+  return validateRecords(await collection.read());
 }

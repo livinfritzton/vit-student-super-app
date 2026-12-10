@@ -1,3 +1,12 @@
+from app.models.student_examination import (
+    StudentGradeProfile,
+    StudentMarksProfile,
+    StudentExamProfile,
+)
+from app.models.student_timetable import StudentTimetableProfile
+from app.models.student_cgpa import StudentCGPAProfile
+from app.models.student_attendance import StudentAttendanceCourse, StudentAttendanceEntry
+from app.models.student import StudentProfile, BusAssignment, HostelAssignment
 from app.models.forum import ForumPost, ForumReply, ForumVote, ForumBookmark, ForumReport
 from app.models.timetable import TimetableProfile
 from pathlib import Path
