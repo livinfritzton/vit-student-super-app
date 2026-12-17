@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from "react";
+﻿import { AcademicAttendance } from "../components/AcademicAttendance";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -166,6 +167,12 @@ export function AttendanceScreen({
           <Feather name="refresh-cw" size={21} color={colors.primary} />
         </Pressable>
       </View>
+
+      <AcademicAttendance />
+
+      <Text style={styles.sectionTitle}>
+        Manual Attendance Tracker
+      </Text>
 
       <View style={styles.summary}>
         <Text style={styles.summaryLabel}>Overall attendance</Text>
@@ -571,3 +578,4 @@ const styles = StyleSheet.create({
   },
   note: { color: colors.muted, fontSize: 11, lineHeight: 17 },
 });
+
