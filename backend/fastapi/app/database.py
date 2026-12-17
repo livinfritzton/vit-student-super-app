@@ -1,3 +1,4 @@
+from app.models.academic_snapshot import StudentAcademicSnapshot
 from app.models.student_examination import (
     StudentGradeProfile,
     StudentMarksProfile,
