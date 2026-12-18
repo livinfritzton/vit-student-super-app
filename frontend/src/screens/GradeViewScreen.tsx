@@ -1,3 +1,4 @@
+﻿import { AcademicRecords } from "../components/AcademicRecords";
 import { RecordedCGPAPredictor } from "../components/RecordedCGPAPredictor";
 import { GradeEditor } from "../components/GradeEditor";
 import React, {
@@ -546,6 +547,7 @@ export function GradeViewScreen({
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
+        <AcademicRecords module="grades" />
         <View style={styles.notice}>
           <Feather
             name="info"
@@ -1148,3 +1150,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+

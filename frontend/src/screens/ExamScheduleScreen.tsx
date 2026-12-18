@@ -1,3 +1,4 @@
+﻿import { AcademicRecords } from "../components/AcademicRecords";
 import { ExamReminderSettings } from "../components/ExamReminderSettings";
 import {
   syncExamReminders,
@@ -632,6 +633,7 @@ export function ExamScheduleScreen({
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
+        <AcademicRecords module="examinations" />
         {!!error && (
           <Text style={styles.error}>{error}</Text>
         )}
@@ -1109,3 +1111,4 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
 });
+

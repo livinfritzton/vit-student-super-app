@@ -1,4 +1,3 @@
-
 import {
   authenticatedRequest,
   AuthError,
@@ -19,6 +18,59 @@ export interface AttendanceSnapshot {
   total: number;
 }
 
+export interface RegisteredCourse extends AcademicCourse {
+  credits: number | null;
+  venue: string;
+  category: string;
+}
+
+export interface TimetableEntry {
+  course: AcademicCourse;
+  day: string;
+  start_time: string;
+  end_time: string;
+  venue: string;
+}
+
+export interface AssessmentMark {
+  title: string;
+  maximum_mark: number;
+  scored_mark: number | null;
+  weightage_percent: number | null;
+  status: string;
+}
+
+export interface CourseMarks {
+  course: AcademicCourse;
+  assessments: AssessmentMark[];
+}
+
+export interface CourseGrade {
+  course_code: string;
+  course_name: string;
+  credits: number;
+  grade: string;
+}
+
+export interface CGPASnapshot {
+  cgpa: number | null;
+  credits_earned: number | null;
+  credits_registered: number | null;
+}
+
+export interface ExamSnapshot {
+  course_code: string;
+  course_name: string;
+  class_id: string;
+  exam_type: string;
+  exam_date: string;
+  exam_time: string;
+  reporting_time: string;
+  venue: string;
+  seat_number: string;
+  slot: string;
+}
+
 export type AcademicSource =
   | "demo"
   | "student_import"
@@ -29,6 +81,12 @@ export interface AcademicSnapshot {
   source: AcademicSource;
   synced_at: string;
   attendance: AttendanceSnapshot[];
+  registered_courses: RegisteredCourse[];
+  timetable: TimetableEntry[];
+  marks: CourseMarks[];
+  grades: CourseGrade[];
+  cgpa: CGPASnapshot | null;
+  examinations: ExamSnapshot[];
 }
 
 export interface SnapshotResponse {
@@ -40,6 +98,7 @@ export async function getAcademicSnapshot(
   semesterId: string,
   source: AcademicSource = "student_import"
 ): Promise<SnapshotResponse | null> {
+
   const query = new URLSearchParams({
     semester_id: semesterId,
     source,
@@ -65,6 +124,7 @@ export function calculatePercentage(
   attended: number,
   total: number
 ): number | null {
+
   if (total === 0) return null;
 
   return Math.round(

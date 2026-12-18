@@ -1,3 +1,4 @@
+﻿import { AcademicRecords } from "../components/AcademicRecords";
 import { RecordedCGPAPredictor } from "../components/RecordedCGPAPredictor";
 import React, { useEffect, useState } from "react";
 import {
@@ -219,6 +220,7 @@ export function CGPAScreen({
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
+        <AcademicRecords module="cgpa" />
       <View style={styles.header}>
         <Pressable onPress={onBack} style={styles.iconButton}>
           <Feather name="arrow-left" size={24} color={colors.text} />
@@ -752,3 +754,4 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
 });
+

@@ -1,4 +1,5 @@
-﻿import React from "react";
+﻿import { AcademicRecords } from "../components/AcademicRecords";
+import React from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -23,6 +24,7 @@ export function AcademicsScreen({
 }) {
   return (
     <ScrollView style={styles.screen}>
+        <AcademicRecords module="overview" />
       <ScreenHeader
         title="Academics"
         subtitle="Manage your academic activities"
@@ -159,4 +161,5 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
+
 

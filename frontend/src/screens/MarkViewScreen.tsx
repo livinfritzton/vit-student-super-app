@@ -1,3 +1,4 @@
+﻿import { AcademicRecords } from "../components/AcademicRecords";
 import { exportMarksReport } from "../services/marksExport";
 import { MarkTargetCalculator } from "../components/MarkTargetCalculator";
 import { MarkPerformanceCharts } from "../components/MarkPerformanceCharts";
@@ -757,6 +758,7 @@ export function MarkViewScreen({
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
+        <AcademicRecords module="marks" />
         <View style={styles.notice}>
           <Feather name="info" size={19} color={colors.primary} />
 
@@ -1228,3 +1230,4 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
 });
+

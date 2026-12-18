@@ -1,3 +1,4 @@
+﻿import { AcademicRecords } from "../components/AcademicRecords";
 import { FullTimetableScreen } from "./FullTimetableScreen";
 import React, { useEffect, useState } from "react";
 import {
@@ -413,6 +414,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+        <AcademicRecords module="timetable" />
           {!!error && (
             <View style={styles.errorBox}>
               <Text style={styles.errorText}>{error}</Text>
@@ -948,3 +950,4 @@ const styles = StyleSheet.create({
   errorText: { color: "#B91C1C", fontSize: 13, lineHeight: 19 },
   notice: { color: colors.muted, fontSize: 11, lineHeight: 17 },
 });
+

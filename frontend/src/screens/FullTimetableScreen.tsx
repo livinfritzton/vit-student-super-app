@@ -1,3 +1,4 @@
+﻿import { AcademicRecords } from "../components/AcademicRecords";
 import { downloadTimetable, printTimetable } from "../services/timetableExport";
 import React, { useMemo, useState } from "react";
 import {
@@ -267,6 +268,7 @@ export function FullTimetableScreen({
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
+        <AcademicRecords module="timetable" />
         <View style={{
           flexDirection: "row",
           alignItems: "center",
@@ -781,3 +783,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
 });
+
