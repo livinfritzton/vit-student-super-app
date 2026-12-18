@@ -4,6 +4,11 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
 
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlmodel import Session
+
 from app.database import get_session
 from app.models.student import StudentProfile
 from app.routers.auth import get_current_student
@@ -26,7 +31,15 @@ def academic_status():
         "academic_sync": True,
         "student_import": True,
         "live_vtop": False,
-        "supported_features": ["attendance"],
+        "supported_features": [
+            "attendance",
+            "registered_courses",
+            "timetable",
+            "marks",
+            "grades",
+            "cgpa",
+            "examinations",
+        ],
     }
 
 

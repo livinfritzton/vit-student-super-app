@@ -34,7 +34,67 @@ class AttendanceSnapshot(BaseModel):
 
         return round(self.attended * 100 / self.total, 2)
 
+class RegisteredCourse(AcademicCourse):
+    credits: float | None = Field(default=None, ge=0)
+    venue: str = ""
+    category: str = ""
 
+
+class TimetableEntry(BaseModel):
+    course: AcademicCourse
+    day: str
+    start_time: str
+    end_time: str
+    venue: str = ""
+
+
+class AssessmentMark(BaseModel):
+    title: str
+    maximum_mark: float = Field(ge=0)
+    scored_mark: float | None = Field(default=None, ge=0)
+    weightage_percent: float | None = Field(
+        default=None, ge=0, le=100
+    )
+    status: str = ""
+
+
+class CourseMarks(BaseModel):
+    course: AcademicCourse
+    assessments: list[AssessmentMark] = Field(
+        default_factory=list
+    )
+
+
+class CourseGrade(BaseModel):
+    course_code: str
+    course_name: str
+    credits: float = Field(ge=0)
+    grade: str
+
+
+class CGPASnapshot(BaseModel):
+    cgpa: float | None = Field(
+        default=None, ge=0, le=10
+    )
+    credits_earned: float | None = Field(
+        default=None, ge=0
+    )
+    credits_registered: float | None = Field(
+        default=None, ge=0
+    )
+
+
+class ExamSnapshot(BaseModel):
+    course_code: str
+    course_name: str
+    class_id: str = ""
+    exam_type: str = ""
+    exam_date: str
+    exam_time: str = ""
+    reporting_time: str = ""
+    venue: str = ""
+    seat_number: str = ""
+    slot: str = ""
 class AcademicSnapshot(BaseModel):
     semester_id: str = Field(min_length=1)
 
@@ -49,5 +109,26 @@ class AcademicSnapshot(BaseModel):
     )
 
     attendance: list[AttendanceSnapshot] = Field(
+        default_factory=list
+    )
+    registered_courses: list[RegisteredCourse] = Field(
+        default_factory=list
+    )
+
+    timetable: list[TimetableEntry] = Field(
+        default_factory=list
+    )
+
+    marks: list[CourseMarks] = Field(
+        default_factory=list
+    )
+
+    grades: list[CourseGrade] = Field(
+        default_factory=list
+    )
+
+    cgpa: CGPASnapshot | None = None
+
+    examinations: list[ExamSnapshot] = Field(
         default_factory=list
     )
