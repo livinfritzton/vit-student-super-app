@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   ActivityIndicator,
@@ -9,6 +8,7 @@ import {
   View,
 } from "react-native";
 
+import { AttendanceImport } from "./AttendanceImport";
 import { colors } from "../theme";
 
 import {
@@ -18,7 +18,7 @@ import {
 } from "../services/academicApi";
 
 export function AcademicAttendance() {
-  const [semester, setSemester] = useState("TEST-SEM-2");
+  const [semester, setSemester] = useState("CH20262705");
   const [data, setData] = useState<SnapshotResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -51,11 +51,13 @@ export function AcademicAttendance() {
   const records = data?.snapshot.attendance ?? [];
 
   const attended = records.reduce(
-    (sum, record) => sum + record.attended, 0
+    (sum, record) => sum + record.attended,
+    0
   );
 
   const total = records.reduce(
-    (sum, record) => sum + record.total, 0
+    (sum, record) => sum + record.total,
+    0
   );
 
   const overall = calculatePercentage(attended, total);
@@ -67,13 +69,19 @@ export function AcademicAttendance() {
       </Text>
 
       <Text style={styles.muted}>
-        Student-imported data. Live VTOP sync pending.
+        Student-imported VTOP data.
+        Automatic live sync pending.
+      </Text>
+
+      <Text style={styles.label}>
+        Semester ID
       </Text>
 
       <TextInput
         style={styles.input}
         value={semester}
         editable={!loading}
+        autoCapitalize="characters"
         onChangeText={value => {
           setSemester(value);
           setData(null);
@@ -83,13 +91,24 @@ export function AcademicAttendance() {
         placeholder="Semester ID"
       />
 
+      <AttendanceImport
+        key={semester}
+        semesterId={semester}
+        onImported={refresh}
+      />
+
       <Pressable
-        style={styles.button}
+        style={[
+          styles.button,
+          loading && styles.disabledButton,
+        ]}
         onPress={refresh}
         disabled={loading || !semester.trim()}
       >
         <Text style={styles.buttonText}>
-          {loading ? "Loading..." : "Refresh Academic Data"}
+          {loading
+            ? "Loading..."
+            : "Refresh Academic Data"}
         </Text>
       </Pressable>
 
@@ -104,35 +123,53 @@ export function AcademicAttendance() {
       {checked && !data && (
         <Text style={styles.muted}>
           No imported attendance found for this semester.
+          Import your VTOP attendance HTML file first.
         </Text>
       )}
 
       {data && (
         <>
-          <Text style={styles.overall}>
-            {overall === null ? "--" : `${overall}%`}
-          </Text>
+          <View style={styles.summary}>
+            <Text style={styles.label}>
+              Overall Attendance
+            </Text>
 
-          <Text style={styles.muted}>
-            {attended} / {total} classes attended
-          </Text>
+            <Text style={styles.overall}>
+              {overall === null ? "--" : `${overall}%`}
+            </Text>
 
-          <Text style={styles.muted}>
-            Last imported:{" "}
-            {new Date(
-              data.snapshot.synced_at
-            ).toLocaleString()}
-          </Text>
+            <Text style={styles.muted}>
+              {attended} / {total} classes attended
+            </Text>
 
-          <Text style={styles.muted}>
-            Revision: {data.revision}
-          </Text>
+            <Text style={styles.muted}>
+              {records.length} registered course components
+            </Text>
+
+            <Text style={styles.muted}>
+              Last imported:{" "}
+              {new Date(
+                data.snapshot.synced_at
+              ).toLocaleString()}
+            </Text>
+
+            <Text style={styles.muted}>
+              Revision: {data.revision}
+            </Text>
+          </View>
 
           {records.map(record => {
             const percentage = calculatePercentage(
               record.attended,
               record.total
             );
+
+            const percentageColor =
+              percentage === null
+                ? colors.muted
+                : percentage < 75
+                  ? "#DC2626"
+                  : "#16A34A";
 
             return (
               <View
@@ -149,7 +186,18 @@ export function AcademicAttendance() {
                   {record.course.course_type}
                 </Text>
 
-                <Text style={styles.percentage}>
+                {!!record.course.faculty_name && (
+                  <Text style={styles.muted}>
+                    Faculty: {record.course.faculty_name}
+                  </Text>
+                )}
+
+                <Text
+                  style={[
+                    styles.percentage,
+                    { color: percentageColor },
+                  ]}
+                >
                   {percentage === null
                     ? "--"
                     : `${percentage}%`}
@@ -158,6 +206,25 @@ export function AcademicAttendance() {
                 <Text style={styles.muted}>
                   {record.attended}/{record.total} classes
                 </Text>
+
+                <View style={styles.progressTrack}>
+                  <View
+                    style={[
+                      styles.progressFill,
+                      {
+                        width: `${percentage ?? 0}%`,
+                        backgroundColor: percentageColor,
+                      },
+                    ]}
+                  />
+                </View>
+
+                {percentage !== null &&
+                  percentage < 75 && (
+                    <Text style={styles.warning}>
+                      Below 75% attendance
+                    </Text>
+                  )}
               </View>
             );
           })}
@@ -176,15 +243,24 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 10,
   },
+
   heading: {
     fontSize: 18,
     fontWeight: "800",
     color: colors.text,
   },
+
+  label: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: colors.text,
+  },
+
   muted: {
     fontSize: 12,
     color: colors.muted,
   },
+
   input: {
     borderWidth: 1,
     borderColor: colors.border,
@@ -192,39 +268,76 @@ const styles = StyleSheet.create({
     padding: 12,
     color: colors.text,
   },
+
   button: {
     backgroundColor: colors.primary,
     padding: 12,
     borderRadius: 10,
     alignItems: "center",
   },
+
+  disabledButton: {
+    opacity: 0.5,
+  },
+
   buttonText: {
     color: "#FFFFFF",
     fontWeight: "700",
   },
+
+  summary: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    padding: 16,
+    gap: 6,
+  },
+
   overall: {
     color: colors.primary,
     fontSize: 34,
     fontWeight: "800",
   },
+
   course: {
     borderTopWidth: 1,
     borderColor: colors.border,
-    paddingTop: 12,
+    paddingTop: 14,
+    paddingBottom: 6,
     gap: 6,
   },
+
   courseName: {
     fontWeight: "700",
     fontSize: 16,
     color: colors.text,
   },
+
   percentage: {
     fontSize: 23,
     fontWeight: "800",
-    color: colors.primary,
   },
+
+  progressTrack: {
+    height: 7,
+    borderRadius: 8,
+    backgroundColor: colors.border,
+    overflow: "hidden",
+  },
+
+  progressFill: {
+    height: "100%",
+    borderRadius: 8,
+  },
+
+  warning: {
+    color: "#DC2626",
+    fontSize: 12,
+    fontWeight: "600",
+  },
+
   error: {
-    color: "#dc2626",
+    color: "#DC2626",
     fontSize: 12,
   },
 });

@@ -81,3 +81,6 @@ app.include_router(examination_router)
 from app.routers.academic import router as academic_router
 
 app.include_router(academic_router)
+
+from app.routers.academic_import import router as academic_import_router
+app.include_router(academic_import_router)

@@ -131,3 +131,24 @@ export function calculatePercentage(
     (attended * 10000) / total
   ) / 100;
 }
+export interface AttendanceImportResponse {
+  message: string;
+  revision: number;
+  courses_imported: number;
+}
+
+export async function importAttendanceHTML(
+  semesterId: string,
+  html: string
+): Promise<AttendanceImportResponse> {
+  return authenticatedRequest<AttendanceImportResponse>(
+    "/academic/import-attendance-html",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        semester_id: semesterId,
+        html,
+      }),
+    }
+  );
+}
