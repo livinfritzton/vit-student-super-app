@@ -92,3 +92,47 @@ def import_grades(body: AcademicHTMLRequest, student=Depends(get_current_student
         }
     except AcademicError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+from app.academic.schemas import TimetableEntry, AcademicCourse
+from app.academic.timetable_html import parse_timetable_html
+import re
+
+
+@router.post("/import-timetable-html")
+def import_timetable(body: AcademicHTMLRequest, student=Depends(get_current_student),
+                     session: Session = Depends(get_session)):
+    key = body.semester_id.strip().upper()
+    if not re.fullmatch(r"CH[0-9]{8}", key):
+        raise HTTPException(422, "Expected a Chennai semester ID such as CH20262705")
+    try:
+        data = parse_timetable_html(body.html)
+        ids = [c["class_id"] for c in data["courses"]]
+        if not all(i.startswith(key) and i[len(key):].isdigit() for i in ids):
+            raise HTTPException(422, "Class IDs do not match the selected semester")
+        if len(ids) != len(set(ids)):
+            raise ValueError("Duplicate registration")
+        entries = []
+        for row in data["sessions"]:
+            entry = TimetableEntry(course=AcademicCourse.model_validate(row),
+                day=row["day"], start_time=row["start_time"],
+                end_time=row["end_time"], venue=row["venue"])
+            if entries and entries[-1].day == entry.day and entries[-1].end_time > entry.start_time:
+                raise ValueError("Overlapping sessions")
+            entries.append(entry)
+    except (ValueError, IndexError, KeyError, TypeError) as exc:
+        raise HTTPException(422, "Invalid, incomplete or conflicting timetable export") from exc
+    repo = AcademicRepository(session)
+    previous = repo.load(student.id, key, "student_import")
+    if previous is None:
+        previous = AcademicSnapshot(semester_id=key, source="student_import")
+    changed = previous.timetable != entries
+    if changed:
+        updated = previous.model_copy(update={"timetable": entries,
+            "synced_at": datetime.now(timezone.utc)})
+        record = repo.save(student.id, updated)
+    else:
+        record = repo.get(student.id, key, "student_import")
+    return {"semester_id": key, "revision": record.revision, "saved": changed,
+            "courses_imported": len({e.course.class_id for e in entries}),
+            "registrations_detected": len(ids), "sessions_imported": len(entries)}

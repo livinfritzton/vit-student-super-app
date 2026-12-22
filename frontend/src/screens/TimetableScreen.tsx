@@ -1,4 +1,4 @@
-﻿import { AcademicRecords } from "../components/AcademicRecords";
+import { Schedule } from "../components/Schedule";
 import { FullTimetableScreen } from "./FullTimetableScreen";
 import React, { useEffect, useState } from "react";
 import {
@@ -47,6 +47,7 @@ function newId() {
 }
 
 export function TimetableScreen({ onBack }: { onBack: () => void }) {
+  const [manual,showManual]=useState(false);
   const [courses, setCourses] = useState<TimetableCourse[]>([]);
   const [fullTimetable, setFullTimetable] = useState(false);
   const [tab, setTab] = useState<Tab>("Today");
@@ -374,7 +375,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
             fontWeight: "700",
             color: synced ? "#16A34A" : "#D97706",
           }}>
-            {loading
+            {!manual ? "Imported schedule" : loading
               ? "Synchronizing..."
               : synced
                 ? "Server connected"
@@ -382,7 +383,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
           </Text>
         </View>
 
-        {!editing && !loading && (
+        {manual && !editing && !loading && (
           <Pressable
             style={styles.back}
             disabled={saving}
@@ -392,7 +393,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
           </Pressable>
         )}
 
-        {!editing && !loading && (
+        {manual && !editing && !loading && (
           <Pressable
             style={styles.addButton}
             disabled={saving}
@@ -403,7 +404,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
         )}
       </View>
 
-      {loading ? (
+      {manual && loading ? (
         <View style={styles.empty}>
           <ActivityIndicator color={colors.primary} />
           <Text style={styles.muted}>Loading timetable...</Text>
@@ -414,7 +415,13 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-        <AcademicRecords module="timetable" />
+        {!editing && <View style={styles.tabs}>
+          {["VTOP","Manual FFCS"].map((name,i)=>
+            <Pressable key={name} style={[styles.tab,manual===(i===1)&&styles.activeTab]} onPress={()=>showManual(i===1)}>
+              <Text style={[styles.tabText,manual===(i===1)&&styles.activeText]}>{name}</Text>
+            </Pressable>)}
+        </View>}
+        {!manual ? <Schedule/> : <>
           {!!error && (
             <View style={styles.errorBox}>
               <Text style={styles.errorText}>{error}</Text>
@@ -650,7 +657,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
                 ))}
               </View>
 
-              
+
 
               <Pressable
                 disabled={saving}
@@ -846,6 +853,7 @@ export function TimetableScreen({ onBack }: { onBack: () => void }) {
               </Text>
             </>
           )}
+        </>}
         </ScrollView>
       )}
     </View>
@@ -950,4 +958,3 @@ const styles = StyleSheet.create({
   errorText: { color: "#B91C1C", fontSize: 13, lineHeight: 19 },
   notice: { color: colors.muted, fontSize: 11, lineHeight: 17 },
 });
-
