@@ -202,6 +202,8 @@ export default function App() {
 <SemesterProvider key={user.student.id} student={String(user.student.id)}>
             {activeTab === "Home" && (
               <DashboardScreen
+                onMarks={()=>{changeTab("Exams");setExaminationPage("marks");}}
+                onGrades={()=>{changeTab("Exams");setExaminationPage("grades");}}
                 student={user.student}
                 onOpenProfile={() => setActiveTab("Profile")}
                 onOpenServices={() => setActiveTab("Services")}
@@ -297,3 +299,5 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+
+
