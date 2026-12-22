@@ -1,3 +1,4 @@
+import { AcademicImport } from "./AttendanceImport";
 import React, { useState } from "react";
 
 import {
@@ -71,6 +72,17 @@ export function AcademicRecords({
         </Text>
       </Pressable>
 
+      {module === "marks" && (
+        <AcademicImport
+          key={semester.trim()}
+          kind="marks"
+          semesterId={semester}
+          onImported={() => {
+            if (selectedSemester === semester.trim()) void refresh();
+            else setSelectedSemester(semester.trim());
+          }}
+        />
+      )}
       {loading && (
         <ActivityIndicator color={colors.primary} />
       )}
@@ -150,7 +162,7 @@ export function AcademicRecords({
               {(snapshot.marks ?? []).map((item, index) => (
                 <View key={index} style={styles.card}>
                   <Text style={styles.title}>
-                    {item.course.course_name}
+                    {item.course.course_code} · {item.course.course_name} ({item.course.course_type})
                   </Text>
 
                   {item.assessments.map((mark, i) => (

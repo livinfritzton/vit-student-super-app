@@ -10,17 +10,19 @@ import {
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 
-import { importAttendanceHTML } from "../services/academicApi";
+import { getSession } from "../services/authApi";
+import { importAttendanceHTML, importMarksHTML } from "../services/academicApi";
 
 interface Props {
   semesterId: string;
   onImported: () => void;
 }
 
-export function AttendanceImport({
+export function AcademicImport({
+  kind,
   semesterId,
   onImported,
-}: Props) {
+}: Props & { kind: "attendance" | "marks" }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -30,6 +32,8 @@ export function AttendanceImport({
       return;
     }
 
+    const token = getSession()?.accessToken;
+    if (!token) return setMessage("Sign in first.");
     setLoading(true);
     setMessage("");
 
@@ -69,15 +73,15 @@ export function AttendanceImport({
         throw new Error("File is too large.");
       }
 
-      const response = await importAttendanceHTML(
-        semesterId.trim(),
-        html
-      );
-
-      setMessage(
-        `${response.courses_imported} courses imported successfully.`
-      );
-
+      if (getSession()?.accessToken !== token) return;
+      const id = semesterId.trim();
+      const response = await (kind === "marks"
+        ? importMarksHTML(id, html)
+        : importAttendanceHTML(id, html));
+      if (getSession()?.accessToken !== token) return;
+      const extra = "assessments_imported" in response
+        ? `, ${response.assessments_imported} assessments` : "";
+      setMessage(`${id}: ${response.courses_imported} courses${extra} imported.`);
       onImported();
 
     } catch (error) {
@@ -104,12 +108,12 @@ export function AttendanceImport({
         <Text style={styles.buttonText}>
           {loading
             ? "Importing..."
-            : "Import VTOP Attendance"}
+            : kind === "marks" ? "Import VTOP Marks" : "Import VTOP Attendance"}
         </Text>
       </TouchableOpacity>
 
       <Text style={styles.hint}>
-        Local prototype: select your saved attendance HTML file.
+        Uploads {kind} HTML to the configured backend. Replaces {kind} for {semesterId.trim() || "the entered semester"}.
       </Text>
 
       {!!message && (
@@ -145,3 +149,8 @@ const styles = StyleSheet.create({
     color: "#334155",
   },
 });
+
+
+export function AttendanceImport(props: Props) {
+  return <AcademicImport kind="attendance" {...props} />;
+}

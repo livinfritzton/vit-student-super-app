@@ -152,3 +152,11 @@ export async function importAttendanceHTML(
     }
   );
 }
+
+
+export function importMarksHTML(semesterId: string, html: string) {
+  return authenticatedRequest<AttendanceImportResponse & { assessments_imported: number }>(
+    "/academic/import-marks-html",
+    { method: "POST", body: JSON.stringify({ semester_id: semesterId, html }) }
+  );
+}
