@@ -160,3 +160,10 @@ export function importMarksHTML(semesterId: string, html: string) {
     { method: "POST", body: JSON.stringify({ semester_id: semesterId, html }) }
   );
 }
+
+export function importGradesHTML(semesterId: string, html: string) {
+  return authenticatedRequest<AttendanceImportResponse>(
+    "/academic/import-grades-html",
+    { method: "POST", body: JSON.stringify({ semester_id: semesterId, html }) }
+  );
+}

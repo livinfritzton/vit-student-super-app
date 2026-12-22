@@ -11,7 +11,7 @@ import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 
 import { getSession } from "../services/authApi";
-import { importAttendanceHTML, importMarksHTML } from "../services/academicApi";
+import { importAttendanceHTML, importMarksHTML, importGradesHTML } from "../services/academicApi";
 
 interface Props {
   semesterId: string;
@@ -22,7 +22,7 @@ export function AcademicImport({
   kind,
   semesterId,
   onImported,
-}: Props & { kind: "attendance" | "marks" }) {
+}: Props & { kind: "attendance" | "marks" | "grades" }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -75,7 +75,7 @@ export function AcademicImport({
 
       if (getSession()?.accessToken !== token) return;
       const id = semesterId.trim();
-      const response = await (kind === "marks"
+      const response = await (kind === "grades" ? importGradesHTML(id, html) : kind === "marks"
         ? importMarksHTML(id, html)
         : importAttendanceHTML(id, html));
       if (getSession()?.accessToken !== token) return;
@@ -108,12 +108,12 @@ export function AcademicImport({
         <Text style={styles.buttonText}>
           {loading
             ? "Importing..."
-            : kind === "marks" ? "Import VTOP Marks" : "Import VTOP Attendance"}
+            : kind === "grades" ? "Import VTOP Grades" : kind === "marks" ? "Import VTOP Marks" : "Import VTOP Attendance"}
         </Text>
       </TouchableOpacity>
 
       <Text style={styles.hint}>
-        Uploads {kind} HTML to the configured backend. Replaces {kind} for {semesterId.trim() || "the entered semester"}.
+        Uploads {kind} HTML to the configured backend. {" "}{kind === "grades" ? "Check the semester first. Merges grades by course code" : `Replaces ${kind}`} for {semesterId.trim() || "the entered semester"}.
       </Text>
 
       {!!message && (

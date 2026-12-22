@@ -72,10 +72,10 @@ export function AcademicRecords({
         </Text>
       </Pressable>
 
-      {module === "marks" && (
+      {(module === "marks" || module === "grades") && (
         <AcademicImport
           key={semester.trim()}
-          kind="marks"
+          kind={module}
           semesterId={semester}
           onImported={() => {
             if (selectedSemester === semester.trim()) void refresh();
@@ -162,7 +162,7 @@ export function AcademicRecords({
               {(snapshot.marks ?? []).map((item, index) => (
                 <View key={index} style={styles.card}>
                   <Text style={styles.title}>
-                    {item.course.course_code} · {item.course.course_name} ({item.course.course_type})
+                    {item.course.course_code} - {item.course.course_name} ({item.course.course_type})
                   </Text>
 
                   {item.assessments.map((mark, i) => (
@@ -185,7 +185,13 @@ export function AcademicRecords({
 
           {show("grades") && (
             <>
-              <Text style={styles.heading}>Course grades</Text>
+              <Text style={styles.heading}>Imported grades</Text>
+              <Text style={styles.meta}>
+                {(snapshot.grades ?? []).length} courses | {(snapshot.grades ?? []).reduce((sum, g) => sum + g.credits, 0)} listed credits
+              </Text>
+              <Text style={styles.meta}>
+                Results may be partial. Imported grades do not change your manual GPA tracker.
+              </Text>
 
               {(snapshot.grades ?? []).map((grade, index) => (
                 <View key={index} style={styles.card}>
