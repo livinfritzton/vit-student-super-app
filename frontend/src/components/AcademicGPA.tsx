@@ -1,11 +1,10 @@
+import {SemesterPicker,useSemester} from "./Semester";
 import React, {useState, useSyncExternalStore, useEffect} from "react";
 import {View,Text,Pressable,ActivityIndicator,StyleSheet} from "react-native";
 import {colors} from "../theme";
 import {getSession,subscribeToSession} from "../services/authApi";
 import {useAcademicGPA} from "../hooks/useAcademicGPA";
 import {GPAImport} from "./GPAImport";
-
-const terms = [["CH20262701","Fall 2026–27"],["CH20262705","Winter 2026–27"]] as const;
 
 export function AcademicGPA(){
   const session = useSyncExternalStore(subscribeToSession,getSession,()=>null);
@@ -15,9 +14,9 @@ export function AcademicGPA(){
     const timer=setTimeout(()=>tick(n=>n+1),Math.max(0,session.expiresAt-Date.now()+10));
     return ()=>clearTimeout(timer);
   },[session]);
-  const [index,select]=useState(0);
+const {semester}=useSemester();
   if(!session) return <Text style={s.note}>Sign in to view imported grades.</Text>;
-  return <Dashboard key={`${session.student.id}-${session.expiresAt}-${index}`} index={index} select={select}/>;
+return <Dashboard key={semester} semester={semester}/>;
 }
 
 function Bars({counts}:{counts:Record<string,number>}){
@@ -31,8 +30,8 @@ function Bars({counts}:{counts:Record<string,number>}){
     </View>)}</>;
 }
 
-function Dashboard({index,select}:{index:number;select:(i:number)=>void}){
-  const {official:c,term:t,grades,error,loading,refresh}=useAcademicGPA(terms[index]![0]);
+function Dashboard({semester}:{semester:string}){
+  const {official:c,term:t,grades,error,loading,refresh}=useAcademicGPA(semester);
   const counts:Record<string,number>=Object.create(null);
   for(const item of grades) counts[item.grade]=(counts[item.grade]??0)+1;
   const published=c?.cgpa!=null && c.status==="published";
@@ -58,11 +57,7 @@ function Dashboard({index,select}:{index:number;select:(i:number)=>void}){
     </View>
     <View style={s.card}>
       <Text style={s.title}>Semester performance</Text>
-      <View style={s.row}>{terms.map(([id,name],i)=>
-        <Pressable key={id} accessibilityRole="button" accessibilityState={{selected:i===index}}
-          onPress={()=>select(i)} style={[s.chip,i===index && {backgroundColor:colors.primary}]}>
-          <Text style={[s.link,i===index && {color:"#fff"}]}>{name}</Text>
-        </Pressable>)}</View>
+<SemesterPicker/>
       {t && t.published_courses>0 ? <>
         <Text style={s.score}>{t.provisional_sgpa?.toFixed(2) ?? "—"} / 10</Text>
         <Text style={s.label}>Provisional SGPA · {t.graded_credits} graded credits</Text>
@@ -90,3 +85,4 @@ const s=StyleSheet.create({
   chip:{padding:12,borderRadius:10,backgroundColor:colors.paleBlue},
   track:{flex:1,height:9,borderRadius:5,overflow:"hidden",backgroundColor:colors.border}
 });
+

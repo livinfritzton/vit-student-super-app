@@ -1,3 +1,4 @@
+import {SemesterPicker,useSemester} from "./Semester";
 import React, { useEffect, useState } from "react";
 import { View, Pressable, Text, StyleSheet } from "react-native";
 import { colors } from "../theme";
@@ -10,14 +11,8 @@ function minutes(t:string) {
   return h*60+m;
 }
 export function Schedule() {
-  const [semester,select] = useState("CH20262705");
-  return <View style={s.stack}>
-    <View style={s.row}>
-      {Object.entries({"CH20262705":"Winter 2026–27","CH20262701":"Fall 2026–27"}).map(([id,title]) =>
-        <Pressable key={id} onPress={()=>select(id)} style={[s.button,semester===id && s.active]}>
-          <Text style={[s.label,semester===id && s.white]}>{title}</Text>
-        </Pressable>)}
-    </View>
+const {semester}=useSemester();
+return <View style={s.stack}><SemesterPicker/>
     <Agenda key={semester} semester={semester}/>
   </View>;
 }
@@ -94,3 +89,4 @@ const s=StyleSheet.create({
   note:{fontSize:13,lineHeight:19,color:colors.muted},
   card:{padding:15,gap:7,borderRadius:12,borderWidth:1,borderColor:colors.border,borderLeftWidth:5,backgroundColor:colors.surface}
 });
+

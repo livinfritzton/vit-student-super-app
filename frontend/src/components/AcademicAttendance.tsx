@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import {SemesterPicker,useSemester} from "./Semester";
+import {useAcademicSnapshot} from "../hooks/useAcademicSnapshot";
+import React from "react";
 import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
+
   View,
 } from "react-native";
 
@@ -12,42 +14,19 @@ import { AttendanceImport } from "./AttendanceImport";
 import { colors } from "../theme";
 
 import {
-  getAcademicSnapshot,
+
   calculatePercentage,
-  SnapshotResponse,
+
 } from "../services/academicApi";
 
 export function AcademicAttendance() {
-  const [semester, setSemester] = useState("CH20262705");
-  const [data, setData] = useState<SnapshotResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [checked, setChecked] = useState(false);
-
-  async function refresh() {
-    if (loading || !semester.trim()) return;
-
-    setLoading(true);
-    setError("");
-    setData(null);
-    setChecked(false);
-
-    try {
-      const result = await getAcademicSnapshot(
-        semester.trim()
-      );
-
-      setData(result);
-      setChecked(true);
-    } catch (e) {
-      setError(
-        e instanceof Error ? e.message : String(e)
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
-
+ const {semester}=useSemester();
+ return <Report key={semester} semester={semester}/>;
+}
+function Report({semester}:{semester:string}){
+ const {snapshot,revision,loading,error,refresh}=useAcademicSnapshot(semester);
+ const checked=!loading&&!error;
+ const data=snapshot?.attendance.length?{snapshot,revision}:null;
   const records = data?.snapshot.attendance ?? [];
 
   const attended = records.reduce(
@@ -73,24 +52,7 @@ export function AcademicAttendance() {
         Automatic live sync pending.
       </Text>
 
-      <Text style={styles.label}>
-        Semester ID
-      </Text>
-
-      <TextInput
-        style={styles.input}
-        value={semester}
-        editable={!loading}
-        autoCapitalize="characters"
-        onChangeText={value => {
-          setSemester(value);
-          setData(null);
-          setChecked(false);
-          setError("");
-        }}
-        placeholder="Semester ID"
-      />
-
+<SemesterPicker/>
       <AttendanceImport
         key={semester}
         semesterId={semester}

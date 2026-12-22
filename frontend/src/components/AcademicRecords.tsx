@@ -1,10 +1,11 @@
+import {SemesterPicker,useSemester} from "./Semester";
 import { AcademicImport } from "./AttendanceImport";
-import React, { useState } from "react";
+import React from "react";
 
 import {
   View,
   Text,
-  TextInput,
+
   Pressable,
   ActivityIndicator,
   StyleSheet,
@@ -26,9 +27,11 @@ export function AcademicRecords({
 }: {
   module?: Module;
 }) {
-  const [semester, setSemester] = useState("");
-  const [selectedSemester, setSelectedSemester] = useState("");
-
+  const {semester}=useSemester();
+  return <Records key={semester} module={module} semester={semester}/>;
+}
+function Records({module,semester}:{module:Module;semester:string}){
+ const selectedSemester=semester;
   const {
     snapshot,
     loading,
@@ -48,41 +51,14 @@ export function AcademicRecords({
         Student-imported records. Verify official data in VTOP.
       </Text>
 
-      <TextInput
-        value={semester}
-        onChangeText={setSemester}
-        placeholder="Enter semester ID"
-        placeholderTextColor={colors.muted}
-        style={styles.input}
-      />
-
-      <Pressable
-        disabled={loading || !semester.trim()}
-        style={styles.button}
-        onPress={() => {
-          if (selectedSemester === semester.trim()) {
-            void refresh();
-          } else {
-            setSelectedSemester(semester.trim());
-          }
-        }}
-      >
-        <Text style={styles.buttonText}>
-          {loading ? "Loading..." : "Load academic records"}
-        </Text>
-      </Pressable>
-
+<SemesterPicker/>
+<Pressable disabled={loading} style={styles.button} onPress={()=>void refresh()}><Text style={styles.buttonText}>Refresh records</Text></Pressable>
       {(module === "marks" || module === "grades") && (
         <AcademicImport
           key={semester.trim()}
           kind={module}
           semesterId={semester}
-          onImported={() => {
-            if (selectedSemester === semester.trim()) void refresh();
-            else setSelectedSemester(semester.trim());
-          }}
-        />
-      )}
+onImported={refresh}/>) }
       {loading && (
         <ActivityIndicator color={colors.primary} />
       )}

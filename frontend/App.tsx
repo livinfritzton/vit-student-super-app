@@ -1,3 +1,4 @@
+import {SemesterProvider} from "./src/components/Semester";
 import { GradeViewScreen } from "./src/screens/GradeViewScreen";
 import { MarkViewScreen } from "./src/screens/MarkViewScreen";
 import { ExamScheduleScreen } from "./src/screens/ExamScheduleScreen";
@@ -198,7 +199,7 @@ export default function App() {
             }}
           />
         ) : (
-          <>
+<SemesterProvider key={user.student.id} student={String(user.student.id)}>
             {activeTab === "Home" && (
               <DashboardScreen
                 student={user.student}
@@ -279,7 +280,7 @@ export default function App() {
               activeTab={activeTab}
               onChange={changeTab}
             />
-          </>
+</SemesterProvider>
         )}
       </View>
     </SafeAreaView>
@@ -296,6 +297,3 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
-
-
-
