@@ -1,4 +1,4 @@
-﻿import { AcademicRecords } from "../components/AcademicRecords";
+import { AcademicGPA } from "../components/AcademicGPA";
 import { RecordedCGPAPredictor } from "../components/RecordedCGPAPredictor";
 import React, { useEffect, useState } from "react";
 import {
@@ -220,14 +220,14 @@ export function CGPAScreen({
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
-        <AcademicRecords module="cgpa" />
+
       <View style={styles.header}>
         <Pressable onPress={onBack} style={styles.iconButton}>
           <Feather name="arrow-left" size={24} color={colors.text} />
         </Pressable>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.heading}>CGPA Calculator</Text>
+          <Text style={styles.heading}>Academic performance</Text>
           <Text style={styles.subtitle}>Calculate and plan your GPA</Text>
         </View>
 
@@ -240,8 +240,10 @@ export function CGPAScreen({
         </Pressable>
       </View>
 
+      <AcademicGPA />
+      <Text style={styles.title}>Manual calculator</Text>
       <View style={styles.summary}>
-        <Text style={styles.summaryLabel}>Current CGPA</Text>
+        <Text style={styles.summaryLabel}>Manual CGPA</Text>
 
         <Text style={styles.summaryValue}>
           {loading ? "..." : profile?.current_cgpa?.toFixed(2) ?? "--"} / 10
@@ -754,4 +756,3 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
 });
-
